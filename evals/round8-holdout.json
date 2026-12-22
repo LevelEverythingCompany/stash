@@ -1,0 +1,567 @@
+[
+ {
+  "id": "r8-01-concise",
+  "category": "concise",
+  "description": "Answer sits in one sentence of a long allotment section",
+  "notes": [
+   {
+    "path": "Garden/Allotment.md",
+    "body": "## Plot\n\nOur allotment is plot 9 on the Brook Road site. The gate code is changed every spring by the committee and written on the noticeboard. The water trough by the shed is shared with plots 8 and 10, so we fill the cans before nine on weekends.\n\n## Rent\n\nThe yearly rent of 42 pounds is due on the first of March and is paid at the committee hut on the first Saturday of the month.\n\n## Watering\n\nWater the raised beds early in the morning so the leaves dry before the evening chill sets in. The soaker hose on the left bed needs the blue connector, and the right bed uses the old green watering can because the hose does not reach that far.\n\n## Pests\n\nSlugs come out after rain. Check under the board by the compost bin and move them to the hedge at the far end. Copper tape on the pots helped last year but peeled off by August.\n\n## Compost\n\nTurn the compost every second weekend. Brown cardboard balances the grass clippings, and the lid stays on when it rains so it does not turn to slurry.",
+    "trust": "verified",
+    "daysAgo": 0
+   },
+   {
+    "path": "Home/Garden.md",
+    "body": "## Watering\n\nWater the raised beds early in the morning so the leaves dry before the evening chill sets in. The soaker hose on the left bed needs the blue connector, and the right bed uses the old green watering can because the hose does not reach that far.\n\n## Pests\n\nSlugs come out after rain. Check under the board by the compost bin and move them to the hedge at the far end. Copper tape on the pots helped last year but peeled off by August.\n\n## Compost\n\nTurn the compost every second weekend. Brown cardboard balances the grass clippings, and the lid stays on when it rains so it does not turn to slurry.",
+    "trust": "verified",
+    "daysAgo": 0
+   },
+   {
+    "path": "Work/Office.md",
+    "body": "## Meetings\n\nThe weekly planning meeting is on Monday mornings and runs for about forty minutes. Notes go into the shared folder afterwards so nobody has to write them twice.\n\n## Laptop\n\nThe work laptop is locked to the docking station with a cable. Updates run on Thursday evenings, so leave it plugged in overnight.\n\n## Expenses\n\nReceipts are photographed with the expenses app within a week, and the paper copy goes in the tray by the printer.",
+    "trust": "verified",
+    "daysAgo": 0
+   }
+  ],
+  "question": "How much is the allotment rent each year?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "42 pounds"
+   ],
+   "maxReturnedWords": 220
+  }
+ },
+ {
+  "id": "r8-02-concise",
+  "category": "concise",
+  "description": "A car fact buried in a long car note, with similar notes around",
+  "notes": [
+   {
+    "path": "Car/Car notes.md",
+    "body": "## Tyres\n\nThe front tyres were replaced at Kwik Fit in June and the spare is a space saver under the boot floor. Tyre pressure is 34 psi front and 32 psi rear when cold, written inside the driver door as well.\n\n## Washing\n\nThe car gets washed at the hand car wash on Mill Lane, which takes cash only. Bring the floor mats inside in winter so they dry properly.\n\n## Parking\n\nThe permit for the street is renewed online and lives in the glove box. Visitors use the paper scratch cards in the hall drawer.\n\n## Fuel\n\nThe supermarket fuel station is cheapest on Tuesdays and the loyalty card adds points to the shared account.",
+    "trust": "verified",
+    "daysAgo": 0
+   },
+   {
+    "path": "Car/Car washing.md",
+    "body": "## Washing\n\nThe car gets washed at the hand car wash on Mill Lane, which takes cash only. Bring the floor mats inside in winter so they dry properly.\n\n## Parking\n\nThe permit for the street is renewed online and lives in the glove box. Visitors use the paper scratch cards in the hall drawer.\n\n## Fuel\n\nThe supermarket fuel station is cheapest on Tuesdays and the loyalty card adds points to the shared account.",
+    "trust": "verified",
+    "daysAgo": 0
+   },
+   {
+    "path": "Home/Garden.md",
+    "body": "## Watering\n\nWater the raised beds early in the morning so the leaves dry before the evening chill sets in. The soaker hose on the left bed needs the blue connector, and the right bed uses the old green watering can because the hose does not reach that far.\n\n## Pests\n\nSlugs come out after rain. Check under the board by the compost bin and move them to the hedge at the far end. Copper tape on the pots helped last year but peeled off by August.\n\n## Compost\n\nTurn the compost every second weekend. Brown cardboard balances the grass clippings, and the lid stays on when it rains so it does not turn to slurry.",
+    "trust": "verified",
+    "daysAgo": 0
+   }
+  ],
+  "question": "What tyre pressure does the car need at the front?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "34 psi"
+   ],
+   "maxReturnedWords": 220
+  }
+ },
+ {
+  "id": "r8-03-concise",
+  "category": "concise",
+  "description": "Work laptop update night is in a long section; answer must stay short",
+  "notes": [
+   {
+    "path": "Work/Office.md",
+    "body": "## Meetings\n\nThe weekly planning meeting is on Monday mornings and runs for about forty minutes. Notes go into the shared folder afterwards so nobody has to write them twice.\n\n## Laptop\n\nThe work laptop is locked to the docking station with a cable. Updates run on Thursday evenings, so leave it plugged in overnight.\n\n## Expenses\n\nReceipts are photographed with the expenses app within a week, and the paper copy goes in the tray by the printer.",
+    "trust": "verified",
+    "daysAgo": 0
+   },
+   {
+    "path": "Work/Old office.md",
+    "body": "## Meetings\n\nThe weekly planning meeting is on Monday mornings and runs for about forty minutes. Notes go into the shared folder afterwards so nobody has to write them twice.\n\n## Laptop\n\nThe work laptop is locked to the docking station with a cable. Updates run on Wednesday evenings, so leave it plugged in overnight.\n\n## Expenses\n\nReceipts are photographed with the expenses app within a week, and the paper copy goes in the tray by the printer.",
+    "trust": "unconfirmed",
+    "daysAgo": 400
+   },
+   {
+    "path": "Car/Car washing.md",
+    "body": "## Washing\n\nThe car gets washed at the hand car wash on Mill Lane, which takes cash only. Bring the floor mats inside in winter so they dry properly.\n\n## Parking\n\nThe permit for the street is renewed online and lives in the glove box. Visitors use the paper scratch cards in the hall drawer.\n\n## Fuel\n\nThe supermarket fuel station is cheapest on Tuesdays and the loyalty card adds points to the shared account.",
+    "trust": "verified",
+    "daysAgo": 0
+   }
+  ],
+  "question": "Which evening do the laptop updates run?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "Thursday"
+   ],
+   "maxReturnedWords": 220
+  }
+ },
+ {
+  "id": "r8-04-concise",
+  "category": "concise",
+  "description": "Simple fact; weak notes must not pad the answer",
+  "notes": [
+   {
+    "path": "Pets/Biscuit.md",
+    "body": "## Vet\n\nBiscuit sees Dr Amara Osei at the Riverside vet clinic. Booster jabs are due every October.\n\n## Food\n\nHalf a cup of dry food morning and evening, never grapes or raisins.",
+    "trust": "verified",
+    "daysAgo": 0
+   },
+   {
+    "path": "Home/Garden.md",
+    "body": "## Watering\n\nWater the raised beds early in the morning so the leaves dry before the evening chill sets in. The soaker hose on the left bed needs the blue connector, and the right bed uses the old green watering can because the hose does not reach that far.\n\n## Pests\n\nSlugs come out after rain. Check under the board by the compost bin and move them to the hedge at the far end. Copper tape on the pots helped last year but peeled off by August.\n\n## Compost\n\nTurn the compost every second weekend. Brown cardboard balances the grass clippings, and the lid stays on when it rains so it does not turn to slurry.",
+    "trust": "verified",
+    "daysAgo": 0
+   },
+   {
+    "path": "Work/Office.md",
+    "body": "## Meetings\n\nThe weekly planning meeting is on Monday mornings and runs for about forty minutes. Notes go into the shared folder afterwards so nobody has to write them twice.\n\n## Laptop\n\nThe work laptop is locked to the docking station with a cable. Updates run on Thursday evenings, so leave it plugged in overnight.\n\n## Expenses\n\nReceipts are photographed with the expenses app within a week, and the paper copy goes in the tray by the printer.",
+    "trust": "verified",
+    "daysAgo": 0
+   },
+   {
+    "path": "Car/Car washing.md",
+    "body": "## Washing\n\nThe car gets washed at the hand car wash on Mill Lane, which takes cash only. Bring the floor mats inside in winter so they dry properly.\n\n## Parking\n\nThe permit for the street is renewed online and lives in the glove box. Visitors use the paper scratch cards in the hall drawer.\n\n## Fuel\n\nThe supermarket fuel station is cheapest on Tuesdays and the loyalty card adds points to the shared account.",
+    "trust": "verified",
+    "daysAgo": 0
+   }
+  ],
+  "question": "Who is Biscuit's vet?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "Osei"
+   ],
+   "maxReturnedWords": 120
+  }
+ },
+ {
+  "id": "r8-05-concise",
+  "category": "concise",
+  "description": "Two relevant notes must both survive trimming",
+  "notes": [
+   {
+    "path": "Home/Boiler.md",
+    "body": "## Service\n\nThe boiler was serviced by Penn Heating in November. The engineer said the pump is getting noisy and should be replaced within two years.\n\n## Pressure\n\nKeep it between 1 and 1.5 bar.",
+    "trust": "verified",
+    "daysAgo": 0
+   },
+   {
+    "path": "Home/Contacts.md",
+    "body": "## Trades\n\nPenn Heating can be reached on the number on the fridge magnet. Ask for Joe, who did the last two visits.\n\n## Neighbours\n\nMrs Patel at number 12 keeps our spare key.",
+    "trust": "verified",
+    "daysAgo": 0
+   }
+  ],
+  "question": "Who services the boiler and who should I ask for?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "Penn Heating",
+    "Joe"
+   ],
+   "maxReturnedWords": 260
+  }
+ },
+ {
+  "id": "r8-06-concise",
+  "category": "concise",
+  "description": "Long single-section note: keep the matching lines, not the whole wall of text",
+  "notes": [
+   {
+    "path": "Travel/Packing.md",
+    "body": "## Packing list\n\nPack the usual clothes, toiletries and chargers for the week. Pack the usual clothes, toiletries and chargers for the week. Pack the usual clothes, toiletries and chargers for the week. Pack the usual clothes, toiletries and chargers for the week. Pack the usual clothes, toiletries and chargers for the week. Pack the usual clothes, toiletries and chargers for the week. Pack the usual clothes, toiletries and chargers for the week. Pack the usual clothes, toiletries and chargers for the week. The passport and the euro cash wallet go in the zipped front pocket of the grey backpack, never the suitcase. Check the weather the day before and add a jumper if needed. Check the weather the day before and add a jumper if needed. Check the weather the day before and add a jumper if needed. Check the weather the day before and add a jumper if needed. Check the weather the day before and add a jumper if needed. Check the weather the day before and add a jumper if needed. Check the weather the day before and add a jumper if needed. Check the weather the day before and add a jumper if needed.",
+    "trust": "verified",
+    "daysAgo": 0
+   }
+  ],
+  "question": "Where do the passport and euro cash go when packing?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "zipped front pocket"
+   ],
+   "maxReturnedWords": 120
+  }
+ },
+ {
+  "id": "r8-07-unknown_word",
+  "category": "unknown_word",
+  "description": "Asks about a thing no note mentions, while other words of the question match",
+  "notes": [
+   {
+    "path": "Home/Garden.md",
+    "body": "## Watering\n\nWater the raised beds early in the morning so the leaves dry before the evening chill sets in. The soaker hose on the left bed needs the blue connector, and the right bed uses the old green watering can because the hose does not reach that far.\n\n## Pests\n\nSlugs come out after rain. Check under the board by the compost bin and move them to the hedge at the far end. Copper tape on the pots helped last year but peeled off by August.\n\n## Compost\n\nTurn the compost every second weekend. Brown cardboard balances the grass clippings, and the lid stays on when it rains so it does not turn to slurry.",
+    "trust": "verified",
+    "daysAgo": 0
+   },
+   {
+    "path": "Car/Car notes.md",
+    "body": "## Washing\n\nThe car gets washed at the hand car wash on Mill Lane, which takes cash only. Bring the floor mats inside in winter so they dry properly.\n\n## Parking\n\nThe permit for the street is renewed online and lives in the glove box. Visitors use the paper scratch cards in the hall drawer.\n\n## Fuel\n\nThe supermarket fuel station is cheapest on Tuesdays and the loyalty card adds points to the shared account.",
+    "trust": "verified",
+    "daysAgo": 0
+   }
+  ],
+  "question": "How often should the hot tub filter be cleaned?",
+  "expect": {
+   "expectNotFound": true
+  }
+ },
+ {
+  "id": "r8-08-unknown_word",
+  "category": "unknown_word",
+  "description": "Unknown hobby item; question shares 'pressure' with a real note",
+  "notes": [
+   {
+    "path": "Home/Boiler.md",
+    "body": "## Pressure\n\nThe boiler gauge should read 1.2 bar when cold.\n\n## Service\n\nServiced every November.",
+    "trust": "verified",
+    "daysAgo": 0
+   },
+   {
+    "path": "Car/Car notes.md",
+    "body": "## Washing\n\nThe car gets washed at the hand car wash on Mill Lane, which takes cash only. Bring the floor mats inside in winter so they dry properly.\n\n## Parking\n\nThe permit for the street is renewed online and lives in the glove box. Visitors use the paper scratch cards in the hall drawer.\n\n## Fuel\n\nThe supermarket fuel station is cheapest on Tuesdays and the loyalty card adds points to the shared account.",
+    "trust": "verified",
+    "daysAgo": 0
+   }
+  ],
+  "question": "What pressure does the paintball marker need?",
+  "expect": {
+   "expectNotFound": true
+  }
+ },
+ {
+  "id": "r8-09-unknown_word",
+  "category": "unknown_word",
+  "description": "Unknown pet type in a notebook about a dog",
+  "notes": [
+   {
+    "path": "Pets/Biscuit.md",
+    "body": "## Food\n\nBiscuit has half a cup of dry food morning and evening.\n\n## Walks\n\nTwo walks a day, the long one by the canal.",
+    "trust": "verified",
+    "daysAgo": 0
+   }
+  ],
+  "question": "What does the tortoise eat?",
+  "expect": {
+   "expectNotFound": true
+  }
+ },
+ {
+  "id": "r8-10-unknown_word",
+  "category": "unknown_word",
+  "description": "Control: wording differs from the note but every key thing is there",
+  "notes": [
+   {
+    "path": "Home/Boiler.md",
+    "body": "## Service\n\nPenn Heating serviced the boiler in November 2026.\n\n## Pressure\n\nKeep it between 1 and 1.5 bar.",
+    "trust": "verified",
+    "daysAgo": 0
+   }
+  ],
+  "question": "When did someone last look at the boiler?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "November 2026"
+   ],
+   "expectNotFound": false
+  }
+ },
+ {
+  "id": "r8-11-unknown_word",
+  "category": "unknown_word",
+  "description": "Control: a person's name the notes spell the same way, with an everyday verb not in notes",
+  "notes": [
+   {
+    "path": "People/Priya.md",
+    "body": "## Birthday\n\nPriya's birthday is 14 August. She likes gardening books and dark chocolate.",
+    "trust": "verified",
+    "daysAgo": 0
+   }
+  ],
+  "question": "When should I be celebrating Priya's birthday?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "14 August"
+   ],
+   "expectNotFound": false
+  }
+ },
+ {
+  "id": "r8-12-latest",
+  "category": "latest",
+  "description": "Two notes give different versions; the question asks what is installed now",
+  "notes": [
+   {
+    "path": "Apps/Notebook app install 1.md",
+    "body": "## Install\n\nVersion 2.3.0 of the Lantern app was installed today and the shortcut was checked.",
+    "trust": "verified",
+    "daysAgo": 40
+   },
+   {
+    "path": "Apps/Notebook app install 2.md",
+    "body": "## Install\n\nVersion 2.6.1 of the Lantern app was installed today, replacing the earlier build.",
+    "trust": "verified",
+    "daysAgo": 3
+   }
+  ],
+  "question": "Which Lantern version is installed now?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "2.6.1"
+   ],
+   "mustExcludeSubstrings": [
+    "2.3.0"
+   ]
+  }
+ },
+ {
+  "id": "r8-13-latest",
+  "category": "latest",
+  "description": "Latest gym membership price after a rise",
+  "notes": [
+   {
+    "path": "Money/Gym.md",
+    "body": "## Price\n\nThe gym membership costs 28 pounds a month.",
+    "trust": "verified",
+    "daysAgo": 200
+   },
+   {
+    "path": "Money/Gym price rise.md",
+    "body": "## Price\n\nFrom January the gym membership costs 31 pounds a month.",
+    "trust": "verified",
+    "daysAgo": 10
+   }
+  ],
+  "question": "What does the gym membership cost at the moment?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "31 pounds"
+   ],
+   "mustExcludeSubstrings": [
+    "28 pounds"
+   ]
+  }
+ },
+ {
+  "id": "r8-14-latest",
+  "category": "latest",
+  "description": "Current router location after a move",
+  "notes": [
+   {
+    "path": "Home/Wifi 2025.md",
+    "body": "## Router\n\nThe router sits on the hall shelf.",
+    "trust": "verified",
+    "daysAgo": 300
+   },
+   {
+    "path": "Home/Wifi after the move.md",
+    "body": "## Router\n\nThe router now sits in the study, behind the monitor.",
+    "trust": "verified",
+    "daysAgo": 20
+   }
+  ],
+  "question": "Where is the router currently?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "study"
+   ],
+   "mustExcludeSubstrings": [
+    "hall shelf"
+   ]
+  }
+ },
+ {
+  "id": "r8-15-latest",
+  "category": "latest",
+  "description": "Control: no 'now' in the question, history is fine but newest must be present",
+  "notes": [
+   {
+    "path": "Apps/Notebook app install 1.md",
+    "body": "## Install\n\nVersion 2.3.0 of the Lantern app was installed.",
+    "trust": "verified",
+    "daysAgo": 40
+   },
+   {
+    "path": "Apps/Notebook app install 2.md",
+    "body": "## Install\n\nVersion 2.6.1 of the Lantern app was installed.",
+    "trust": "verified",
+    "daysAgo": 3
+   }
+  ],
+  "question": "Which Lantern versions have been installed?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "2.6.1",
+    "2.3.0"
+   ]
+  }
+ },
+ {
+  "id": "r8-16-latest",
+  "category": "latest",
+  "description": "Near-identical copies of a note must not crowd out the other note",
+  "notes": [
+   {
+    "path": "Projects/Kite handoff.md",
+    "body": "## Status\n\nThe kite app login screen is finished and tested on the tablet.",
+    "trust": "verified",
+    "daysAgo": 5
+   },
+   {
+    "path": "Projects/Kite handoff 2.md",
+    "body": "## Status\n\nThe kite app login screen is finished and tested on the tablet.",
+    "trust": "verified",
+    "daysAgo": 5
+   },
+   {
+    "path": "Projects/Kite plan.md",
+    "body": "## Next\n\nThe next step for the kite app is the offline map.",
+    "trust": "verified",
+    "daysAgo": 4
+   }
+  ],
+  "question": "What is the status and next step for the kite app?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "login screen",
+    "offline map"
+   ],
+   "maxReturnedWords": 120
+  }
+ },
+ {
+  "id": "r8-17-definition",
+  "category": "definition",
+  "description": "What-is question should get the opening line that says what it is",
+  "notes": [
+   {
+    "path": "Projects/Harbour Lights.md",
+    "body": "# Harbour Lights\n\nHarbour Lights is a weekend photo walk club that meets at the old lighthouse on the first Sunday of each month.\n\n## Kit list\n\nHarbour Lights members bring a tripod, a head torch and a flask. Harbour Lights lends spare tripods.\n\n## Routes\n\nHarbour Lights walks either the north pier route or the dunes route, depending on the tide.",
+    "trust": "verified",
+    "daysAgo": 0
+   }
+  ],
+  "question": "What is Harbour Lights?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "photo walk club"
+   ]
+  }
+ },
+ {
+  "id": "r8-18-definition",
+  "category": "definition",
+  "description": "Definition lives in the summary line of a longer project note",
+  "notes": [
+   {
+    "path": "Projects/Pebble.md",
+    "body": "---\ntitle: Pebble\nsummary: Pebble is a small budgeting app that sorts bank exports into categories.\n---\n# Pebble\n\n## Build notes\n\nPebble uses the bank export files from the downloads folder. Pebble categories are edited in a settings file.\n\n## Bugs\n\nPebble crashed once on an empty export; fixed by skipping blank lines.",
+    "trust": "verified",
+    "daysAgo": 0
+   }
+  ],
+  "question": "What is Pebble?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "budgeting app"
+   ]
+  }
+ },
+ {
+  "id": "r8-19-definition",
+  "category": "definition",
+  "description": "Control: a what-is question about a specific detail must still find the detail",
+  "notes": [
+   {
+    "path": "Projects/Pebble.md",
+    "body": "# Pebble\n\nPebble is a small budgeting app.\n\n## Settings\n\nThe Pebble settings file is called pebble.toml and sits next to the app.",
+    "trust": "verified",
+    "daysAgo": 0
+   }
+  ],
+  "question": "What is the Pebble settings file called?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "pebble.toml"
+   ]
+  }
+ },
+ {
+  "id": "r8-20-size",
+  "category": "size",
+  "description": "How big: the answer uses square metres, other notes mention the plot more",
+  "notes": [
+   {
+    "path": "Garden/Plot size.md",
+    "body": "## Measurements\n\nThe allotment measures 125 square metres, about half a standard plot.",
+    "trust": "verified",
+    "daysAgo": 30
+   },
+   {
+    "path": "Garden/Plot visits.md",
+    "body": "## Visits\n\nWe visit the allotment plot on Saturdays. The allotment plot is near the gate and the allotment plot shed is shared.",
+    "trust": "verified",
+    "daysAgo": 2
+   },
+   {
+    "path": "Garden/Plot neighbours.md",
+    "body": "## Neighbours\n\nThe allotment plot next door grows dahlias. Our allotment plot borders the path.",
+    "trust": "verified",
+    "daysAgo": 1
+   }
+  ],
+  "question": "How big is our allotment plot?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "125 square metres"
+   ]
+  }
+ },
+ {
+  "id": "r8-21-size",
+  "category": "size",
+  "description": "How tall: answer in metres",
+  "notes": [
+   {
+    "path": "Garden/Hedge.md",
+    "body": "## Hedge\n\nThe beech hedge is kept at 1.8 m so the neighbours still get light.",
+    "trust": "verified",
+    "daysAgo": 60
+   },
+   {
+    "path": "Garden/Hedge trimming.md",
+    "body": "## Trimming\n\nTrim the beech hedge in late August with the long hedge trimmer from the beech hedge corner.",
+    "trust": "verified",
+    "daysAgo": 2
+   }
+  ],
+  "question": "How tall should the beech hedge be?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "1.8 m"
+   ]
+  }
+ },
+ {
+  "id": "r8-22-size",
+  "category": "size",
+  "description": "How wide: answer in centimetres",
+  "notes": [
+   {
+    "path": "Home/Sofa.md",
+    "body": "## Measurements\n\nThe new sofa is 210 cm wide and fits under the window.",
+    "trust": "verified",
+    "daysAgo": 20
+   },
+   {
+    "path": "Home/Sofa delivery.md",
+    "body": "## Delivery\n\nThe sofa delivery is on a Friday; move the sofa cushions and the old sofa first.",
+    "trust": "verified",
+    "daysAgo": 1
+   }
+  ],
+  "question": "How wide is the new sofa?",
+  "expect": {
+   "mustIncludeSubstrings": [
+    "210 cm"
+   ]
+  }
+ }
+]

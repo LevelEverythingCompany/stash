@@ -1,0 +1,20 @@
+{
+  "appName": "Stash",
+  "tagline": "Friendly AI Memory",
+  "windowTitle": "Stash — Friendly AI Memory",
+  "mascotName": "Pip",
+  "mascotSpecies": "pocket owl",
+  "aiHelperKey": "stash-notebook",
+  "mcpBinaryStem": "stash-mcp",
+  "mcpServerInfoName": "stash-memory",
+  "dataDirQualifier": "app",
+  "dataDirOrganization": "StashMemory",
+  "dataDirApplication": "Stash",
+  "legacyDataDirs": [
+    {
+      "qualifier": "app",
+      "organization": "StashMemory",
+      "application": "Stash"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+dist/
+target/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/binaries/
+
+# Local release staging output (never committed)
+release/
+release-signed/
+release-unsigned/
+release-public-unsigned/
+
+# Private keys and signing certificates (never committed; also blocked by secret-guard)
+*.pfx
+*.p12
+*.key
+*.pem
+*.jks
+*.keystore
+*.p8
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases and runtime data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+.tmp/
+tmp/

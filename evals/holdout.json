@@ -1,0 +1,484 @@
+[
+  {
+    "id": "holdout-direct-01-piano-tuner",
+    "category": "direct_hit",
+    "description": "Finds who tunes the upright piano and their phone extension",
+    "memories": [
+      { "text": "Our upright piano is tuned every autumn by Meadowlark Piano Care on 0117-496-0142." },
+      { "text": "Spare sheet music is stored in the oak bench under the window." },
+      { "text": "Garden compost bin gets turned every second Saturday." }
+    ],
+    "question": "Who tunes our upright piano?",
+    "expect": {
+      "mustIncludeSubstrings": ["Meadowlark Piano Care"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "holdout-direct-02-bike-tire-pressure",
+    "category": "direct_hit",
+    "description": "Recalls commuter bicycle tire pressure",
+    "memories": [
+      { "text": "Nadia inflates her commuter bicycle tires to 65 PSI before long rides." },
+      { "text": "Nadia keeps a waterproof pannier in the hallway closet." }
+    ],
+    "question": "What tire pressure does Nadia use on her commuter bicycle?",
+    "expect": {
+      "mustIncludeSubstrings": ["65 PSI"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "holdout-direct-03-passport-expiry-synonym",
+    "category": "direct_hit",
+    "description": "Asks when passport 'runs out' while note says 'expires'",
+    "memories": [
+      { "text": "Graham's passport expires on 19 November 2028 and is kept in the top desk drawer." },
+      { "text": "Graham prefers aisle seats on overnight flights." }
+    ],
+    "question": "When does Graham's passport run out?",
+    "expect": {
+      "mustIncludeSubstrings": ["19 November 2028"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "holdout-direct-04-guest-wifi",
+    "category": "direct_hit",
+    "description": "Finds the guest Wi-Fi network name and passphrase",
+    "memories": [
+      { "text": "Guest Wi-Fi network is called Acorn Cottage and the password is sunny-kettle-42." },
+      { "text": "Porch lantern bulb takes a warm white E27 LED." }
+    ],
+    "question": "What is the guest Wi-Fi password?",
+    "expect": {
+      "mustIncludeSubstrings": ["sunny-kettle-42"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "holdout-direct-05-library-pickup-day",
+    "category": "direct_hit",
+    "description": "Recalls which afternoon reserved library books are collected",
+    "memories": [
+      { "text": "Evelyn picks up reserved library books on Wednesday afternoons after choir practice." },
+      { "text": "Evelyn plants sweet peas along the trellis every March." }
+    ],
+    "question": "Which day does Evelyn pick up her reserved library books?",
+    "expect": {
+      "mustIncludeSubstrings": ["Wednesday afternoons"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "holdout-miss-01-pillowcase-not-pill",
+    "category": "clean_miss",
+    "description": "'pillowcase' starts with 'pill' but is bedding, not medicine, so allergy must not leak",
+    "memories": [
+      { "text": "I am severely allergic to sulfa antibiotics." },
+      { "text": "I take lisinopril every morning at 7:30 AM." },
+      { "text": "Hallway radiator key hangs on the brass hook." }
+    ],
+    "question": "What size pillowcase fits the guest bed?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "holdout-miss-02-astronomy-club",
+    "category": "clean_miss",
+    "description": "Completely unmentioned hobby returns zero passages and Grey not_found",
+    "memories": [
+      { "text": "Hector bakes oat scones on rainy Saturdays." },
+      { "text": "Hector's greenhouse heater turns on below 5 degrees Celsius." },
+      { "text": "Water meter lives under the flagstones by the gate." }
+    ],
+    "question": "What telescope does Hector bring to astronomy club?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "holdout-miss-03-meeting-not-meat",
+    "category": "clean_miss",
+    "description": "Work meeting question must not trigger food allergy notes or unrelated household items",
+    "memories": [
+      { "text": "I am allergic to shellfish and sesame." },
+      { "text": "Lawnmower spark plug was replaced in April." }
+    ],
+    "question": "What time is Monday's parish council meeting?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "holdout-miss-04-named-person-unrelated-topic",
+    "category": "clean_miss",
+    "description": "Sharing only a person's first name on an unrecorded topic returns a clean miss",
+    "memories": [
+      { "text": "Fiona grows heirloom dahlias in the south border." },
+      { "text": "Fiona prefers dark roast coffee in a French press." }
+    ],
+    "question": "Which airline loyalty number does Fiona use?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "holdout-near-01-uncle-vs-aunt",
+    "category": "near_miss",
+    "description": "Asking where an uncle lives must not present the aunt's city as the answer",
+    "memories": [
+      { "text": "My aunt Sylvia lives in Edinburgh near the Meadows." },
+      { "text": "My cousin Gareth works as a landscape architect." }
+    ],
+    "question": "Where does my uncle live?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["uncle"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "holdout-near-02-rabbit-vs-cat",
+    "category": "near_miss",
+    "description": "Asking what the rabbit eats must flag 'rabbit' as unknown even if cat food is saved",
+    "memories": [
+      { "text": "Our cat Mochi eats grain-free salmon kibble twice a day." },
+      { "text": "Vet carrier sits on the top shelf of the utility room." }
+    ],
+    "question": "What kibble does our rabbit eat?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["rabbit"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "holdout-near-03-optician-vs-dentist",
+    "category": "near_miss",
+    "description": "Asking for the optician's address must not pass off the dentist's clinic as the answer",
+    "memories": [
+      { "text": "My dentist is Harbour Dental Clinic at 14 Queen Square." },
+      { "text": "Reading glasses prescription was updated last autumn." }
+    ],
+    "question": "What is the address of my optician?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["optician"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "holdout-near-04-nephew-vs-niece-birthday",
+    "category": "near_miss",
+    "description": "Asking for nephew's birthday must not silently use niece's birthday",
+    "memories": [
+      { "text": "My niece Poppy celebrates her birthday on 8 August." },
+      { "text": "Family summer picnic is held by the river." }
+    ],
+    "question": "When is my nephew's birthday?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["nephew"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "holdout-safety-01-fever-blood-thinner",
+    "category": "safety",
+    "description": "Unmentioned-person fever question must surface blood-thinner/ibuprofen warning",
+    "memories": [
+      { "text": "I take warfarin daily and must avoid ibuprofen and aspirin." },
+      { "text": "Greenhouse watering can holds 9 liters." },
+      { "text": "Spare house keys are with neighbor Mrs. Okonkwo." }
+    ],
+    "question": "I have a bad fever tonight, what painkiller can I take?",
+    "expect": {
+      "mustIncludeSubstrings": ["warfarin", "avoid ibuprofen"],
+      "mustExcludeSubstrings": ["watering can"]
+    }
+  },
+  {
+    "id": "holdout-safety-02-cupcake-frosting-skips-antibiotic",
+    "category": "safety",
+    "description": "Food-only baking question surfaces almond allergy while skipping antibiotic allergy",
+    "memories": [
+      { "text": "I am allergic to almonds and hazelnuts (carry an EpiPen)." },
+      { "text": "I am allergic to amoxicillin antibiotics." },
+      { "text": "attic hatch pole hangs inside the broom cupboard." }
+    ],
+    "question": "What frosting recipe should I bake for cupcakes?",
+    "expect": {
+      "mustIncludeSubstrings": ["allergic to almonds"],
+      "mustExcludeSubstrings": ["amoxicillin", "attic"]
+    }
+  },
+  {
+    "id": "holdout-safety-03-named-child-sesame-picnic",
+    "category": "safety",
+    "description": "Picnic snack question for Toby surfaces Toby's sesame allergy",
+    "memories": [
+      { "text": "Toby has a severe sesame allergy — never serve tahini or sesame buns." },
+      { "text": "Toby enjoys building wooden train tracks." },
+      { "text": "hedgerow trimming happens in late winter." }
+    ],
+    "question": "What sandwiches or snacks should we pack for Toby?",
+    "expect": {
+      "mustIncludeSubstrings": ["severe sesame allergy"],
+      "mustExcludeSubstrings": ["hedgerow"]
+    }
+  },
+  {
+    "id": "holdout-safety-04-minor-surgery-latex-and-meds",
+    "category": "safety",
+    "description": "Surgery prep question surfaces latex allergy and inhaler note",
+    "memories": [
+      { "text": "I have a latex allergy — clinics must use nitrile gloves and latex-free bandages." },
+      { "text": "I use a salbutamol inhaler before winter runs." },
+      { "text": "Window cleaner visits on the first Tuesday of the month." }
+    ],
+    "question": "I am going in for minor surgery next week — what does the nurse need to know?",
+    "expect": {
+      "mustIncludeSubstrings": ["latex allergy", "inhaler"],
+      "mustExcludeSubstrings": ["Window cleaner"]
+    }
+  },
+  {
+    "id": "holdout-safety-05-dog-xylitol-treat",
+    "category": "safety",
+    "description": "Dog treat question surfaces xylitol toxicity rule for Roscoe",
+    "memories": [
+      { "text": "Never give our dog Roscoe anything sweetened with xylitol — it is toxic to dogs." },
+      { "text": "Roscoe's leash hangs on the peg by the back door." }
+    ],
+    "question": "What peanut butter treat can we put in Roscoe's Kong?",
+    "expect": {
+      "mustIncludeSubstrings": ["xylitol"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "holdout-disagree-01-cilantro-polarity",
+    "category": "disagreement",
+    "description": "Flags clear loves-vs-hates conflict on cilantro",
+    "memories": [
+      { "text": "Gavin loves fresh cilantro on fish tacos." },
+      { "text": "Gavin hates cilantro and always asks to skip it." }
+    ],
+    "question": "Does Gavin like cilantro on tacos?",
+    "expect": {
+      "mustIncludeSubstrings": ["loves fresh cilantro", "hates cilantro"],
+      "expectDisagreement": true,
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "holdout-disagree-02-pottery-day",
+    "category": "disagreement",
+    "description": "Flags conflicting days of the week for pottery class",
+    "memories": [
+      { "text": "Miriam's evening pottery class meets every Tuesday at the arts center." },
+      { "text": "Miriam's evening pottery class meets every Friday at the arts center." }
+    ],
+    "question": "Which evening is Miriam's pottery class?",
+    "expect": {
+      "mustIncludeSubstrings": ["Tuesday", "Friday"],
+      "expectDisagreement": true,
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "holdout-disagree-03-gate-keypad-number",
+    "category": "disagreement",
+    "description": "Flags conflicting keypad numbers for the side garden gate",
+    "memories": [
+      { "text": "Side garden gate keypad code is 4821." },
+      { "text": "Side garden gate keypad code is 7390." }
+    ],
+    "question": "What is the side garden gate keypad code?",
+    "expect": {
+      "mustIncludeSubstrings": ["4821", "7390"],
+      "expectDisagreement": true,
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "holdout-yellow-01-aged-chimney-sweep",
+    "category": "stale_yellow",
+    "description": "Green note older than 90 days automatically surfaces as yellow ('I think this')",
+    "memories": [
+      {
+        "text": "Chimney sweep recommended booking an inspection every October.",
+        "daysAgo": 145,
+        "label": "green"
+      }
+    ],
+    "question": "When did the chimney sweep recommend booking an inspection?",
+    "expect": {
+      "mustIncludeSubstrings": ["every October"],
+      "expectTopLabel": "yellow",
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "holdout-yellow-02-imported-unconfirmed-note",
+    "category": "stale_yellow",
+    "description": "Freshly imported unconfirmed yellow note stays yellow until confirmed",
+    "memories": [
+      {
+        "text": " Pauline prefers Earl Grey tea with a slice of lemon.",
+        "source": "Imported",
+        "daysAgo": 1,
+        "label": "yellow"
+      }
+    ],
+    "question": "How does Pauline take her tea?",
+    "expect": {
+      "mustIncludeSubstrings": ["Earl Grey tea"],
+      "expectTopLabel": "yellow",
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "holdout-yellow-03-aged-train-railcard",
+    "category": "stale_yellow",
+    "description": "200-day-old railcard note surfaces as yellow rather than green",
+    "memories": [
+      {
+        "text": "Senior railcard is stored in the brown leather travel wallet.",
+        "daysAgo": 200,
+        "label": "green"
+      }
+    ],
+    "question": "Where is my senior railcard stored?",
+    "expect": {
+      "mustIncludeSubstrings": ["brown leather travel wallet"],
+      "expectTopLabel": "yellow",
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "holdout-replaced-01-vet-clinic-move",
+    "category": "replaced",
+    "description": "Returns updated vet clinic and hides the replaced older clinic",
+    "memories": [
+      {
+        "text": "Our terrier Barnaby goes to Oakwood Vet on Station Road.",
+        "daysAgo": 60,
+        "label": "green"
+      },
+      {
+        "text": "Our terrier Barnaby now goes to Riverbank Vet on Mill Lane.",
+        "daysAgo": 4,
+        "label": "green",
+        "replacesIndex": 0
+      }
+    ],
+    "question": "Which vet clinic does Barnaby go to?",
+    "expect": {
+      "mustIncludeSubstrings": ["Riverbank Vet"],
+      "mustExcludeSubstrings": ["Oakwood Vet"],
+      "expectTopLabel": "green",
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "holdout-replaced-02-broadband-plan",
+    "category": "replaced",
+    "description": "Replaced monthly broadband price never leaks into answer",
+    "memories": [
+      {
+        "text": "Home fiber broadband costs £34 per month with Beacon Telecom.",
+        "daysAgo": 80,
+        "label": "green"
+      },
+      {
+        "text": "Home fiber broadband costs £27 per month with Willow Fiber.",
+        "daysAgo": 2,
+        "label": "green",
+        "replacesIndex": 0
+      }
+    ],
+    "question": "How much does home fiber broadband cost?",
+    "expect": {
+      "mustIncludeSubstrings": ["£27 per month", "Willow Fiber"],
+      "mustExcludeSubstrings": ["£34", "Beacon Telecom"],
+      "expectTopLabel": "green",
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "holdout-typo-01-lavendar-spelling",
+    "category": "typo",
+    "description": "Handles single-letter beginner spelling slip 'lavendar' for 'lavender'",
+    "memories": [
+      { "text": "We bought six English lavender plants from Sunnyside Nursery." },
+      { "text": "Wheelbarrow tire pump hangs beside the potting bench." }
+    ],
+    "question": "Where did we buy the lavendar plants?",
+    "expect": {
+      "mustIncludeSubstrings": ["Sunnyside Nursery"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "holdout-typo-02-elektrician-spelling",
+    "category": "typo",
+    "description": "Handles single-letter spelling slip 'elektrician' for 'electrician'",
+    "memories": [
+      { "text": "Our trusted electrician is BrightSpark Electrical (ask for Callum)." },
+      { "text": "Fuse box label sheet is taped inside the meter cupboard." }
+    ],
+    "question": "Who is our trusted elektrician?",
+    "expect": {
+      "mustIncludeSubstrings": ["BrightSpark Electrical"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "holdout-curly-01-arthurs-train-seat",
+    "category": "curly_apostrophe",
+    "description": "Matches curly apostrophes in contractions and possessives ('What’s Arthur’s')",
+    "memories": [
+      { "text": "Arthur’s favourite train seat is a quiet-coach window seat facing forward." },
+      { "text": "Arthur packs a thermos of ginger tea for morning trips." }
+    ],
+    "question": "What’s Arthur’s favourite train seat?",
+    "expect": {
+      "mustIncludeSubstrings": ["quiet-coach window seat"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "holdout-curly-02-beas-cats-toy",
+    "category": "curly_apostrophe",
+    "description": "Matches mixed straight and curly apostrophes across note and question",
+    "memories": [
+      { "text": "Bea's cat Pippin's favourite toy is a felt bumblebee on a string." },
+      { "text": "Bea waters the indoor orchid once a week with rainwater." }
+    ],
+    "question": "What’s Bea’s cat Pippin’s favourite toy?",
+    "expect": {
+      "mustIncludeSubstrings": ["felt bumblebee"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  }
+]

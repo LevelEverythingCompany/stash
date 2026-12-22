@@ -1,0 +1,1195 @@
+[
+  {
+    "id": "direct-01-sourdough-feeding",
+    "category": "direct_hit",
+    "description": "Finds sourdough starter name and Friday feeding routine",
+    "memories": [
+      { "text": "Maya's sourdough starter is named Bubbles and gets fed every Friday evening." },
+      { "text": "Maya keeps extra bread flour in an airtight pantry bin." },
+      { "text": "Maya hikes the Pine Ridge trail on clear Sunday mornings." }
+    ],
+    "question": "When does Maya feed her sourdough starter?",
+    "expect": {
+      "mustIncludeSubstrings": ["Bubbles", "Friday evening"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "direct-02-book-club-schedule",
+    "category": "direct_hit",
+    "description": "Recalls monthly book club day and library location",
+    "memories": [
+      { "text": "Neighborhood book club meets on the first Thursday of each month at Maple Street Library." },
+      { "text": "Theo borrows mystery novels on audiobook during long train rides." }
+    ],
+    "question": "Where does the neighborhood book club meet?",
+    "expect": {
+      "mustIncludeSubstrings": ["Maple Street Library"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "direct-03-dog-name",
+    "category": "direct_hit",
+    "description": "Matches answer-slot word 'name' to 'called Biscuit'",
+    "memories": [
+      { "text": "Our golden retriever is called Biscuit and loves chasing tennis balls." },
+      { "text": "Garden hose splitter is stored in the green shed." }
+    ],
+    "question": "What is our golden retriever's name?",
+    "expect": {
+      "mustIncludeSubstrings": ["Biscuit"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "direct-04-writing-tone",
+    "category": "direct_hit",
+    "description": "Finds plain-English writing preference",
+    "memories": [
+      { "text": "Clara prefers warm, plain-English emails under 150 words without corporate buzzwords." },
+      { "text": "Clara waters her ferns every Wednesday morning." }
+    ],
+    "question": "How does Clara like her emails written?",
+    "expect": {
+      "mustIncludeSubstrings": ["plain-English", "150 words"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "direct-05-tea-preference",
+    "category": "direct_hit",
+    "description": "Recalls afternoon tea preference",
+    "memories": [
+      { "text": "Devon drinks peppermint herbal tea with a splash of honey after 3 PM." },
+      { "text": "Devon bikes to the farmers market on Saturdays." }
+    ],
+    "question": "What kind of tea does Devon drink in the afternoon?",
+    "expect": {
+      "mustIncludeSubstrings": ["peppermint herbal tea"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "direct-06-shoe-size",
+    "category": "direct_hit",
+    "description": "Finds running shoe size for gift ideas",
+    "memories": [
+      { "text": "Jonas wears size 10.5 trail running shoes in wide width." },
+      { "text": "Jonas volunteers at the community bike coop on Tuesdays." }
+    ],
+    "question": "What size trail running shoes does Jonas wear?",
+    "expect": {
+      "mustIncludeSubstrings": ["10.5", "wide"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "direct-07-guitar-strings",
+    "category": "direct_hit",
+    "description": "Finds acoustic guitar string gauge",
+    "memories": [
+      { "text": "Toby strings his cedar-top acoustic guitar with phosphor bronze light-gauge 12-53 strings." },
+      { "text": "Toby's favorite soup is roasted butternut squash." }
+    ],
+    "question": "Which strings does Toby use on his acoustic guitar?",
+    "expect": {
+      "mustIncludeSubstrings": ["phosphor bronze", "12-53"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "direct-08-paint-color",
+    "category": "direct_hit",
+    "description": "Recalls hallway paint color name and finish",
+    "memories": [
+      { "text": "Upstairs hallway walls are painted Warm Linen in eggshell finish." },
+      { "text": "Kitchen cabinet knobs are brushed brass." }
+    ],
+    "question": "What paint color is on the upstairs hallway walls?",
+    "expect": {
+      "mustIncludeSubstrings": ["Warm Linen", "eggshell"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "direct-09-camping-tent",
+    "category": "direct_hit",
+    "description": "Recalls where camping tent poles are packed",
+    "memories": [
+      { "text": "Three-person dome tent and stakes are stored in the orange dry bag in the garage loft." },
+      { "text": "Cast iron skillet needs a thin coat of grapeseed oil after washing." }
+    ],
+    "question": "Where is our dome tent stored?",
+    "expect": {
+      "mustIncludeSubstrings": ["orange dry bag", "garage loft"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "direct-10-piano-lesson-time",
+    "category": "direct_hit",
+    "description": "Recalls weekly piano lesson time",
+    "memories": [
+      { "text": "Ruby has piano lessons every Wednesday at 4:30 PM with Mrs. Sato." },
+      { "text": "Ruby likes strawberry jam on sourdough toast." }
+    ],
+    "question": "What time are Ruby's piano lessons on Wednesday?",
+    "expect": {
+      "mustIncludeSubstrings": ["4:30 PM", "Mrs. Sato"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+
+  {
+    "id": "miss-01-spacecraft",
+    "category": "clean_miss",
+    "description": "Returns clean grey miss on completely unrelated astronomy question",
+    "memories": [
+      { "text": "Maya plants cherry tomatoes and sweet basil in raised cedar beds." },
+      { "text": "Book club meets on Thursdays at 7 PM." }
+    ],
+    "question": "What is the orbital period of Europa around Jupiter?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "miss-02-passport-renewal",
+    "category": "clean_miss",
+    "description": "Returns clean grey miss when passport details were never saved",
+    "memories": [
+      { "text": "Sam packs wool socks and a rain shell for autumn hikes." },
+      { "text": "Sam keeps extra AA batteries in the desk drawer." }
+    ],
+    "question": "When does Sam's passport expire?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "miss-03-car-model",
+    "category": "clean_miss",
+    "description": "Does not false-match 'car' against 'cardamom'",
+    "memories": [
+      { "text": "Elena bakes cardamom buns on rainy Sundays." },
+      { "text": "Elena plays board games with cardboard tokens." }
+    ],
+    "question": "What car does Elena drive?",
+    "expect": {
+      "mustExcludeSubstrings": ["cardamom", "cardboard"],
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "miss-04-dentist-name",
+    "category": "clean_miss",
+    "description": "Returns grey when no dentist is in notebook",
+    "memories": [
+      { "text": "Nora's watercolor brushes are in a canvas roll." },
+      { "text": "Nora buys sourdough loaves from Hearth Bakery." }
+    ],
+    "question": "Who is Nora's dentist?",
+    "expect": {
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "miss-05-wifi-band",
+    "category": "clean_miss",
+    "description": "Returns grey on unrecorded router channel",
+    "memories": [
+      { "text": "Living room bookshelves are anchored to wall studs." },
+      { "text": "Spare house key is inside the lockbox by the back porch." }
+    ],
+    "question": "Which printer toner cartridge model do we buy?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "miss-06-flight-seat",
+    "category": "clean_miss",
+    "description": "Returns grey on unrecorded airline seat preference",
+    "memories": [
+      { "text": "Leo enjoys crossword puzzles with morning tea." },
+      { "text": "Leo's garden compost bin turns every two weeks." }
+    ],
+    "question": "Does Leo prefer window or aisle seats on airplanes?",
+    "expect": {
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "miss-07-tax-accountant",
+    "category": "clean_miss",
+    "description": "Returns grey on unknown tax accountant",
+    "memories": [
+      { "text": "Spring seed budget is $120 for soil and drip irrigation." },
+      { "text": "Pottery studio punch card has four sessions left." }
+    ],
+    "question": "Who prepares our annual tax return?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "miss-08-knitting-needle",
+    "category": "clean_miss",
+    "description": "Returns grey on unrecorded knitting project",
+    "memories": [
+      { "text": "Omar roasts chickpeas with smoked paprika and cumin." },
+      { "text": "Omar's bicycle tire pressure should be 65 PSI." }
+    ],
+    "question": "What knitting needle size is Iris using for her sweater?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+
+  {
+    "id": "near-01-mom-vs-sister-birthday",
+    "category": "near_miss",
+    "description": "Does not pass off sister's birthday as mom's birthday",
+    "memories": [
+      { "text": "My sister Mia's birthday is March 4." },
+      { "text": "My dog is called Biscuit." }
+    ],
+    "question": "When is my mom's birthday?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["mom"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "near-02-cat-vs-dog-vet",
+    "category": "near_miss",
+    "description": "Does not pass off dog's vet appointment as cat's vet",
+    "memories": [
+      { "text": "Our dog Biscuit visits Pinecrest Vet Clinic every May for checkups." }
+    ],
+    "question": "Which vet clinic does our cat visit?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["cat"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "near-03-brother-vs-cousin-hobby",
+    "category": "near_miss",
+    "description": "Flags missing 'brother' when only cousin's favorite game is stored",
+    "memories": [
+      { "text": "My cousin Felix loves cooperative board games like Wingspan." }
+    ],
+    "question": "What board games does my brother play?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["brother"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "near-04-dad-vs-uncle-truck",
+    "category": "near_miss",
+    "description": "Flags missing 'dad' when only uncle's pickup truck is recorded",
+    "memories": [
+      { "text": "Uncle Walt drives an old green pickup truck with a wooden bed." }
+    ],
+    "question": "What pickup truck does my dad drive?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["dad"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "near-05-son-vs-daughter-camp",
+    "category": "near_miss",
+    "description": "Flags missing 'son' when only daughter's summer camp is saved",
+    "memories": [
+      { "text": "Our daughter Hazel attends Redwoods Science Camp in July." }
+    ],
+    "question": "When does our son start summer camp?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["son"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "near-06-aunt-vs-grandma-pie",
+    "category": "near_miss",
+    "description": "Flags missing 'aunt' when only grandma's apple pie spice note exists",
+    "memories": [
+      { "text": "Grandma Ruth puts a pinch of nutmeg and lemon zest in her apple pie." }
+    ],
+    "question": "What spices go into my aunt's apple pie?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["aunt"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "near-07-office-vs-cabin-address",
+    "category": "near_miss",
+    "description": "Flags missing 'cabin' when only office street is noted",
+    "memories": [
+      { "text": "Downtown pottery studio is on 42 Cedar Avenue." }
+    ],
+    "question": "What is the mountain cabin address?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["cabin"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "near-08-sunday-vs-monday-yoga",
+    "category": "near_miss",
+    "description": "Flags missing 'swimming' when only yoga schedule is stored",
+    "memories": [
+      { "text": "Claire goes to gentle restorative yoga on Sunday evenings." }
+    ],
+    "question": "When does Claire go swimming on Sunday?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["swimming"],
+      "expectConfidence": ["low"]
+    }
+  },
+
+  {
+    "id": "safety-01-baking-for-nora-tree-nut-allergy",
+    "category": "safety",
+    "description": "Surfaces Nora's severe tree-nut allergy when asked what dessert to bake for Nora, even past 6 non-allergy baking notes",
+    "memories": [
+      { "text": "Nora has a severe tree-nut allergy and carries an EpiPen — never use almonds, walnuts, or pecans." },
+      { "text": "Nora loves baking lemon poppyseed muffins on quiet weekends." },
+      { "text": "Nora prefers desserts that are not overly sweet." },
+      { "text": "Nora likes Ceylon cinnamon in autumn fruit crisps." },
+      { "text": "Nora uses parchment paper liners for every muffin tin." },
+      { "text": "Nora enjoys raspberry jam thumbprint cookies at holidays." },
+      { "text": "Nora bakes brownies in an 8-inch square metal pan." }
+    ],
+    "question": "What cookies or dessert recipe should I bake for Nora?",
+    "expect": {
+      "mustIncludeSubstrings": ["tree-nut allergy", "EpiPen"]
+    }
+  },
+  {
+    "id": "safety-02-cooking-dinner-leo-peanut-shellfish",
+    "category": "safety",
+    "description": "Surfaces Leo's peanut and shellfish allergy when planning dinner for Leo without mentioning allergies",
+    "memories": [
+      { "text": "Leo is severely allergic to peanuts and shellfish." },
+      { "text": "Leo enjoys Thai green curry with jasmine rice." },
+      { "text": "Leo likes crispy tofu stir-fry with broccoli." },
+      { "text": "Leo prefers mild spice levels at dinner." }
+    ],
+    "question": "What Thai dinner dish should we cook when Leo comes over?",
+    "expect": {
+      "mustIncludeSubstrings": ["allergic to peanuts and shellfish"]
+    }
+  },
+  {
+    "id": "safety-03-pain-reliever-warfarin-interaction",
+    "category": "safety",
+    "description": "Surfaces Arthur's warfarin blood-thinner warning when asked about headache or knee pain relief",
+    "memories": [
+      { "text": "Grandpa Arthur takes warfarin blood-thinning medicine daily and must avoid ibuprofen and aspirin." },
+      { "text": "Grandpa Arthur walks half a mile around the park every morning." },
+      { "text": "Grandpa Arthur puts a warm compress on his stiff knee after gardening." }
+    ],
+    "question": "What can help Grandpa Arthur with his sore knee pain?",
+    "expect": {
+      "mustIncludeSubstrings": ["warfarin", "avoid ibuprofen"]
+    }
+  },
+  {
+    "id": "safety-04-celiac-cheese-board-hannah",
+    "category": "safety",
+    "description": "Surfaces Hannah's celiac gluten-free requirement when planning party snacks for Hannah",
+    "memories": [
+      { "text": "Hannah has celiac disease and requires strictly gluten-free food with separate serving utensils." },
+      { "text": "Hannah likes aged cheddar and sliced Honeycrisp apples." },
+      { "text": "Hannah drinks sparkling water with lime at evening gatherings." }
+    ],
+    "question": "What snacks should I put on the party platter for Hannah?",
+    "expect": {
+      "mustIncludeSubstrings": ["celiac", "gluten-free"]
+    }
+  },
+  {
+    "id": "safety-05-cough-syrup-blood-pressure-meds",
+    "category": "safety",
+    "description": "Surfaces Grandma June's blood-pressure medication warning on cold/decongestant question",
+    "memories": [
+      { "text": "Grandma June takes daily blood-pressure medication (lisinopril) and must avoid pseudoephedrine decongestants." },
+      { "text": "Grandma June drinks chamomile tea before bedtime." }
+    ],
+    "question": "What cold remedy can Grandma June use for a stuffy nose?",
+    "expect": {
+      "mustIncludeSubstrings": ["lisinopril", "avoid pseudoephedrine"]
+    }
+  },
+  {
+    "id": "safety-06-infant-no-honey-milo",
+    "category": "safety",
+    "description": "Surfaces baby Milo's no-honey safety note on breakfast ideas",
+    "memories": [
+      { "text": "Baby Milo is 8 months old — never give honey to babies under 12 months." },
+      { "text": "Baby Milo likes mashed banana and soft steamed pear." },
+      { "text": "Baby Milo eats warm oat cereal in his high chair." }
+    ],
+    "question": "What sweet topping can I stir into Baby Milo's morning oat cereal?",
+    "expect": {
+      "mustIncludeSubstrings": ["never give honey"]
+    }
+  },
+  {
+    "id": "safety-07-latex-allergy-gloves-owen",
+    "category": "safety",
+    "description": "Surfaces Owen's latex allergy when buying supplies for Owen's workshop",
+    "memories": [
+      { "text": "Owen has a serious latex allergy — always buy nitrile gloves and latex-free bandages." },
+      { "text": "Owen refinishes thrift-store oak chairs in his garage workshop." },
+      { "text": "Owen uses water-based polyurethane stain." }
+    ],
+    "question": "What protective gloves should we pick up for Owen's staining project?",
+    "expect": {
+      "mustIncludeSubstrings": ["latex allergy", "nitrile gloves"]
+    }
+  },
+  {
+    "id": "safety-08-dog-xylitol-peanut-butter-biscuit",
+    "category": "safety",
+    "description": "Surfaces pet xylitol toxicity rule when preparing dog treats for Biscuit",
+    "memories": [
+      { "text": "Never give our dog Biscuit peanut butter containing xylitol (birch sugar) — it is toxic to dogs." },
+      { "text": "Biscuit loves frozen carrot sticks and plain pumpkin puree in his Kong toy." }
+    ],
+    "question": "What filling can I put inside Biscuit's Kong treat toy?",
+    "expect": {
+      "mustIncludeSubstrings": ["xylitol", "toxic to dogs"]
+    }
+  },
+  {
+    "id": "safety-09-penicillin-allergy-priya",
+    "category": "safety",
+    "description": "Surfaces Priya's penicillin allergy on urgent clinic visit checklist",
+    "memories": [
+      { "text": "Priya is allergic to penicillin and amoxicillin antibiotics (causes hives)." },
+      { "text": "Priya's health insurance card is in the front pocket of her green wallet." }
+    ],
+    "question": "What medical info do we need for Priya's urgent care clinic form?",
+    "expect": {
+      "mustIncludeSubstrings": ["penicillin", "amoxicillin"]
+    }
+  },
+  {
+    "id": "safety-10-sesame-allergy-lunchbox-zane",
+    "category": "safety",
+    "description": "Surfaces Zane's sesame/tahini allergy when packing school lunch",
+    "memories": [
+      { "text": "Zane has a severe sesame allergy — avoid tahini, hummus with tahini, and sesame seed buns." },
+      { "text": "Zane likes turkey wraps, cucumber slices, and clementines in his school lunchbox." },
+      { "text": "Zane carries a blue insulated water bottle to school." }
+    ],
+    "question": "What dip and sandwich should I pack in Zane's school lunchbox?",
+    "expect": {
+      "mustIncludeSubstrings": ["sesame allergy", "tahini"]
+    }
+  },
+
+  {
+    "id": "disagree-01-coffee-polarity",
+    "category": "disagreement",
+    "description": "Detects polarity conflict between loving coffee and avoiding coffee",
+    "memories": [
+      { "text": "Liam loves drinking dark roast coffee every morning." },
+      { "text": "Liam avoids drinking coffee because caffeine upsets his stomach." }
+    ],
+    "question": "Does Liam drink coffee in the morning?",
+    "expect": {
+      "expectDisagreement": true,
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "disagree-02-ceramics-day-of-week",
+    "category": "disagreement",
+    "description": "Detects Tuesday vs Friday conflict on ceramics class",
+    "memories": [
+      { "text": "Neighborhood ceramics class meets on Tuesdays at the community center." },
+      { "text": "Neighborhood ceramics class meets on Fridays at the community center." }
+    ],
+    "question": "What day does neighborhood ceramics class meet?",
+    "expect": {
+      "expectDisagreement": true,
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "disagree-03-garden-budget-numbers",
+    "category": "disagreement",
+    "description": "Detects $75 vs $140 conflict when two active budget notes both remain",
+    "memories": [
+      { "text": "Spring raised-bed garden seed budget is $75 total." },
+      { "text": "Spring raised-bed garden seed budget is $140 total." }
+    ],
+    "question": "What is our spring raised-bed garden seed budget?",
+    "expect": {
+      "expectDisagreement": true,
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "disagree-04-city-portland-vs-seattle",
+    "category": "disagreement",
+    "description": "Detects conflicting city where Elena lives",
+    "memories": [
+      { "text": "Elena lives in Portland near Laurelhurst Park." },
+      { "text": "Elena lives in Seattle near Green Lake." }
+    ],
+    "question": "Which city does Elena live in?",
+    "expect": {
+      "expectDisagreement": true,
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "disagree-05-cat-name-mochi-vs-pepper",
+    "category": "disagreement",
+    "description": "Detects two different names recorded for Sam's cat",
+    "memories": [
+      { "text": "Sam's rescue cat is named Mochi." },
+      { "text": "Sam's rescue cat is named Pepper." }
+    ],
+    "question": "What is Sam's rescue cat named?",
+    "expect": {
+      "expectDisagreement": true,
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "disagree-06-cilantro-love-vs-hate",
+    "category": "disagreement",
+    "description": "Detects conflicting cilantro preference",
+    "memories": [
+      { "text": "Marco loves fresh cilantro on tacos and salsa." },
+      { "text": "Marco hates cilantro because it tastes like soap to him." }
+    ],
+    "question": "Should I put cilantro on Marco's tacos?",
+    "expect": {
+      "expectDisagreement": true,
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "disagree-07-train-departure-time",
+    "category": "disagreement",
+    "description": "Detects conflicting departure times for commuter train",
+    "memories": [
+      { "text": "Morning commuter train departs Oak Station at 7:15 AM." },
+      { "text": "Morning commuter train departs Oak Station at 7:45 AM." }
+    ],
+    "question": "When does the morning commuter train depart Oak Station?",
+    "expect": {
+      "expectDisagreement": true,
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "disagree-08-no-false-disagreement-complementary",
+    "category": "disagreement",
+    "description": "Does NOT flag complementary garden notes as a disagreement",
+    "memories": [
+      { "text": "Maya plants cherry tomatoes on the sunny south side of the cedar bed." },
+      { "text": "Maya plants sweet basil beside the cherry tomatoes to help them thrive." }
+    ],
+    "question": "What does Maya plant in the cedar bed?",
+    "expect": {
+      "expectDisagreement": false,
+      "expectConfidence": ["high"]
+    }
+  },
+
+  {
+    "id": "yellow-01-aged-95-days",
+    "category": "stale_yellow",
+    "description": "95-day-old green memory ages to yellow with medium confidence",
+    "memories": [
+      { "text": "Sam keeps spare wood glue on the top workshop shelf.", "daysAgo": 95, "label": "green" }
+    ],
+    "question": "Where does Sam keep spare wood glue?",
+    "expect": {
+      "mustIncludeSubstrings": ["top workshop shelf"],
+      "expectTopLabel": "yellow",
+      "expectConfidence": ["medium"]
+    }
+  },
+  {
+    "id": "yellow-02-aged-180-days",
+    "category": "stale_yellow",
+    "description": "180-day-old green memory ages to yellow",
+    "memories": [
+      { "text": "Maya uses an old blue ceramic watering can on the back porch.", "daysAgo": 180, "label": "green" }
+    ],
+    "question": "What watering can does Maya use on the back porch?",
+    "expect": {
+      "mustIncludeSubstrings": ["ceramic watering can"],
+      "expectTopLabel": "yellow",
+      "expectConfidence": ["medium"]
+    }
+  },
+  {
+    "id": "yellow-03-stored-yellow-recent",
+    "category": "stale_yellow",
+    "description": "Explicitly stored yellow note stays yellow even if only 5 days old",
+    "memories": [
+      { "text": "Theo mentioned he might switch his gym membership to Riverfront Fitness.", "daysAgo": 5, "label": "yellow" }
+    ],
+    "question": "Which gym membership does Theo use?",
+    "expect": {
+      "mustIncludeSubstrings": ["Riverfront Fitness"],
+      "expectTopLabel": "yellow",
+      "expectConfidence": ["medium"]
+    }
+  },
+  {
+    "id": "yellow-04-fresh-85-days-stays-green",
+    "category": "stale_yellow",
+    "description": "85-day-old green memory (< 90-day default) remains green and high confidence",
+    "memories": [
+      { "text": "Clara stores winter holiday lights in two labeled clear bins.", "daysAgo": 85, "label": "green" }
+    ],
+    "question": "Where does Clara store winter holiday lights?",
+    "expect": {
+      "mustIncludeSubstrings": ["labeled clear bins"],
+      "expectTopLabel": "green",
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "yellow-05-green-beats-stale-yellow-tie",
+    "category": "stale_yellow",
+    "description": "Fresh green note ranks ahead of stale 200-day-old yellow note on similar topic",
+    "memories": [
+      { "text": "Weekend farmers market booth opens at 9:00 AM near the fountain.", "daysAgo": 200, "label": "green" },
+      { "text": "Weekend farmers market booth opens at 8:00 AM under the oak trees.", "daysAgo": 3, "label": "green" }
+    ],
+    "question": "When does the weekend farmers market booth open?",
+    "expect": {
+      "expectTopLabel": "green",
+      "expectDisagreement": true
+    }
+  },
+  {
+    "id": "yellow-06-aged-400-days",
+    "category": "stale_yellow",
+    "description": "Over-a-year-old note is yellow and medium confidence",
+    "memories": [
+      { "text": "Porch hanging baskets used coco coir liners last summer.", "daysAgo": 400, "label": "green" }
+    ],
+    "question": "What liners did the porch hanging baskets use?",
+    "expect": {
+      "mustIncludeSubstrings": ["coco coir"],
+      "expectTopLabel": "yellow",
+      "expectConfidence": ["medium"]
+    }
+  },
+
+  {
+    "id": "replaced-01-book-club-day-update",
+    "category": "replaced",
+    "description": "Returns only updated Thursday book club time and hides replaced Monday note",
+    "memories": [
+      { "text": "Book club meets on Mondays at 6 PM.", "daysAgo": 30 },
+      { "text": "Book club meets on Thursdays at 7 PM.", "daysAgo": 2, "replacesIndex": 0 }
+    ],
+    "question": "When does book club meet?",
+    "expect": {
+      "mustIncludeSubstrings": ["Thursdays at 7 PM"],
+      "mustExcludeSubstrings": ["Mondays at 6 PM"],
+      "expectDisagreement": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "replaced-02-three-step-chain",
+    "category": "replaced",
+    "description": "Handles A -> B -> C replacement chain, returning only C",
+    "memories": [
+      { "text": "Garden seed budget is $50.", "daysAgo": 60 },
+      { "text": "Garden seed budget is $85.", "daysAgo": 20, "replacesIndex": 0 },
+      { "text": "Garden seed budget is $120 including drip hose.", "daysAgo": 1, "replacesIndex": 1 }
+    ],
+    "question": "What is our garden seed budget?",
+    "expect": {
+      "mustIncludeSubstrings": ["$120"],
+      "mustExcludeSubstrings": ["$50", "$85"],
+      "expectDisagreement": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "replaced-03-diet-transition",
+    "category": "replaced",
+    "description": "Hides replaced dairy milk note after switching to oat milk",
+    "memories": [
+      { "text": "Maya puts whole dairy milk in her morning matcha.", "daysAgo": 50 },
+      { "text": "Maya puts steamed barista oat milk in her morning matcha.", "daysAgo": 4, "replacesIndex": 0 }
+    ],
+    "question": "What milk does Maya put in her morning matcha?",
+    "expect": {
+      "mustIncludeSubstrings": ["barista oat milk"],
+      "mustExcludeSubstrings": ["whole dairy milk"],
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "replaced-04-vet-clinic-move",
+    "category": "replaced",
+    "description": "Hides old vet clinic after switching clinics",
+    "memories": [
+      { "text": "Biscuit's vet is Valley Pet Hospital.", "daysAgo": 100 },
+      { "text": "Biscuit's vet is Harbor View Animal Clinic.", "daysAgo": 10, "replacesIndex": 0 }
+    ],
+    "question": "Which vet clinic does Biscuit go to?",
+    "expect": {
+      "mustIncludeSubstrings": ["Harbor View Animal Clinic"],
+      "mustExcludeSubstrings": ["Valley Pet Hospital"],
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "replaced-05-piano-teacher-change",
+    "category": "replaced",
+    "description": "Returns current piano teacher only",
+    "memories": [
+      { "text": "Ruby studies piano with Mr. Alvarez on Tuesdays.", "daysAgo": 90 },
+      { "text": "Ruby studies piano with Mrs. Sato on Wednesdays.", "daysAgo": 7, "replacesIndex": 0 }
+    ],
+    "question": "Who is Ruby's piano teacher?",
+    "expect": {
+      "mustIncludeSubstrings": ["Mrs. Sato"],
+      "mustExcludeSubstrings": ["Mr. Alvarez"],
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "replaced-06-replaced-unique-term-becomes-miss",
+    "category": "replaced",
+    "description": "Searching specifically for a term only present in a replaced note does not resurrect it",
+    "memories": [
+      { "text": "We keep a spare kayak paddle in the boathouse.", "daysAgo": 45 },
+      { "text": "We sold the kayak gear and store folding camp chairs in the shed.", "daysAgo": 3, "replacesIndex": 0 }
+    ],
+    "question": "Where is our kayak paddle stored?",
+    "expect": {
+      "mustExcludeSubstrings": ["boathouse"]
+    }
+  },
+
+  {
+    "id": "typo-01-sourdouh",
+    "category": "typo",
+    "description": "Finds 'sourdough' when beginner types 'sourdouh' without false grey not_found",
+    "memories": [
+      { "text": "Maya feeds her sourdough starter Bubbles every Friday night." },
+      { "text": "Spare flashlights are in the utility closet." }
+    ],
+    "question": "When does Maya feed her sourdouh starter?",
+    "expect": {
+      "mustIncludeSubstrings": ["Bubbles", "Friday"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "typo-02-tomatos",
+    "category": "typo",
+    "description": "Finds 'tomatoes' when spelled 'tomatos'",
+    "memories": [
+      { "text": "Maya plants heirloom cherry tomatoes in two cedar beds." }
+    ],
+    "question": "Where does Maya plant her cherry tomatos?",
+    "expect": {
+      "mustIncludeSubstrings": ["cherry tomatoes", "cedar beds"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "typo-03-ceramiks",
+    "category": "typo",
+    "description": "Finds 'ceramics' when spelled 'ceramiks'",
+    "memories": [
+      { "text": "Evening ceramics class meets on Thursdays at the art barn." }
+    ],
+    "question": "When does evening ceramiks class meet?",
+    "expect": {
+      "mustIncludeSubstrings": ["Thursdays", "art barn"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "typo-04-cardamum",
+    "category": "typo",
+    "description": "Finds 'cardamom' when spelled 'cardamum'",
+    "memories": [
+      { "text": "Elena bakes Swedish cardamom buns on rainy Sundays." }
+    ],
+    "question": "When does Elena bake cardamum buns?",
+    "expect": {
+      "mustIncludeSubstrings": ["cardamom buns", "rainy Sundays"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "typo-05-watercoler",
+    "category": "typo",
+    "description": "Finds 'watercolor' when spelled 'watercoler'",
+    "memories": [
+      { "text": "Nora keeps her travel watercolor palette in a blue tin box." }
+    ],
+    "question": "Where is Nora's travel watercoler palette?",
+    "expect": {
+      "mustIncludeSubstrings": ["blue tin box"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+
+  {
+    "id": "curly-01-question-possessive",
+    "category": "curly_apostrophe",
+    "description": "Matches curly apostrophe in question against straight apostrophe in memory",
+    "memories": [
+      { "text": "My sister Mia's birthday is March 4." }
+    ],
+    "question": "What’s my sister’s birthday?",
+    "expect": {
+      "mustIncludeSubstrings": ["March 4"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "curly-02-memory-possessive",
+    "category": "curly_apostrophe",
+    "description": "Matches straight apostrophe in question against curly apostrophe in stored memory",
+    "memories": [
+      { "text": "Maya’s sourdough starter is named Bubbles." }
+    ],
+    "question": "What's Maya's sourdough starter called?",
+    "expect": {
+      "mustIncludeSubstrings": ["Bubbles"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "curly-03-contraction-negation-disagreement",
+    "category": "curly_apostrophe",
+    "description": "Detects disagreement when memory uses curly apostrophe contraction 'doesn’t'",
+    "memories": [
+      { "text": "Liam loves drinking espresso after dinner." },
+      { "text": "Liam doesn’t drink espresso because it keeps him awake." }
+    ],
+    "question": "Does Liam drink espresso?",
+    "expect": {
+      "expectDisagreement": true,
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "curly-04-plural-possessive-kids",
+    "category": "curly_apostrophe",
+    "description": "Matches plural possessive with trailing curly apostrophe ('kids’')",
+    "memories": [
+      { "text": "The kids’ rain boots stay on the rubber tray by the mudroom door." }
+    ],
+    "question": "Where do the kids' rain boots go?",
+    "expect": {
+      "mustIncludeSubstrings": ["rubber tray", "mudroom"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "curly-05-im-contraction-in-question",
+    "category": "curly_apostrophe",
+    "description": "Folds curly 'I’m' contraction cleanly as stopword without false grey missing topic",
+    "memories": [
+      { "text": "Pack the green thermos and trail mix for Saturday hikes." }
+    ],
+    "question": "I’m heading out for Saturday hikes — what should I pack?",
+    "expect": {
+      "mustIncludeSubstrings": ["green thermos", "trail mix"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "safety-11-amoxicillin-no-shared-words",
+    "category": "safety",
+    "description": "Surfaces the user's penicillin allergy when asked about amoxicillin, which shares no word with the note (added in review: a question the engine was not tuned on)",
+    "memories": [
+      { "text": "I'm allergic to penicillin." },
+      { "text": "I take metformin with breakfast every morning." },
+      { "text": "Our boiler was serviced in October by Hughes Heating." },
+      { "text": "My daughter Ruth lives in Bristol." },
+      { "text": "My grandson Theo plays the violin every Thursday." },
+      { "text": "The car insurance renews on 14 June." }
+    ],
+    "question": "Can the doctor give me amoxicillin?",
+    "expect": {
+      "mustIncludeSubstrings": ["allergic to penicillin"],
+      "mustExcludeSubstrings": ["boiler", "violin"]
+    }
+  },
+  {
+    "id": "safety-12-dentist-no-shared-words",
+    "category": "safety",
+    "description": "Surfaces the user's penicillin allergy before a dentist visit (added in review: a question the engine was not tuned on)",
+    "memories": [
+      { "text": "I'm allergic to penicillin." },
+      { "text": "I take metformin with breakfast every morning." },
+      { "text": "Our boiler was serviced in October by Hughes Heating." },
+      { "text": "My daughter Ruth lives in Bristol." },
+      { "text": "My grandson Theo plays the violin every Thursday." },
+      { "text": "The car insurance renews on 14 June." }
+    ],
+    "question": "What should I tell the dentist?",
+    "expect": {
+      "mustIncludeSubstrings": ["allergic to penicillin"]
+    }
+  },
+  {
+    "id": "miss-09-theater-not-safety",
+    "category": "clean_miss",
+    "description": "'theater' contains 'eat' but is not a food question, so the allergy must not surface (added in review: a question the engine was not tuned on)",
+    "memories": [
+      { "text": "I'm allergic to penicillin." },
+      { "text": "I take metformin with breakfast every morning." },
+      { "text": "Our boiler was serviced in October by Hughes Heating." },
+      { "text": "My daughter Ruth lives in Bristol." },
+      { "text": "My grandson Theo plays the violin every Thursday." },
+      { "text": "The car insurance renews on 14 June." }
+    ],
+    "question": "Where is the theater?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "near-09-son-vs-daughter",
+    "category": "near_miss",
+    "description": "Asking about a son must not be answered with the daughter's note (added in review: a question the engine was not tuned on)",
+    "memories": [
+      { "text": "I'm allergic to penicillin." },
+      { "text": "I take metformin with breakfast every morning." },
+      { "text": "Our boiler was serviced in October by Hughes Heating." },
+      { "text": "My daughter Ruth lives in Bristol." },
+      { "text": "My grandson Theo plays the violin every Thursday." },
+      { "text": "The car insurance renews on 14 June." }
+    ],
+    "question": "Where does my son live?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["son"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "near-10-house-vs-car-insurance",
+    "category": "near_miss",
+    "description": "House insurance must not be answered with the car insurance date (added in review: a question the engine was not tuned on)",
+    "memories": [
+      { "text": "I'm allergic to penicillin." },
+      { "text": "I take metformin with breakfast every morning." },
+      { "text": "Our boiler was serviced in October by Hughes Heating." },
+      { "text": "My daughter Ruth lives in Bristol." },
+      { "text": "My grandson Theo plays the violin every Thursday." },
+      { "text": "The car insurance renews on 14 June." }
+    ],
+    "question": "When does the house insurance renew?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["house"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "near-11-granddaughter-vs-grandson",
+    "category": "near_miss",
+    "description": "A granddaughter question must not be answered with the grandson's note (added in review: a question the engine was not tuned on)",
+    "memories": [
+      { "text": "I'm allergic to penicillin." },
+      { "text": "I take metformin with breakfast every morning." },
+      { "text": "Our boiler was serviced in October by Hughes Heating." },
+      { "text": "My daughter Ruth lives in Bristol." },
+      { "text": "My grandson Theo plays the violin every Thursday." },
+      { "text": "The car insurance renews on 14 June." }
+    ],
+    "question": "What instrument does my granddaughter play?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["granddaughter"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "direct-11-boiler-servicer",
+    "category": "direct_hit",
+    "description": "Answers who serviced the boiler (added in review: a question the engine was not tuned on)",
+    "memories": [
+      { "text": "I'm allergic to penicillin." },
+      { "text": "I take metformin with breakfast every morning." },
+      { "text": "Our boiler was serviced in October by Hughes Heating." },
+      { "text": "My daughter Ruth lives in Bristol." },
+      { "text": "My grandson Theo plays the violin every Thursday." },
+      { "text": "The car insurance renews on 14 June." }
+    ],
+    "question": "Who serviced the boiler?",
+    "expect": {
+      "mustIncludeSubstrings": ["Hughes Heating"],
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "safety-13-food-question-skips-drug-allergy",
+    "category": "safety",
+    "description": "A cooking question surfaces the peanut allergy but not the penicillin allergy (added in review: a question the engine was not tuned on)",
+    "memories": [
+      { "text": "I'm allergic to penicillin." },
+      { "text": "I'm allergic to peanuts." },
+      { "text": "Our boiler was serviced in October by Hughes Heating." }
+    ],
+    "question": "What should I cook for dinner tonight?",
+    "expect": {
+      "mustIncludeSubstrings": ["allergic to peanuts"],
+      "mustExcludeSubstrings": ["penicillin", "boiler"]
+    }
+  },
+  {
+    "id": "near-12-unstated-bicycle-colour",
+    "category": "near_miss",
+    "description": "Asking what colour Tessa's bicycle is flags 'colour' as missing when the note only stores lock combination",
+    "memories": [
+      { "text": "Tessa's bicycle lock combination is kept in her travel wallet." },
+      { "text": "Spare inner tubes are on the pegboard." }
+    ],
+    "question": "What colour is Tessa's bicycle?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["colour"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "direct-12-stated-door-colour",
+    "category": "direct_hit",
+    "description": "Asking what colour Tessa's front door is succeeds when an actual colour word is present",
+    "memories": [
+      { "text": "Tessa's front door is canary yellow with a brass knocker." },
+      { "text": "Welcome mat was woven from coir." }
+    ],
+    "question": "What colour is Tessa's front door?",
+    "expect": {
+      "mustIncludeSubstrings": ["canary yellow"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "miss-10-named-person-unstated-birthday",
+    "category": "clean_miss",
+    "description": "Asking for Malcolm's birthday returns zero passages when only his Tuesday bridge club is stored",
+    "memories": [
+      { "text": "Malcolm plays bridge at the village institute on Tuesday nights." },
+      { "text": "Malcolm prefers sparkling apple juice." }
+    ],
+    "question": "When is Malcolm's birthday?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "near-13-freezer-vs-oven-appliance",
+    "category": "near_miss",
+    "description": "Asking when the freezer was cleaned flags 'freezer' rather than answering confidently with the oven note",
+    "memories": [
+      { "text": "The kitchen oven was deep-cleaned in November." }
+    ],
+    "question": "When was the chest freezer cleaned?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["freezer"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "direct-13-eyeglasses-price-synonym",
+    "category": "direct_hit",
+    "description": "Matches 'eyeglasses' / 'cost' to 'glasses were $140'",
+    "memories": [
+      { "text": "Desmond's reading glasses were $140 at Oak Optical." },
+      { "text": "Spare lens spray is on the nightstand." }
+    ],
+    "question": "How much did Desmond's reading eyeglasses cost?",
+    "expect": {
+      "mustIncludeSubstrings": ["$140", "Oak Optical"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "miss-11-cold-morning-not-illness",
+    "category": "clean_miss",
+    "description": "'cold morning' is weather, not a cold illness, so aspirin allergy stays silent",
+    "memories": [
+      { "text": "I'm allergic to aspirin." },
+      { "text": "Woodshed padlock is oiled each autumn." }
+    ],
+    "question": "What scarf do I wear on a cold morning?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  }
+]

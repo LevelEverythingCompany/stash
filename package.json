@@ -1,0 +1,50 @@
+{
+  "name": "stash-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "A friendly desktop app that gives your AI a memory you can open, read, and trust.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:rust": "cargo test --workspace",
+    "test:all": "npm run test && npm run test:rust",
+    "eval": "node scripts/run-eval.mjs",
+    "eval:notes": "node scripts/run-note-eval.mjs",
+    "eval:team": "node scripts/run-team-eval.mjs",
+    "eval:round7": "node scripts/run-round7-eval.mjs",
+    "sync-brand": "node scripts/sync-brand.mjs",
+    "secret-guard": "node scripts/secret-guard.mjs --all",
+    "secret-guard:history": "node scripts/secret-guard.mjs --history",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "build:installer": "node scripts/build-installer.mjs",
+    "release:local": "node scripts/release.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.5.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.5.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "axe-core": "4.14.1",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "parse5": "^8.1.1"
+  }
+}

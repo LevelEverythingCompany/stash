@@ -1,0 +1,11 @@
+[package]
+name = "stash-mcp"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono.workspace = true
+serde_json.workspace = true
+stash-core = { path = "../stash-core" }

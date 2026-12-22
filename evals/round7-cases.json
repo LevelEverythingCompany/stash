@@ -1,0 +1,559 @@
+{
+  "description": "Round 7 development cases: fictional checks for secret masking, privacy labels, capture, skills and errands, used while building. The unseen holdout is evals/round7-holdout.json. Placeholders like {{FAKE_GITHUB_TOKEN}} are expanded to made-up keys by the runner.",
+  "cases": [
+    {
+      "id": "r7d-mask-01-door-code",
+      "kind": "mask",
+      "text": "Back door code: 5590, then turn left at the hall.",
+      "expectContains": [
+        "Back door code",
+        "[hidden secret]",
+        "turn left at the hall"
+      ],
+      "expectNotContains": [
+        "5590"
+      ]
+    },
+    {
+      "id": "r7d-mask-02-pin-is",
+      "kind": "mask",
+      "text": "The bike lock PIN is 7731 so don't lose it.",
+      "expectContains": [
+        "[hidden secret]",
+        "don't lose it"
+      ],
+      "expectNotContains": [
+        "7731"
+      ]
+    },
+    {
+      "id": "r7d-mask-03-password-is-plain-word",
+      "kind": "mask",
+      "text": "The password is long and boring, so write it down somewhere safe.",
+      "expectContains": [
+        "The password is long and boring"
+      ],
+      "expectNotContains": [
+        "[hidden secret]"
+      ]
+    },
+    {
+      "id": "r7d-mask-04-token-equals",
+      "kind": "mask",
+      "text": "music_token = {{FAKE_GITHUB_TOKEN}}\nnext line stays",
+      "expectContains": [
+        "[hidden secret]",
+        "next line stays"
+      ],
+      "expectNotContains": [
+        "{{FAKE_GITHUB_TOKEN}}"
+      ]
+    },
+    {
+      "id": "r7d-mask-05-times-and-phones",
+      "kind": "mask",
+      "text": "Meeting on 2026-03-04 at 14:30 in room 12B. Call +44 20 7946 0958 if late. Version 10.2.3 is fine.",
+      "expectContains": [
+        "2026-03-04",
+        "14:30",
+        "room 12B",
+        "+44 20 7946 0958",
+        "10.2.3"
+      ],
+      "expectNotContains": [
+        "[hidden secret]"
+      ]
+    },
+    {
+      "id": "r7d-mask-06-card-and-isbn",
+      "kind": "mask",
+      "text": "Hire card 5555 5555 5555 4444. Book ISBN 978-0-306-40615-7 is on the shelf.",
+      "expectContains": [
+        "[hidden secret]",
+        "978-0-306-40615-7",
+        "on the shelf"
+      ],
+      "expectNotContains": [
+        "5555 5555 5555 4444"
+      ]
+    },
+    {
+      "id": "r7d-mask-07-key-in-brackets",
+      "kind": "mask",
+      "text": "Old storage login ({{FAKE_AWS_KEY}}) was retired in May.",
+      "expectContains": [
+        "[hidden secret]",
+        "retired in May"
+      ],
+      "expectNotContains": [
+        "{{FAKE_AWS_KEY}}"
+      ]
+    },
+    {
+      "id": "r7d-mask-08-two-secrets",
+      "kind": "mask",
+      "text": "Key one {{FAKE_OPENAI_KEY}} and the gate pin: 1904.",
+      "expectContains": [
+        "Key one [hidden secret]",
+        "gate pin: [hidden secret]"
+      ],
+      "expectNotContains": [
+        "1904",
+        "{{FAKE_OPENAI_KEY}}"
+      ]
+    },
+    {
+      "id": "r7d-ask-09-code-in-normal-note",
+      "kind": "ask",
+      "view": "ai",
+      "notes": [
+        {
+          "path": "Home/Siren.md",
+          "content": "---\ntitle: Siren\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\n---\n# Siren\n\n## Where\nThe siren is above the porch. Alarm code: 1234.\n"
+        }
+      ],
+      "question": "Where is the siren?",
+      "expectContains": [
+        "above the porch",
+        "[hidden secret]"
+      ],
+      "expectNotContains": [
+        "1234"
+      ]
+    },
+    {
+      "id": "r7d-ask-10-secret-note-left-out-other-answers",
+      "kind": "ask",
+      "view": "ai",
+      "notes": [
+        {
+          "path": "Home/Safe.md",
+          "content": "---\ntitle: Safe\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\nprivacy: needs-redaction\n---\n# Safe\n\n## Spare key\nThe spare key for the safe is taped under the drawer.\n"
+        },
+        {
+          "path": "Home/Keys.md",
+          "content": "---\ntitle: Keys\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\n---\n# Keys\n\n## Spare key\nThe spare house key is with the neighbour at number 9.\n"
+        }
+      ],
+      "question": "Where is the spare key?",
+      "expectContains": [
+        "neighbour at number 9",
+        "left out"
+      ],
+      "expectNotContains": [
+        "under the drawer"
+      ]
+    },
+    {
+      "id": "r7d-ask-11-stash-spelling-secret",
+      "kind": "ask",
+      "view": "ai",
+      "notes": [
+        {
+          "path": "Money/Bank.md",
+          "content": "---\ntitle: Bank\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\nprivacy: secret\n---\n# Bank\n\n## Branch\nThe bank branch is on Mill Street next to the bakery.\n"
+        }
+      ],
+      "question": "Where is the bank branch?",
+      "expectContains": [
+        "left out"
+      ],
+      "expectNotContains": [
+        "Mill Street"
+      ]
+    },
+    {
+      "id": "r7d-ask-12-personal-is-private",
+      "kind": "ask",
+      "view": "ai",
+      "notes": [
+        {
+          "path": "Health/Dentist.md",
+          "content": "---\ntitle: Dentist\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\nprivacy: personal\n---\n# Dentist\n\n## Check-up\nThe dentist check-up is every six months.\n"
+        }
+      ],
+      "question": "How often is the dentist check-up?",
+      "expectContains": [
+        "every six months",
+        "keep it between you and the user"
+      ]
+    },
+    {
+      "id": "r7d-ask-13-normal-note-no-notice",
+      "kind": "ask",
+      "view": "ai",
+      "notes": [
+        {
+          "path": "Garden/Tomatoes.md",
+          "content": "---\ntitle: Tomatoes\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\n---\n# Tomatoes\n\n## Watering\nWater the tomatoes every evening in July.\n"
+        }
+      ],
+      "question": "When do I water the tomatoes?",
+      "expectContains": [
+        "every evening in July"
+      ],
+      "expectNotContains": [
+        "keep it between",
+        "left out"
+      ]
+    },
+    {
+      "id": "r7d-ask-14-app-view-sees-secret-note",
+      "kind": "ask",
+      "view": "app",
+      "notes": [
+        {
+          "path": "Money/Bank.md",
+          "content": "---\ntitle: Bank\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\nprivacy: needs-redaction\n---\n# Bank\n\n## Branch\nThe bank branch is on Mill Street next to the bakery.\n"
+        }
+      ],
+      "question": "Where is the bank branch?",
+      "expectContains": [
+        "Mill Street"
+      ],
+      "expectNotContains": [
+        "left out"
+      ]
+    },
+    {
+      "id": "r7d-capture-15-frontmatter-title",
+      "kind": "capture",
+      "steps": [
+        {
+          "write": [
+            {
+              "path": "quick.txt",
+              "content": "---\ntitle: Boiler service\n---\nService booked for the 12th."
+            }
+          ]
+        }
+      ],
+      "expectContains": [
+        "step 1: new 1, new versions 0, unchanged 0, skipped 0",
+        "Inbox/quick.md | Boiler service | unconfirmed | normal"
+      ]
+    },
+    {
+      "id": "r7d-capture-16-too-deep-skipped",
+      "kind": "capture",
+      "steps": [
+        {
+          "write": [
+            {
+              "path": "a/b/c/d/e/deep.md",
+              "content": "Too deep."
+            },
+            {
+              "path": "a/b/c/d/ok.md",
+              "content": "Deep enough."
+            }
+          ]
+        }
+      ],
+      "expectContains": [
+        "step 1: new 1, new versions 0, unchanged 0, skipped 1",
+        "Inbox/a/b/c/d/ok.md"
+      ],
+      "expectNotContains": [
+        "deep.md"
+      ]
+    },
+    {
+      "id": "r7d-capture-17-same-content-rewritten",
+      "kind": "capture",
+      "steps": [
+        {
+          "write": [
+            {
+              "path": "Bins.md",
+              "content": "Blue bin on Monday."
+            }
+          ]
+        },
+        {
+          "write": [
+            {
+              "path": "Bins.md",
+              "content": "Blue bin on Monday."
+            }
+          ]
+        }
+      ],
+      "expectContains": [
+        "step 2: new 0, new versions 0, unchanged 1, skipped 0"
+      ],
+      "expectNotContains": [
+        "(2).md"
+      ]
+    },
+    {
+      "id": "r7d-capture-18-password-file",
+      "kind": "capture",
+      "steps": [
+        {
+          "write": [
+            {
+              "path": "Router.md",
+              "content": "# Router\n\nadmin password: Copper-Fox-19"
+            }
+          ]
+        }
+      ],
+      "expectContains": [
+        "Inbox/Router.md | Router | unconfirmed | needs-redaction"
+      ]
+    },
+    {
+      "id": "r7d-capture-19-three-versions",
+      "kind": "capture",
+      "steps": [
+        {
+          "write": [
+            {
+              "path": "Plan.md",
+              "content": "One."
+            }
+          ]
+        },
+        {
+          "write": [
+            {
+              "path": "Plan.md",
+              "content": "Two, longer."
+            }
+          ]
+        },
+        {
+          "write": [
+            {
+              "path": "Plan.md",
+              "content": "Three, longest of all."
+            }
+          ]
+        }
+      ],
+      "expectContains": [
+        "step 3: new 0, new versions 1",
+        "Inbox/Plan (2).md | Plan | unconfirmed | normal | replaced by Inbox/Plan (3).md",
+        "Inbox/Plan (3).md"
+      ]
+    },
+    {
+      "id": "r7d-capture-20-brackets-in-name",
+      "kind": "capture",
+      "steps": [
+        {
+          "write": [
+            {
+              "path": "Notes [draft].md",
+              "content": "Draft notes."
+            }
+          ]
+        }
+      ],
+      "expectContains": [
+        "Inbox/Notes [draft].md",
+        "inbox files kept: 1"
+      ]
+    },
+    {
+      "id": "r7d-skills-21-builtins-listed",
+      "kind": "skills",
+      "skills": [],
+      "call": "list",
+      "expectContains": [
+        "stash-notebook",
+        "stash-team",
+        "stash-capture",
+        "built in"
+      ]
+    },
+    {
+      "id": "r7d-skills-22-use-builtin",
+      "kind": "skills",
+      "skills": [],
+      "call": "use:stash-capture",
+      "expectContains": [
+        "Skill: stash-capture (built in)",
+        "File now"
+      ]
+    },
+    {
+      "id": "r7d-skills-23-unknown-skill",
+      "kind": "skills",
+      "skills": [],
+      "call": "use:moon-base",
+      "expectContains": [
+        "There's no skill called 'moon-base'"
+      ]
+    },
+    {
+      "id": "r7d-skills-24-two-waiting",
+      "kind": "skills",
+      "skills": [
+        {
+          "name": "plant-log",
+          "description": "Log plants.",
+          "instructions": "Write plant names down.",
+          "by": "ai"
+        },
+        {
+          "name": "tidy-desk",
+          "description": "Tidy the desk note.",
+          "instructions": "Sort the desk note.",
+          "by": "ai"
+        }
+      ],
+      "call": "list",
+      "expectContains": [
+        "2 suggested skills are waiting for the user's approval"
+      ],
+      "expectNotContains": [
+        "plant-log",
+        "tidy-desk"
+      ]
+    },
+    {
+      "id": "r7d-skills-25-name-normalised",
+      "kind": "skills",
+      "skills": [
+        {
+          "name": "Bin Day",
+          "description": "Which bin goes out.",
+          "instructions": "Check the Bins note.",
+          "by": "you"
+        }
+      ],
+      "call": "use:bin-day",
+      "expectContains": [
+        "Skill: bin-day (written by you)",
+        "Check the Bins note."
+      ]
+    },
+    {
+      "id": "r7d-errand-26-is-it-done",
+      "kind": "errand",
+      "notes": [
+        {
+          "path": "Projects/Kitchen/Overview.md",
+          "content": "---\ntitle: Kitchen\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\nproject: Kitchen\n---\n# Kitchen\n\n## Plan\nNew worktop and tiles.\n\n- [ ] Pick the tile colour\n"
+        }
+      ],
+      "projects": [
+        {
+          "name": "Kitchen",
+          "goal": "A finished kitchen",
+          "next_step": "Pick the tile colour"
+        }
+      ],
+      "request": "is the Kitchen done?",
+      "expectContains": [
+        "Ran: is it done for Kitchen",
+        "Open tasks (1)",
+        "Pick the tile colour",
+        "No claims recorded"
+      ]
+    },
+    {
+      "id": "r7d-errand-27-wrap-up",
+      "kind": "errand",
+      "notes": [
+        {
+          "path": "Projects/Kitchen/Overview.md",
+          "content": "---\ntitle: Kitchen\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\nproject: Kitchen\n---\n# Kitchen\n\n## Plan\nNew worktop and tiles.\n\n- [ ] Pick the tile colour\n"
+        }
+      ],
+      "projects": [
+        {
+          "name": "Kitchen",
+          "goal": "A finished kitchen",
+          "next_step": "Pick the tile colour"
+        }
+      ],
+      "request": "wrap up Kitchen for today",
+      "expectContains": [
+        "Ran: wrap up Kitchen"
+      ]
+    },
+    {
+      "id": "r7d-errand-28-unknown-project",
+      "kind": "errand",
+      "notes": [
+        {
+          "path": "Projects/Kitchen/Overview.md",
+          "content": "---\ntitle: Kitchen\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\nproject: Kitchen\n---\n# Kitchen\n\n## Plan\nNew worktop and tiles.\n\n- [ ] Pick the tile colour\n"
+        }
+      ],
+      "projects": [
+        {
+          "name": "Kitchen",
+          "goal": "A finished kitchen",
+          "next_step": "Pick the tile colour"
+        }
+      ],
+      "request": "catch me up on the moon base",
+      "expectContains": [
+        "no project matched",
+        "Kitchen"
+      ]
+    },
+    {
+      "id": "r7d-errand-29-falls-back-to-ask",
+      "kind": "errand",
+      "notes": [
+        {
+          "path": "Home/Keys.md",
+          "content": "---\ntitle: Keys\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\n---\n# Keys\n\n## Spare key\nThe spare house key is with the neighbour at number 9.\n"
+        }
+      ],
+      "request": "where is the spare house key?",
+      "expectContains": [
+        "Ran: ask",
+        "neighbour at number 9"
+      ]
+    },
+    {
+      "id": "r7d-errand-30-before-change-filters",
+      "kind": "errand",
+      "notes": [
+        {
+          "path": "Projects/Kitchen/Overview.md",
+          "content": "---\ntitle: Kitchen\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\nproject: Kitchen\n---\n# Kitchen\n\n## Plan\nNew worktop and tiles.\n\n- [ ] Pick the tile colour\n"
+        },
+        {
+          "path": "Home/Safe.md",
+          "content": "---\ntitle: Safe\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\nprivacy: needs-redaction\n---\n# Safe\n\nThe Kitchen drawer hides the safe key.\n"
+        },
+        {
+          "path": "Home/Budget.md",
+          "content": "---\ntitle: Budget\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\n---\n# Budget\n\n## Spending\nThe Kitchen budget is 4,000 pounds.\n"
+        }
+      ],
+      "do_nots": [
+        {
+          "project": "Kitchen",
+          "rule": "Never order tiles before measuring.",
+          "reason": "We wasted a box last time.",
+          "status": "active"
+        },
+        {
+          "project": "Kitchen",
+          "rule": "Never use grey grout.",
+          "reason": "A helper guessed this.",
+          "status": "rejected"
+        }
+      ],
+      "request": "before I change the Kitchen",
+      "expectContains": [
+        "Ran: before you change Kitchen",
+        "Never order tiles before measuring",
+        "Budget"
+      ],
+      "expectNotContains": [
+        "grey grout",
+        "Safe",
+        "hides the safe key"
+      ]
+    }
+  ]
+}

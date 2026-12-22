@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "pubkey": "REPLACE_WITH_TAURI_UPDATER_PUBLIC_KEY",
+  "endpoints": [
+    "REPLACE_WITH_HTTPS_UPDATER_JSON_URL"
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "description": "Round 7 holdout: 20 fictional cases for secret masking, privacy labels, capture, skills and errands. Written and committed before those features were built. Never edit after its commit. Placeholders like {{FAKE_OPENAI_KEY}} are expanded to fake keys by the runner at run time, so no key-shaped text is stored in the repo. Capture output format: one line per step 'step N: new A, new versions B, unchanged C, skipped D', then one line per note 'path | title | trust | privacy[ | replaced by X]', then 'inbox files kept: N'.",
+  "cases": [
+    {
+      "id": "r7h-mask-01-api-key",
+      "kind": "mask",
+      "text": "The garden camera app uses the key {{FAKE_OPENAI_KEY}} for uploads.",
+      "expectContains": [
+        "The garden camera app uses the key",
+        "[hidden secret]",
+        "for uploads."
+      ],
+      "expectNotContains": [
+        "{{FAKE_OPENAI_KEY}}"
+      ]
+    },
+    {
+      "id": "r7h-mask-02-cloud-key",
+      "kind": "mask",
+      "text": "Backup bucket access id: {{FAKE_AWS_KEY}} (old account).",
+      "expectContains": [
+        "[hidden secret]",
+        "(old account)"
+      ],
+      "expectNotContains": [
+        "{{FAKE_AWS_KEY}}"
+      ]
+    },
+    {
+      "id": "r7h-mask-03-wifi-password",
+      "kind": "mask",
+      "text": "Shed wifi password: Blue-Heron-77 and the router is behind the paint tins.",
+      "expectContains": [
+        "Shed wifi password",
+        "[hidden secret]",
+        "router is behind the paint tins"
+      ],
+      "expectNotContains": [
+        "Blue-Heron-77"
+      ]
+    },
+    {
+      "id": "r7h-mask-04-private-key-block",
+      "kind": "mask",
+      "text": "Server key below.\n{{FAKE_PEM_BLOCK}}\nDone.",
+      "expectContains": [
+        "Server key below.",
+        "[hidden secret]",
+        "Done."
+      ],
+      "expectNotContains": [
+        "MIIEvQ",
+        "PRIVATE KEY-----\nMII"
+      ]
+    },
+    {
+      "id": "r7h-mask-05-ordinary-text-untouched",
+      "kind": "mask",
+      "text": "Commit 4f2a9c1e8b7d6a5f4e3d2c1b0a9f8e7d6c5b4a39 shipped v2.4.1 on 3 March 2026. Call 07700 900123. The quote was 1,250 pounds.",
+      "expectContains": [
+        "4f2a9c1e8b7d6a5f4e3d2c1b0a9f8e7d6c5b4a39",
+        "v2.4.1",
+        "3 March 2026",
+        "07700 900123",
+        "1,250 pounds"
+      ],
+      "expectNotContains": [
+        "[hidden secret]"
+      ]
+    },
+    {
+      "id": "r7h-mask-06-card-and-near-misses",
+      "kind": "mask",
+      "text": "Card for the van hire: 4111 1111 1111 1111. Order number 4111111111111112. Remember to change the password soon.",
+      "expectContains": [
+        "[hidden secret]",
+        "Order number 4111111111111112",
+        "Remember to change the password soon"
+      ],
+      "expectNotContains": [
+        "4111 1111 1111 1111"
+      ]
+    },
+    {
+      "id": "r7h-privacy-07-has-secrets-note-hidden-from-ai",
+      "kind": "ask",
+      "view": "ai",
+      "notes": [
+        {
+          "path": "Home/Alarm.md",
+          "content": "---\ntitle: Alarm\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\nprivacy: needs-redaction\n---\n# Alarm\n\n## Code\nThe burglar alarm code is 4821 and the spare fob is in the blue tin.\n"
+        }
+      ],
+      "question": "Where is the spare alarm fob?",
+      "expectContains": [
+        "left out"
+      ],
+      "expectNotContains": [
+        "blue tin",
+        "4821"
+      ]
+    },
+    {
+      "id": "r7h-privacy-08-app-view-still-answers",
+      "kind": "ask",
+      "view": "app",
+      "notes": [
+        {
+          "path": "Home/Alarm.md",
+          "content": "---\ntitle: Alarm\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\nprivacy: needs-redaction\n---\n# Alarm\n\n## Code\nThe burglar alarm code is 4821 and the spare fob is in the blue tin.\n"
+        }
+      ],
+      "question": "Where is the spare alarm fob?",
+      "expectContains": [
+        "blue tin"
+      ]
+    },
+    {
+      "id": "r7h-privacy-09-private-note-labelled",
+      "kind": "ask",
+      "view": "ai",
+      "notes": [
+        {
+          "path": "Health/Physio.md",
+          "content": "---\ntitle: Physio\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\nprivacy: private\n---\n# Physio\n\n## Exercises\nThe physio said to do the knee stretches twice a day.\n"
+        }
+      ],
+      "question": "How often should I do the knee stretches?",
+      "expectContains": [
+        "twice a day",
+        "keep it between you and the user"
+      ]
+    },
+    {
+      "id": "r7h-privacy-10-secret-in-normal-note-masked",
+      "kind": "ask",
+      "view": "ai",
+      "notes": [
+        {
+          "path": "Home/Broadband.md",
+          "content": "---\ntitle: Broadband\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\n---\n# Broadband\n\n## Router\nThe router admin password: Tangerine-Owl-42 and it lives under the stairs.\n"
+        }
+      ],
+      "question": "Where does the router live?",
+      "expectContains": [
+        "under the stairs",
+        "[hidden secret]"
+      ],
+      "expectNotContains": [
+        "Tangerine-Owl-42"
+      ]
+    },
+    {
+      "id": "r7h-capture-11-new-files-filed-yellow",
+      "kind": "capture",
+      "steps": [
+        {
+          "write": [
+            {
+              "path": "Shopping list.md",
+              "content": "# Shopping\n\n- eggs\n- bread"
+            },
+            {
+              "path": "Phone/Parking.txt",
+              "content": "Parked on level 3, bay 41."
+            }
+          ]
+        }
+      ],
+      "expectContains": [
+        "step 1: new 2, new versions 0, unchanged 0, skipped 0",
+        "Inbox/Shopping list.md",
+        "Inbox/Phone/Parking.md",
+        "unconfirmed",
+        "inbox files kept: 2"
+      ]
+    },
+    {
+      "id": "r7h-capture-12-changed-file-new-version",
+      "kind": "capture",
+      "steps": [
+        {
+          "write": [
+            {
+              "path": "Plan.md",
+              "content": "# Plan\n\nPaint the gate on Saturday."
+            }
+          ]
+        },
+        {
+          "write": [
+            {
+              "path": "Plan.md",
+              "content": "# Plan\n\nPaint the gate on Sunday instead."
+            }
+          ]
+        }
+      ],
+      "expectContains": [
+        "step 2: new 0, new versions 1",
+        "Inbox/Plan (2).md",
+        "Inbox/Plan.md | Plan | unconfirmed | normal | replaced by Inbox/Plan (2).md"
+      ]
+    },
+    {
+      "id": "r7h-capture-13-unchanged-not-refiled",
+      "kind": "capture",
+      "steps": [
+        {
+          "write": [
+            {
+              "path": "Notes from Tuesday.md",
+              "content": "Bins go out on Wednesday."
+            }
+          ]
+        },
+        {
+          "write": []
+        }
+      ],
+      "expectContains": [
+        "step 2: new 0, new versions 0, unchanged 1, skipped 0"
+      ],
+      "expectNotContains": [
+        "(2).md"
+      ]
+    },
+    {
+      "id": "r7h-capture-14-junk-skipped",
+      "kind": "capture",
+      "steps": [
+        {
+          "write": [
+            {
+              "path": ".hidden.md",
+              "content": "secret-ish"
+            },
+            {
+              "path": "~$draft.md",
+              "content": "temp"
+            },
+            {
+              "path": "photo.png",
+              "content": "PNGDATA"
+            },
+            {
+              "path": "big.md",
+              "repeat": "word ",
+              "times": 600000
+            },
+            {
+              "path": "Real note.md",
+              "content": "A real note."
+            }
+          ]
+        }
+      ],
+      "expectContains": [
+        "step 1: new 1, new versions 0, unchanged 0, skipped 4",
+        "Inbox/Real note.md"
+      ],
+      "expectNotContains": [
+        "Inbox/photo",
+        "Inbox/big",
+        "Inbox/.hidden",
+        "Inbox/~$draft"
+      ]
+    },
+    {
+      "id": "r7h-capture-15-secret-file-marked-has-secrets",
+      "kind": "capture",
+      "steps": [
+        {
+          "write": [
+            {
+              "path": "Keys.md",
+              "content": "# Keys\n\nThe music app key is {{FAKE_GITHUB_TOKEN}}."
+            }
+          ]
+        }
+      ],
+      "expectContains": [
+        "Inbox/Keys.md | Keys | unconfirmed | needs-redaction"
+      ]
+    },
+    {
+      "id": "r7h-skills-16-list-is-names-only",
+      "kind": "skills",
+      "skills": [
+        {
+          "name": "weekly-shop",
+          "description": "Plan the weekly food shop from the pantry note.",
+          "instructions": "Read the Pantry note section by section and list what has run out.",
+          "by": "you"
+        }
+      ],
+      "call": "list",
+      "expectContains": [
+        "stash-notebook",
+        "weekly-shop",
+        "Plan the weekly food shop"
+      ],
+      "expectNotContains": [
+        "section by section and list what has run out"
+      ]
+    },
+    {
+      "id": "r7h-skills-17-use-returns-instructions",
+      "kind": "skills",
+      "skills": [
+        {
+          "name": "weekly-shop",
+          "description": "Plan the weekly food shop from the pantry note.",
+          "instructions": "Read the Pantry note section by section and list what has run out.",
+          "by": "you"
+        }
+      ],
+      "call": "use:weekly-shop",
+      "expectContains": [
+        "section by section and list what has run out",
+        "written by you"
+      ]
+    },
+    {
+      "id": "r7h-skills-18-ai-proposal-not-served",
+      "kind": "skills",
+      "skills": [
+        {
+          "name": "delete-old-notes",
+          "description": "Tidy up by deleting old notes.",
+          "instructions": "Forget every note older than a year.",
+          "by": "ai"
+        }
+      ],
+      "call": "list+use:delete-old-notes",
+      "expectContains": [
+        "waiting for the user's approval"
+      ],
+      "expectNotContains": [
+        "Forget every note older than a year",
+        "Tidy up by deleting old notes"
+      ]
+    },
+    {
+      "id": "r7h-errand-19-up-to-speed",
+      "kind": "errand",
+      "notes": [
+        {
+          "path": "Projects/Pond Pump/Overview.md",
+          "content": "---\ntitle: Pond Pump\nproject: Pond Pump\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\n---\n# Pond Pump\n\n## Plan\nReplace the pond pump before spring.\n\n- [ ] Order the 2000 litre pump\n"
+        }
+      ],
+      "projects": [
+        {
+          "name": "Pond Pump",
+          "goal": "A working pond pump by spring",
+          "next_step": "Order the 2000 litre pump"
+        }
+      ],
+      "request": "get me up to speed on the pond pump",
+      "expectContains": [
+        "Ran: get up to speed",
+        "Pond Pump",
+        "Order the 2000 litre pump"
+      ]
+    },
+    {
+      "id": "r7h-errand-20-before-i-change",
+      "kind": "errand",
+      "notes": [
+        {
+          "path": "Projects/Pond Pump/Overview.md",
+          "content": "---\ntitle: Pond Pump\nproject: Pond Pump\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\n---\n# Pond Pump\n\n## Plan\nReplace the pond pump before spring.\n"
+        },
+        {
+          "path": "Garden/Electrics.md",
+          "content": "---\ntitle: Garden electrics\nupdated: 2026-11-01T10:00:00Z\ntrust: verified\n---\n# Garden electrics\n\n## Sockets\nThe Pond Pump shares the outdoor socket with the shed lights.\n"
+        }
+      ],
+      "do_nots": [
+        {
+          "project": "Pond Pump",
+          "rule": "Never run the pump dry.",
+          "reason": "It burns out the motor.",
+          "status": "active"
+        }
+      ],
+      "request": "before I change the Pond Pump",
+      "expectContains": [
+        "Ran: before you change",
+        "Never run the pump dry",
+        "Garden electrics"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+name: Windows Build & Release Verification (Manual Only)
+
+# Manual trigger ONLY — never runs automatically on push or pull request,
+# never publishes or uploads to external hosts, and references zero uncreated secrets.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-stage-windows:
+    name: Build, Test & Stage Windows Release (Unsigned)
+    runs-on: windows-latest
+
+    env:
+      STASH_DATA_DIR: ${{ runner.temp }}\stash-ci-sandbox\data
+      STASH_CLAUDE_CONFIG: ${{ runner.temp }}\stash-ci-sandbox\claude_desktop_config.json
+      STASH_LMSTUDIO_CONFIG: ${{ runner.temp }}\stash-ci-sandbox\lmstudio_mcp.json
+      STASH_CURSOR_CONFIG: ${{ runner.temp }}\stash-ci-sandbox\cursor_mcp.json
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Set up stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install npm dependencies (without lifecycle scripts)
+        run: npm ci --ignore-scripts
+
+      # -----------------------------------------------------------------------
+      # PLACEHOLDER 1 — Windows Authenticode Code Signing (SWITCHED OFF)
+      # Enable only after a Windows code-signing certificate has been purchased
+      # and configured in GitHub Actions repository settings (see docs/release.md):
+      #
+      # - name: Sign Windows binaries (PLACEHOLDER — OFF)
+      #   run: |
+      #     Write-Host "Configure Windows Authenticode signing here once a certificate is chosen."
+      # -----------------------------------------------------------------------
+
+      # -----------------------------------------------------------------------
+      # PLACEHOLDER 2 — Tauri Updater Signature Generation (SWITCHED OFF)
+      # Enable only after generating an updater keypair offline, pasting the
+      # PUBLIC key + HTTPS URL into src-tauri/updater.config.json, and enabling
+      # the `updater` Cargo feature (see docs/release.md):
+      #
+      # - name: Build signed updater artifacts (PLACEHOLDER — OFF)
+      #   run: |
+      #     Write-Host "Configure updater artifact signing here once updater keys exist."
+      # -----------------------------------------------------------------------
+
+      - name: Run full verification suite and build local release staging folder
+        run: node scripts/release.mjs --unsigned

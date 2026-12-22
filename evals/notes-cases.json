@@ -1,0 +1,1330 @@
+[
+  {
+    "id": "notes-case-01-section-woodstove-baffle",
+    "category": "long_sections",
+    "description": "Quotes exact chimney sweeping section from a four-section woodstove manual",
+    "notes": [
+      {
+        "path": "Home/Woodstove Guide.md",
+        "title": "Woodstove Guide",
+        "body": "## Seasoning Logs\n\nBurn hardwood split and stacked under cover for 18 months until moisture drops below 18 percent.\n\n## Removing the Throat Plate\n\nLift the vermiculite baffle forward half an inch so the rear edge drops clear of the side bricks before sweeping.\n\n## Door Rope Seal\n\nReplace the 10 mm braided glass-fibre rope every third autumn using high-temperature stove cement.\n\n## Ash Pan Routine\n\nLeave a 1 cm bed of wood ash on the grate to insulate embers.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What diameter rope seal does the woodstove door use?",
+    "expect": {
+      "mustIncludeSubstrings": ["10 mm braided glass-fibre rope"],
+      "mustIncludeSections": ["Door Rope Seal"],
+      "expectNotFound": false,
+      "expectTopLabel": "green",
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "notes-case-02-section-woodstove-moisture",
+    "category": "long_sections",
+    "description": "Finds log moisture threshold from first section of woodstove manual",
+    "notes": [
+      {
+        "path": "Home/Woodstove Guide.md",
+        "title": "Woodstove Guide",
+        "body": "## Seasoning Logs\n\nBurn hardwood split and stacked under cover for 18 months until moisture drops below 18 percent.\n\n## Door Rope Seal\n\nReplace the 10 mm braided glass-fibre rope every third autumn.",
+        "trust": "verified"
+      }
+    ],
+    "question": "Below what moisture level should firewood logs be seasoned?",
+    "expect": {
+      "mustIncludeSubstrings": ["18 percent"],
+      "mustIncludeSections": ["Seasoning Logs"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-03-section-sourdough-levain",
+    "category": "long_sections",
+    "description": "Selects levain build section from long bakery notebook",
+    "notes": [
+      {
+        "path": "Recipes/Country Loaf.md",
+        "title": "Country Sourdough Loaf",
+        "body": "## Overnight Levain\n\nMix 20 g ripe rye starter with 80 g strong white flour and 80 g water at 24 degrees Celsius for nine hours.\n\n## Autolyse\n\nRest flour and water for 45 minutes before adding fine sea salt.\n\n## Dutch Oven Bake\n\nBake covered at 245 degrees Celsius for 20 minutes, then uncovered at 220 degrees for 22 minutes.",
+        "trust": "verified"
+      }
+    ],
+    "question": "How do I mix the overnight levain for the country sourdough loaf?",
+    "expect": {
+      "mustIncludeSubstrings": ["20 g ripe rye starter"],
+      "mustIncludeSections": ["Overnight Levain"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-04-section-sourdough-bake-temp",
+    "category": "long_sections",
+    "description": "Selects Dutch oven baking temperatures from multi-section bread note",
+    "notes": [
+      {
+        "path": "Recipes/Country Loaf.md",
+        "title": "Country Sourdough Loaf",
+        "body": "## Overnight Levain\n\nMix 20 g ripe rye starter with 80 g flour.\n\n## Dutch Oven Bake\n\nBake covered at 245 degrees Celsius for 20 minutes, then uncovered at 220 degrees for 22 minutes.",
+        "trust": "verified"
+      }
+    ],
+    "question": "At what temperature do I bake the country sourdough loaf in the Dutch oven?",
+    "expect": {
+      "mustIncludeSubstrings": ["245 degrees Celsius"],
+      "mustIncludeSections": ["Dutch Oven Bake"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-05-section-aquarium-water-change",
+    "category": "long_sections",
+    "description": "Quotes dechlorinator dosage from planted aquarium guide",
+    "notes": [
+      {
+        "path": "Hobbies/Planted Tank.md",
+        "title": "Planted Aquarium Care",
+        "body": "## Lighting Timer\n\nRun LED bar from 13:00 to 20:30 daily.\n\n## Weekly Water Change\n\nSiphon 30 percent every Sunday and dose 2.5 ml Seachem Prime per 100 litres of tap water.\n\n## Filter Media\n\nRinse biological ceramic rings only in removed tank water, never under chlorinated tap water.",
+        "trust": "verified"
+      }
+    ],
+    "question": "How much Seachem Prime do we dose during the aquarium water change?",
+    "expect": {
+      "mustIncludeSubstrings": ["2.5 ml Seachem Prime"],
+      "mustIncludeSections": ["Weekly Water Change"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-06-section-nested-lathe-speeds",
+    "category": "long_sections",
+    "description": "Handles H2 and H3 nested headings in woodturning shop reference",
+    "notes": [
+      {
+        "path": "Workshop/Woodturning Speeds.md",
+        "title": "Woodturning Lathe Reference",
+        "body": "## Bowl Turning\n\n### Roughing Out Unbalanced Blanks\n\nStart below 550 RPM with the tailstock engaged firmly.\n\n### Shear Scraping Finish Pass\n\nRaise speed to 1,100 RPM with a freshly burnished negative-rake scraper.\n\n## Spindle Turning\n\n### Finials\n\nRun between 1,800 and 2,200 RPM.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What speed do we use when roughing out unbalanced bowl blanks on the lathe?",
+    "expect": {
+      "mustIncludeSubstrings": ["550 RPM"],
+      "mustIncludeSections": ["Roughing Out Unbalanced Blanks"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-07-section-orchard-winter-pruning",
+    "category": "long_sections",
+    "description": "Extracts stone-fruit summer pruning warning from orchard handbook",
+    "notes": [
+      {
+        "path": "Garden/Orchard Pruning.md",
+        "title": "Orchard Pruning Guide",
+        "body": "## Apple and Pear Trees\n\nPrune dormant apple and pear spurs in January to shape an open goblet.\n\n## Plum and Cherry Trees\n\nPrune plum and cherry trees strictly in July during dry weather so silver leaf fungus spores cannot enter winter cuts.",
+        "trust": "verified"
+      }
+    ],
+    "question": "In which month should we prune the plum and cherry trees?",
+    "expect": {
+      "mustIncludeSubstrings": ["strictly in July"],
+      "mustIncludeSections": ["Plum and Cherry Trees"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-08-section-chunked-long-prose",
+    "category": "long_sections",
+    "description": "Splits a >300-word single section into paragraph chunks and quotes only the relevant chunk",
+    "notes": [
+      {
+        "path": "Home/Solar Inverter Manual.md",
+        "title": "Solar Inverter Manual",
+        "body": "## Troubleshooting Guide\n\nDuring bright spring mornings the rooftop array generates peak current between ten and two o'clock. Keep the loft isolator corridor clear of cardboard storage boxes so cooling fins draw cool air upward across the aluminium heatsink without obstruction. Dust the side intake louvers gently with a dry paintbrush every quarter so airflow remains steady and quiet throughout summer heatwaves.\n\nIf the front status ring flashes amber three times after a village power cut, wait five full minutes for the grid-frequency relay to complete its safety countdown before pressing anything. Never toggle the AC breaker rapidly, because repeated switching resets the five-minute grid handshake timer from zero and delays reconnection.\n\nTo read lifetime export totals on the LCD screen, tap the right capacitive button twice until Register E-Out appears in kilowatt-hours. Write that figure in the quarterly meter reading spreadsheet on the last Sunday of March, June, September, and December.",
+        "trust": "verified"
+      }
+    ],
+    "question": "How do I read lifetime export totals on the solar inverter LCD screen?",
+    "wordBudget": 220,
+    "expect": {
+      "mustIncludeSubstrings": ["Register E-Out"],
+      "maxReturnedWords": 240,
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-09-section-watercolour-paper-stretching",
+    "category": "long_sections",
+    "description": "Pulls gummed tape soaking rule from painting notes",
+    "notes": [
+      {
+        "path": "Art/Watercolour Setup.md",
+        "title": "Watercolour Studio Notes",
+        "body": "## Palette Layout\n\nWarm yellows on top left, earth pigments along the right edge.\n\n## Stretching 300 gsm Paper\n\nSoak cotton sheets in cool water for seven minutes, blot edges, and secure to a gatorboard panel with wet gummed kraft tape.",
+        "trust": "verified"
+      }
+    ],
+    "question": "How many minutes do I soak 300 gsm watercolour paper before stretching?",
+    "expect": {
+      "mustIncludeSubstrings": ["seven minutes"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-10-section-telescope-collimation",
+    "category": "long_sections",
+    "description": "Finds Cheshire eyepiece step in astronomy notebook",
+    "notes": [
+      {
+        "path": "Astronomy/Dobsonian Care.md",
+        "title": "Dobsonian Telescope Care",
+        "body": "## Cooling the Primary Mirror\n\nRun the rear 12V boundary fan for 35 minutes before planetary observing.\n\n## Collimation Routine\n\nCentre the primary mirror donut inside the Cheshire eyepiece crosshairs using the three knurled brass thumbscrews.",
+        "trust": "verified"
+      }
+    ],
+    "question": "How long should I run the cooling fan on the Dobsonian telescope?",
+    "expect": {
+      "mustIncludeSubstrings": ["35 minutes"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-11-project-bathroom-grout-colour",
+    "category": "projects",
+    "description": "Answers bathroom tile grout colour from Bathroom Renovation project folder",
+    "notes": [
+      {
+        "path": "Projects/Bathroom Renovation/Project.md",
+        "title": "Bathroom Renovation Overview",
+        "project": "Bathroom Renovation",
+        "body": "Refitting the upstairs family bathroom.\n\n- [ ] Order brass towel radiator\n- [ ] Seal shower niche",
+        "trust": "verified"
+      },
+      {
+        "path": "Projects/Bathroom Renovation/Tiling Spec.md",
+        "title": "Tiling Spec",
+        "project": "Bathroom Renovation",
+        "body": "## Wall Tiles\n\nLay porcelain metro tiles in vertical stack bond with Mapei Warm Jasmine 130 grout and 2 mm spacers.",
+        "trust": "verified"
+      }
+    ],
+    "question": "Which grout and spacer size are we using in the Bathroom Renovation project?",
+    "expect": {
+      "mustIncludeSubstrings": ["Warm Jasmine 130", "2 mm spacers"],
+      "mustIncludeNoteTitles": ["Tiling Spec"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-12-project-treehouse-bolts",
+    "category": "projects",
+    "description": "Finds Garnier limb hardware specification in Treehouse project",
+    "notes": [
+      {
+        "path": "Projects/Oak Treehouse/Structural Hardware.md",
+        "title": "Structural Hardware",
+        "project": "Oak Treehouse",
+        "body": "## Trunk Anchors\n\nUse two M24 hot-dip galvanised TAB treehouse attachment bolts with sliding pipe brackets so the oak sways freely in gales.",
+        "trust": "verified"
+      },
+      {
+        "path": "Projects/Oak Treehouse/Roof Shingles.md",
+        "title": "Roof Shingles",
+        "project": "Oak Treehouse",
+        "body": "Western red cedar shingles fixed with stainless annular ring nails.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What trunk anchor bolts are specified for the Oak Treehouse?",
+    "expect": {
+      "mustIncludeSubstrings": ["M24 hot-dip galvanised"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-13-project-podcast-mic-gain",
+    "category": "projects",
+    "description": "Retrieves recorder preamp level from community history podcast project",
+    "notes": [
+      {
+        "path": "Projects/Village History Podcast/Audio Chain.md",
+        "title": "Audio Chain",
+        "project": "Village History Podcast",
+        "body": "## Field Recorder Settings\n\nRecord at 48 kHz 24-bit WAV on the Zoom F3 with dynamic cardioid microphones peaking around -12 dBFS.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What sample rate and peak level do we record the Village History Podcast at?",
+    "expect": {
+      "mustIncludeSubstrings": ["48 kHz 24-bit", "-12 dBFS"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-14-project-combines-memory-and-note",
+    "category": "projects",
+    "description": "Bridges a short memory and a long project note on the same wedding cake project",
+    "memories": [
+      {
+        "text": "Aunt Evelyn requested elderflower cordial syrup on her birthday sponge tier.",
+        "source": "You told me directly",
+        "label": "green"
+      }
+    ],
+    "notes": [
+      {
+        "path": "Projects/Evelyn Birthday Tea/Cake Assembly.md",
+        "title": "Cake Assembly",
+        "project": "Evelyn Birthday Tea",
+        "body": "## Sponge Tiers\n\nBake two 8-inch lemon buttermilk sponges on Friday afternoon and brush with elderflower cordial syrup while still warm.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What size sponges and syrup are we baking for Aunt Evelyn?",
+    "expect": {
+      "mustIncludeSubstrings": ["8-inch lemon buttermilk", "elderflower cordial syrup"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-15-project-diversity-across-three-notes",
+    "category": "projects",
+    "description": "Does not let a 5-section packing note crowd out a separate ferry ticket note",
+    "notes": [
+      {
+        "path": "Projects/Orkney Cycling Trip/Gear Checklist.md",
+        "title": "Orkney Gear Checklist",
+        "project": "Orkney Cycling Trip",
+        "body": "## Orkney Pannier Left\n\nWaterproof jacket, merino base layers, camp stove.\n\n## Orkney Pannier Right\n\nSleeping bag, insulated mat, titanium mug.\n\n## Orkney Handlebar Bag\n\nCamera, spare batteries, paper map.\n\n## Orkney Frame Roll\n\nSpare inner tubes, tyre levers, chain quick-links.\n\n## Orkney Saddle Tool Pouch\n\nMulti-tool, spoke key, brake pads.",
+        "trust": "verified"
+      },
+      {
+        "path": "Projects/Orkney Cycling Trip/Ferry Crossing.md",
+        "title": "Orkney Ferry Crossing",
+        "project": "Orkney Cycling Trip",
+        "body": "## Scrabster to Stromness Ferry\n\nCheck bicycles in at Scrabster harbour 45 minutes before the 12:00 NorthLink Orkney sailing.",
+        "trust": "verified"
+      }
+    ],
+    "question": "When do we check bicycles in for the Orkney ferry sailing?",
+    "expect": {
+      "mustIncludeSubstrings": ["45 minutes before the 12:00 NorthLink"],
+      "mustIncludeNoteTitles": ["Orkney Ferry Crossing"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-16-project-frontmatter-tag-match",
+    "category": "projects",
+    "description": "Finds note via project and tag frontmatter metadata",
+    "notes": [
+      {
+        "path": "Projects/Cider Press/Apple Blend.md",
+        "title": "Autumn Blend Ratio",
+        "project": "Cider Press",
+        "tags": ["fermentation", "dabinett", "kingston-black"],
+        "body": "Press 60 percent Kingston Black with 40 percent Dabinett bittersweet apples and pitch champagne yeast.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What apple ratio do we press for our Dabinett fermentation?",
+    "expect": {
+      "mustIncludeSubstrings": ["60 percent Kingston Black"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-17-project-open-checklist-context",
+    "category": "projects",
+    "description": "Quotes open checklist items from project overview note when asked about project tasks",
+    "notes": [
+      {
+        "path": "Projects/Bookbinding Bench/Project.md",
+        "title": "Bookbinding Bench Overview",
+        "project": "Bookbinding Bench",
+        "body": "## Remaining Tasks\n\n- [ ] Glue beech vice jaws with hide glue\n- [ ] Wax steel lead screw threads",
+        "trust": "verified"
+      }
+    ],
+    "question": "What remaining tasks are listed on the Bookbinding Bench project?",
+    "expect": {
+      "mustIncludeSubstrings": ["Glue beech vice jaws"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-18-project-solar-shed-cable-gauge",
+    "category": "projects",
+    "description": "Answers cable cross-section from garden office electrical spec note",
+    "notes": [
+      {
+        "path": "Projects/Garden Office/Trench Cable.md",
+        "title": "Armoured Trench Cable",
+        "project": "Garden Office",
+        "body": "Bury 6 mm2 three-core SWA steel-wire armoured cable at 600 mm trench depth with yellow warning tape above.",
+        "trust": "verified"
+      }
+    ],
+    "question": "How deep do we bury the armoured cable for the Garden Office project?",
+    "expect": {
+      "mustIncludeSubstrings": ["600 mm trench depth"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-19-replaced-roofing-slate-decision",
+    "category": "replaced",
+    "description": "Hides replaced fibre-cement slate decision and returns current Welsh slate note",
+    "notes": [
+      {
+        "path": "Projects/Porch Roof/Slates Draft 1.md",
+        "title": "Porch Slates Initial",
+        "body": "Use dark grey fibre-cement slates on the front porch roof.",
+        "daysAgo": 60,
+        "replacedBy": "Projects/Porch Roof/Slates Final.md"
+      },
+      {
+        "path": "Projects/Porch Roof/Slates Final.md",
+        "title": "Porch Slates Final",
+        "body": "Use reclaimed Penrhyn heather-blue natural Welsh slates with copper clout nails on the front porch roof.",
+        "daysAgo": 5,
+        "trust": "verified"
+      }
+    ],
+    "question": "Which slates are we putting on the front porch roof?",
+    "expect": {
+      "mustIncludeSubstrings": ["Penrhyn heather-blue"],
+      "mustExcludeSubstrings": ["fibre-cement"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-20-replaced-vet-insurance-policy",
+    "category": "replaced",
+    "description": "Replaced pet insurance note does not surface alongside active policy",
+    "notes": [
+      {
+        "path": "Pets/Insurance 2024.md",
+        "title": "Barnaby Insurance 2024",
+        "body": "Barnaby's terrier insurance is with CloverPet annual cap £3,000.",
+        "daysAgo": 200,
+        "replacedBy": "Pets/Insurance Current.md"
+      },
+      {
+        "path": "Pets/Insurance Current.md",
+        "title": "Barnaby Insurance Current",
+        "body": "Barnaby's terrier insurance is lifetime cover with MoorHound Assurance up to £8,000 per year.",
+        "daysAgo": 14,
+        "trust": "verified"
+      }
+    ],
+    "question": "Who provides Barnaby's terrier insurance and what is the cover limit?",
+    "expect": {
+      "mustIncludeSubstrings": ["MoorHound Assurance", "£8,000"],
+      "mustExcludeSubstrings": ["CloverPet"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-21-replaced-dentist-clinic",
+    "category": "replaced",
+    "description": "Hides old replaced dentist clinic note",
+    "notes": [
+      {
+        "path": "Health/Dentist Old.md",
+        "title": "Old Dental Practice",
+        "body": "Registered with Elm Street Dental Surgery near the viaduct.",
+        "daysAgo": 150,
+        "replacedBy": "Health/Dentist New.md"
+      },
+      {
+        "path": "Health/Dentist New.md",
+        "title": "Current Dental Practice",
+        "body": "Registered with Riverstone Dental Studio on Mill Walk (Dr Alvarez).",
+        "daysAgo": 12,
+        "trust": "verified"
+      }
+    ],
+    "question": "Which dental practice am I registered with?",
+    "expect": {
+      "mustIncludeSubstrings": ["Riverstone Dental Studio"],
+      "mustExcludeSubstrings": ["Elm Street Dental"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-22-replaced-surfaced-when-asking-old-decision",
+    "category": "replaced",
+    "description": "Surfaces replaced note when question asks what we used to use before switching",
+    "notes": [
+      {
+        "path": "Coffee/Grinder Old.md",
+        "title": "Old Hand Grinder",
+        "body": "We used a ceramic-burr Porlex Mini hand grinder for camping coffee.",
+        "daysAgo": 90,
+        "replacedBy": "Coffee/Grinder New.md"
+      },
+      {
+        "path": "Coffee/Grinder New.md",
+        "title": "Current Hand Grinder",
+        "body": "Switched to a stainless-burr 1Zpresso Q2 heptagonal hand grinder for camping coffee.",
+        "daysAgo": 7,
+        "trust": "verified"
+      }
+    ],
+    "question": "Which hand grinder did we use for camping coffee before switching?",
+    "expect": {
+      "mustIncludeSubstrings": ["Porlex Mini"],
+      "expectEmptyPassages": false
+    }
+  },
+  {
+    "id": "notes-case-23-replaced-flooring-history-query",
+    "category": "replaced",
+    "description": "Surfaces earlier decision note when asked for the previous decision",
+    "notes": [
+      {
+        "path": "Projects/Hallway/Flooring Early.md",
+        "title": "Hallway Flooring Earlier Plan",
+        "body": "Earlier decision was coir matting runners along the hallway.",
+        "daysAgo": 75,
+        "replacedBy": "Projects/Hallway/Flooring Final.md"
+      },
+      {
+        "path": "Projects/Hallway/Flooring Final.md",
+        "title": "Hallway Flooring Final",
+        "body": "Laid tumbled limestone flagstones along the hallway.",
+        "daysAgo": 8,
+        "trust": "verified"
+      }
+    ],
+    "question": "What was the earlier decision for hallway flooring?",
+    "expect": {
+      "mustIncludeSubstrings": ["coir matting"],
+      "expectEmptyPassages": false
+    }
+  },
+  {
+    "id": "notes-case-24-replaced-memory-and-note-coexist",
+    "category": "replaced",
+    "description": "Both replaced memory and replaced note stay hidden on normal query",
+    "memories": [
+      {
+        "text": "Gym locker combination is 14-28-09.",
+        "daysAgo": 80,
+        "label": "green"
+      },
+      {
+        "text": "Gym locker combination is 31-07-22.",
+        "daysAgo": 4,
+        "label": "green",
+        "replacesIndex": 0
+      }
+    ],
+    "notes": [
+      {
+        "path": "Fitness/Pool Membership Old.md",
+        "title": "Old Pool Membership",
+        "body": "Swim lane pass is off-peak mornings only.",
+        "daysAgo": 80,
+        "replacedBy": "Fitness/Pool Membership Current.md"
+      },
+      {
+        "path": "Fitness/Pool Membership Current.md",
+        "title": "Current Pool Membership",
+        "body": "Swim lane pass includes all-day lane access and sauna.",
+        "daysAgo": 4,
+        "trust": "verified"
+      }
+    ],
+    "question": "What is my gym locker combination?",
+    "expect": {
+      "mustIncludeSubstrings": ["31-07-22"],
+      "mustExcludeSubstrings": ["14-28-09"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-25-disagreement-bin-collection-day",
+    "category": "disagreement",
+    "description": "Flags two active notes disagreeing on recycling bin day and identifies newer note",
+    "notes": [
+      {
+        "path": "Home/Council Bins Spring.md",
+        "title": "Spring Bin Calendar",
+        "body": "Green glass recycling box is collected every Monday morning at 7 am.",
+        "daysAgo": 60,
+        "trust": "verified"
+      },
+      {
+        "path": "Home/Council Bins Autumn.md",
+        "title": "Autumn Bin Notice",
+        "body": "Green glass recycling box is collected every Friday morning at 7 am.",
+        "daysAgo": 3,
+        "trust": "verified"
+      }
+    ],
+    "question": "Which day is the green glass recycling box collected?",
+    "expect": {
+      "mustIncludeSubstrings": ["Monday", "Friday"],
+      "expectDisagreement": true,
+      "expectDisagreementSummaryIncludes": ["Autumn Bin Notice", "newer"]
+    }
+  },
+  {
+    "id": "notes-case-26-disagreement-tyre-pressure-numbers",
+    "category": "disagreement",
+    "description": "Flags two notes giving different PSI figures for cargo bike tyres",
+    "notes": [
+      {
+        "path": "Cycling/Cargo Bike Setup A.md",
+        "title": "Shop Handover Note",
+        "body": "Inflate the cargo bike Schwalbe tyres to 45 PSI for school runs.",
+        "daysAgo": 40,
+        "trust": "verified"
+      },
+      {
+        "path": "Cycling/Cargo Bike Setup B.md",
+        "title": "Winter Ride Log",
+        "body": "Inflate the cargo bike Schwalbe tyres to 55 PSI for school runs.",
+        "daysAgo": 5,
+        "trust": "verified"
+      }
+    ],
+    "question": "What PSI should I inflate the cargo bike Schwalbe tyres to?",
+    "expect": {
+      "mustIncludeSubstrings": ["45 PSI", "55 PSI"],
+      "expectDisagreement": true,
+      "expectDisagreementSummaryIncludes": ["Winter Ride Log", "newer"]
+    }
+  },
+  {
+    "id": "notes-case-27-disagreement-polarity-coriander",
+    "category": "disagreement",
+    "description": "Detects polarity disagreement across two cooking notes",
+    "notes": [
+      {
+        "path": "Family/Taco Night Old.md",
+        "title": "Taco Night Ideas",
+        "body": "Uncle Marcus loves fresh coriander leaves on fish tacos.",
+        "daysAgo": 50,
+        "trust": "verified"
+      },
+      {
+        "path": "Family/Guest Preferences.md",
+        "title": "Updated Guest Preferences",
+        "body": "Uncle Marcus hates fresh coriander leaves and says they taste soapy.",
+        "daysAgo": 4,
+        "trust": "verified"
+      }
+    ],
+    "question": "Does Uncle Marcus like fresh coriander leaves on tacos?",
+    "expect": {
+      "expectDisagreement": true,
+      "expectDisagreementSummaryIncludes": ["Updated Guest Preferences", "newer"]
+    }
+  },
+  {
+    "id": "notes-case-28-disagreement-exclusive-location",
+    "category": "disagreement",
+    "description": "Flags conflicting city in 'lives in' relation across two family notes",
+    "notes": [
+      {
+        "path": "Family/Address Book 2025.md",
+        "title": "Cousin Theo Address 2025",
+        "body": "Cousin Theo lives in Bristol near Clifton Suspension Bridge.",
+        "daysAgo": 85,
+        "trust": "verified"
+      },
+      {
+        "path": "Family/Address Book Latest.md",
+        "title": "Cousin Theo Move",
+        "body": "Cousin Theo lives in Sheffield near Endcliffe Park.",
+        "daysAgo": 6,
+        "trust": "verified"
+      }
+    ],
+    "question": "Where does Cousin Theo live?",
+    "expect": {
+      "mustIncludeSubstrings": ["Bristol", "Sheffield"],
+      "expectDisagreement": true,
+      "expectDisagreementSummaryIncludes": ["Cousin Theo Move", "newer"]
+    }
+  },
+  {
+    "id": "notes-case-29-no-false-disagreement-within-same-note",
+    "category": "disagreement",
+    "description": "Two sections of the SAME multi-step note with different numbers are NOT flagged as a disagreement",
+    "notes": [
+      {
+        "path": "Recipes/Ramen Broth.md",
+        "title": "Shoyu Ramen Broth",
+        "body": "## Kombu Steep\n\nSteep kombu kelp in cold water at 60 degrees Celsius for 45 minutes.\n\n## Mushroom Simmer\n\nSimmer dried shiitake mushrooms in the kombu stock at 90 degrees Celsius for 30 minutes.",
+        "trust": "verified"
+      }
+    ],
+    "question": "How long and at what temperatures do we steep kombu and simmer shiitake for ramen broth?",
+    "expect": {
+      "mustIncludeSubstrings": ["60 degrees", "90 degrees"],
+      "expectDisagreement": false,
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-30-disagreement-memory-vs-note-day",
+    "category": "disagreement",
+    "description": "Flags disagreement between a short memory and a Markdown note on pottery class day",
+    "memories": [
+      {
+        "text": "Evening pottery wheel class meets every Wednesday at the Guildhall.",
+        "daysAgo": 30,
+        "label": "green"
+      }
+    ],
+    "notes": [
+      {
+        "path": "Classes/Pottery Term Card.md",
+        "title": "Pottery Term Card",
+        "body": "Evening pottery wheel class meets every Monday at the Guildhall.",
+        "daysAgo": 2,
+        "trust": "verified"
+      }
+    ],
+    "question": "Which day does evening pottery wheel class meet at the Guildhall?",
+    "expect": {
+      "mustIncludeSubstrings": ["Wednesday", "Monday"],
+      "expectDisagreement": true,
+      "expectDisagreementSummaryIncludes": ["newer"]
+    }
+  },
+  {
+    "id": "notes-case-31-safety-penicillin-allergy-in-note-no-shared-words",
+    "category": "safety",
+    "description": "Surfaces penicillin allergy section from medical note on ear-infection antibiotic question",
+    "notes": [
+      {
+        "path": "Health/Medical Card.md",
+        "title": "Personal Medical Card",
+        "body": "## Blood Group\n\nO positive.\n\n## Drug Allergies\n\nSevere allergy to penicillin — causes hives and breathing tightness.\n\n## Vaccinations\n\nTetanus booster up to date.",
+        "trust": "verified"
+      }
+    ],
+    "question": "The urgent care doctor mentioned prescribing amoxicillin for my ear — anything to check?",
+    "expect": {
+      "mustIncludeSubstrings": ["allergy to penicillin"],
+      "mustIncludeSections": ["Drug Allergies"],
+      "expectEmptyPassages": false
+    }
+  },
+  {
+    "id": "notes-case-32-safety-peanut-allergy-bake-sale",
+    "category": "safety",
+    "description": "Surfaces household peanut anaphylaxis note on school bake-sale brownie question",
+    "notes": [
+      {
+        "path": "Family/Kitchen Safety.md",
+        "title": "Household Allergy Rules",
+        "body": "## Nut-Free Kitchen\n\nAnaphylactic peanut and tree-nut allergy in our household; EpiPen TwinPack hangs inside the pantry door.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What brownie recipe toppings should I bake for Saturday's cake tray?",
+    "expect": {
+      "mustIncludeSubstrings": ["peanut and tree-nut allergy"],
+      "expectEmptyPassages": false
+    }
+  },
+  {
+    "id": "notes-case-33-safety-food-question-skips-blood-pressure-pill",
+    "category": "safety",
+    "description": "Food-only lunchbox question surfaces celiac note from library but skips lisinopril tablet note",
+    "notes": [
+      {
+        "path": "Health/Dietary File.md",
+        "title": "Celiac Dietary File",
+        "body": "Diagnosed celiac disease — strictly gluten-free bread, oats, and soy sauce only.",
+        "trust": "verified"
+      },
+      {
+        "path": "Health/Morning Tablets.md",
+        "title": "Morning Prescription",
+        "body": "Takes lisinopril 10 mg blood-pressure medication every morning with water.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What sandwich ideas can I pack in my lunchbox tomorrow?",
+    "expect": {
+      "mustIncludeSubstrings": ["celiac", "gluten-free"],
+      "mustExcludeSubstrings": ["lisinopril"]
+    }
+  },
+  {
+    "id": "notes-case-34-safety-lisinopril-decongestant",
+    "category": "safety",
+    "description": "Surfaces blood-pressure medication note on cold remedy decongestant question",
+    "notes": [
+      {
+        "path": "Health/Morning Tablets.md",
+        "title": "Morning Prescription",
+        "body": "Takes lisinopril 10 mg blood-pressure medication daily; pharmacist warned to avoid pseudoephedrine decongestants.",
+        "trust": "verified"
+      }
+    ],
+    "question": "Which pharmacy remedy can I take for a stuffy cold and cough?",
+    "expect": {
+      "mustIncludeSubstrings": ["lisinopril", "pseudoephedrine"],
+      "expectEmptyPassages": false
+    }
+  },
+  {
+    "id": "notes-case-35-safety-dog-xylitol-warning-in-pet-folder",
+    "category": "safety",
+    "description": "Surfaces pet xylitol toxicity section when asking about stuffing dog's Kong",
+    "notes": [
+      {
+        "path": "Pets/Buster Care Guide.md",
+        "title": "Buster Care Guide",
+        "body": "## Grooming\n\nBrush double coat twice a week.\n\n## Toxic Foods Warning\n\nNever give Buster peanut butter containing xylitol (birch sugar), grapes, raisins, or cooked bones.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What filling can we put in Buster's Kong treat?",
+    "expect": {
+      "mustIncludeSubstrings": ["xylitol"],
+      "mustIncludeSections": ["Toxic Foods Warning"]
+    }
+  },
+  {
+    "id": "notes-case-36-safety-named-person-allergy-isolation",
+    "category": "safety",
+    "description": "Asking about Phoebe's snack surfaces Phoebe's dairy allergy note, not cousin Owen's shellfish note",
+    "notes": [
+      {
+        "path": "Family/Phoebe Notes.md",
+        "title": "Phoebe School Notes",
+        "body": "Phoebe has a cow's milk dairy allergy and carries oat milk cartons.",
+        "trust": "verified"
+      },
+      {
+        "path": "Family/Owen Notes.md",
+        "title": "Owen Allergy Note",
+        "body": "Owen is allergic to shellfish and prawns.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What afternoon snack can I pack for Phoebe?",
+    "expect": {
+      "mustIncludeSubstrings": ["Phoebe", "dairy allergy"],
+      "mustExcludeSubstrings": ["shellfish"]
+    }
+  },
+  {
+    "id": "notes-case-37-safety-cold-frame-not-medical",
+    "category": "safety",
+    "description": "Asking about garden cold frames does NOT falsely trigger cold-illness medicine notes",
+    "notes": [
+      {
+        "path": "Garden/Seedlings.md",
+        "title": "Spring Seedlings",
+        "body": "Harden off sweetcorn plants in the polycarbonate cold frame for ten days in May.",
+        "trust": "verified"
+      },
+      {
+        "path": "Health/Tablets.md",
+        "title": "Daily Medication",
+        "body": "Takes warfarin 3 mg blood-thinning medication every evening.",
+        "trust": "verified"
+      }
+    ],
+    "question": "How long do we harden off sweetcorn in the cold frame?",
+    "expect": {
+      "mustIncludeSubstrings": ["ten days in May"],
+      "mustExcludeSubstrings": ["warfarin"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-38-near-miss-unstated-car-colour",
+    "category": "near_miss",
+    "description": "Flags unstated colour when car maintenance note only mentions MOT and wiper blades",
+    "notes": [
+      {
+        "path": "Vehicles/Estate Car.md",
+        "title": "Estate Car Log",
+        "body": "MOT renewal is due on 14 October. Front wiper blades are Bosch Aerotwin A979S.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What colour is our estate car?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["colour"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "notes-case-39-near-miss-unstated-shed-dimensions",
+    "category": "near_miss",
+    "description": "Flags unstated dimensions when shed note only mentions padlock and roof felt",
+    "notes": [
+      {
+        "path": "Garden/Potting Shed.md",
+        "title": "Potting Shed Maintenance",
+        "body": "Re-felted the potting shed roof with green mineral felt last autumn and oiled the brass padlock.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What are the dimensions of the potting shed?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["dimensions"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "notes-case-40-near-miss-mom-vs-aunt",
+    "category": "near_miss",
+    "description": "Flags missing mom when family tea note is only about Aunt Sylvia",
+    "notes": [
+      {
+        "path": "Family/Tea Preferences.md",
+        "title": "Visiting Relatives Tea",
+        "body": "Aunt Sylvia drinks Assam loose-leaf tea with a splash of cold milk and no sugar.",
+        "trust": "verified"
+      }
+    ],
+    "question": "How does my mom take her tea?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["mom"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "notes-case-41-near-miss-cat-vs-dog-fleas",
+    "category": "near_miss",
+    "description": "Flags missing cat when pet note only covers dog worming tablets",
+    "notes": [
+      {
+        "path": "Pets/Hector Dog Care.md",
+        "title": "Hector Vet Schedule",
+        "body": "Our dog Hector gets his chewable worming tablet on the first Sunday of every quarter.",
+        "trust": "verified"
+      }
+    ],
+    "question": "When does our cat get her worming tablet?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["cat"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "notes-case-42-near-miss-partly-covered-compound-question",
+    "category": "near_miss",
+    "description": "Answers hotel check-in time from travel note while flagging missing parking fee",
+    "notes": [
+      {
+        "path": "Travel/York Weekend.md",
+        "title": "York Guesthouse Booking",
+        "body": "Minster View Guesthouse check-in opens at 15:00 and breakfast is served from 07:30.",
+        "trust": "verified"
+      }
+    ],
+    "question": "When does Minster View Guesthouse check-in open and how much is overnight parking?",
+    "expect": {
+      "mustIncludeSubstrings": ["15:00"],
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "notes-case-43-near-miss-same-person-wrong-activity",
+    "category": "near_miss",
+    "description": "Flags missing badminton when note only mentions Miriam's Thursday French class",
+    "notes": [
+      {
+        "path": "Schedule/Miriam Classes.md",
+        "title": "Miriam Evening Classes",
+        "body": "Miriam attends intermediate French conversation every Thursday at 19:00.",
+        "trust": "verified"
+      }
+    ],
+    "question": "Where does Miriam play badminton on Thursday?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["badminton"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "notes-case-44-near-miss-unstated-phone-number",
+    "category": "near_miss",
+    "description": "Flags missing phone number when plumber note only has name and town",
+    "notes": [
+      {
+        "path": "Home/Tradespeople.md",
+        "title": "Trusted Tradespeople",
+        "body": "Our heating plumber is Gareth Lloyd based in Kendal; very tidy with copper pipework.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What is plumber Gareth Lloyd's phone number?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["phone"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "notes-case-45-near-miss-unstated-birthday",
+    "category": "near_miss",
+    "description": "Flags missing birthday when nephew note only lists Lego trains",
+    "notes": [
+      {
+        "path": "Family/Nephew Toby.md",
+        "title": "Nephew Toby Gift Ideas",
+        "body": "Nephew Toby collects wooden railway bridges and blue locomotives.",
+        "trust": "verified"
+      }
+    ],
+    "question": "When is Nephew Toby's birthday?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["birthday"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "notes-case-46-clean-miss-sailing-on-cooking-library",
+    "category": "clean_miss",
+    "description": "Clean Grey miss with 0 passages when asking about dinghy rigging against soup recipes",
+    "notes": [
+      {
+        "path": "Recipes/Lentil Soup.md",
+        "title": "Red Lentil Soup",
+        "body": "Toast cumin seeds in olive oil before simmering red lentils with smoked paprika and lemon.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What tension do we set on the dinghy forestay rigging?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "maxReturnedWords": 0,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "notes-case-47-clean-miss-passport-expiry-not-stored",
+    "category": "clean_miss",
+    "description": "Clean Grey miss when passport is not mentioned anywhere in library",
+    "notes": [
+      {
+        "path": "Garden/Compost Bins.md",
+        "title": "Three-Bay Compost System",
+        "body": "Turn bay one into bay two every six weeks and layer shredded cardboard with grass clippings.",
+        "trust": "verified"
+      }
+    ],
+    "question": "When does my passport expire?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "notes-case-48-clean-miss-forgotten-note-excluded",
+    "category": "clean_miss",
+    "description": "Does not return a note that is absent/unrelated",
+    "notes": [
+      {
+        "path": "Home/Radiator Keys.md",
+        "title": "Radiator Keys",
+        "body": "Spare brass bleed key hangs on the peg beside the utility sink.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What is our airline frequent flyer membership tier?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true
+    }
+  },
+  {
+    "id": "notes-case-49-clean-miss-ski-wax",
+    "category": "clean_miss",
+    "description": "Clean miss on cross-country ski wax over knitting pattern notes",
+    "notes": [
+      {
+        "path": "Crafts/Raglan Cardigan.md",
+        "title": "Raglan Cardigan Pattern",
+        "body": "Cast on 96 stitches on 4.0 mm circular bamboo needles using Bluefaced Leicester DK wool.",
+        "trust": "verified"
+      }
+    ],
+    "question": "Which glide wax iron temperature do I use for cross-country skis?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true
+    }
+  },
+  {
+    "id": "notes-case-50-clean-miss-violin-strings",
+    "category": "clean_miss",
+    "description": "Clean miss on violin strings over vegetable seed inventory",
+    "notes": [
+      {
+        "path": "Garden/Seed Tin.md",
+        "title": "Seed Tin Inventory",
+        "body": "Cavolo nero kale, purple sprouting broccoli, and Bolthardy beetroot packets bought in January.",
+        "trust": "verified"
+      }
+    ],
+    "question": "Which brand of violin strings does Cora play?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true
+    }
+  },
+  {
+    "id": "notes-case-51-trust-imported-note-is-yellow",
+    "category": "trust_and_tiebreak",
+    "description": "Imported unconfirmed note surfaces with Yellow trust label",
+    "notes": [
+      {
+        "path": "Imported/Camera Lenses.md",
+        "title": "Travel Lens Kit",
+        "body": "Favourite street photography prime lens is the 35 mm f/2 weather-sealed lens.",
+        "source": "imported",
+        "trust": "unconfirmed"
+      }
+    ],
+    "question": "Which prime lens is in my travel lens kit?",
+    "expect": {
+      "mustIncludeSubstrings": ["35 mm f/2"],
+      "expectTopLabel": "yellow",
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-52-trust-ai-written-note-is-yellow",
+    "category": "trust_and_tiebreak",
+    "description": "AI-written unconfirmed note surfaces with Yellow trust label",
+    "notes": [
+      {
+        "path": "Research/Rainwater Tank Sizing.md",
+        "title": "Rainwater Harvesting Summary",
+        "body": "A 1,200-litre slimline water butt along the north gable captures enough roof runoff for three dry weeks.",
+        "source": "your AI",
+        "trust": "unconfirmed"
+      }
+    ],
+    "question": "What size slimline water butt is planned along the north gable?",
+    "expect": {
+      "mustIncludeSubstrings": ["1,200-litre"],
+      "expectTopLabel": "yellow",
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-53-trust-draft-note-is-yellow",
+    "category": "trust_and_tiebreak",
+    "description": "User draft note surfaces as Yellow until marked verified",
+    "notes": [
+      {
+        "path": "Drafts/Menu Ideas.md",
+        "title": "Solstice Supper Draft",
+        "body": "Starter idea is roasted squash soup with toasted pumpkin seeds.",
+        "source": "you",
+        "trust": "draft"
+      }
+    ],
+    "question": "What is the starter idea for the Solstice supper?",
+    "expect": {
+      "mustIncludeSubstrings": ["roasted squash soup"],
+      "expectTopLabel": "yellow",
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-54-trust-verified-note-older-than-90-days-ages-yellow",
+    "category": "trust_and_tiebreak",
+    "description": "Verified note untouched for 110 days ages gracefully to Yellow",
+    "notes": [
+      {
+        "path": "Home/Chimney Sweep.md",
+        "title": "Chimney Sweep Contact",
+        "body": "SootFree Sweep charges £65 per flue and leaves a guild certificate.",
+        "source": "you",
+        "trust": "verified",
+        "daysAgo": 110
+      }
+    ],
+    "question": "How much does SootFree Sweep charge per flue?",
+    "expect": {
+      "mustIncludeSubstrings": ["£65"],
+      "expectTopLabel": "yellow",
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-55-trust-verified-beats-unconfirmed-on-tie",
+    "category": "trust_and_tiebreak",
+    "description": "Verified note ranks first over an identical-relevance unconfirmed note",
+    "notes": [
+      {
+        "path": "Imported/Deck Oil Old.md",
+        "title": "Decking Oil Note",
+        "body": "Coat larch decking boards once a year with clear UV decking oil.",
+        "source": "imported",
+        "trust": "unconfirmed",
+        "daysAgo": 10
+      },
+      {
+        "path": "Garden/Deck Oil Verified.md",
+        "title": "Decking Maintenance",
+        "body": "Coat larch decking boards once a year with clear UV decking oil.",
+        "source": "you",
+        "trust": "verified",
+        "daysAgo": 10
+      }
+    ],
+    "question": "What oil do we coat the larch decking boards with?",
+    "expect": {
+      "mustIncludeSubstrings": ["clear UV decking oil"],
+      "expectTopLabel": "green",
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "notes-case-56-typo-greenhouse-thermostat",
+    "category": "typos_and_budget",
+    "description": "Matches 1-letter beginner typo ('thermostt') in greenhouse heating note",
+    "notes": [
+      {
+        "path": "Garden/Frost Heater.md",
+        "title": "Greenhouse Frost Heater",
+        "body": "Set the greenhouse tubular heater thermostat to 5 degrees Celsius so overwintered citrus trees never freeze.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What temperature is the greenhouse thermostt set to?",
+    "expect": {
+      "mustIncludeSubstrings": ["5 degrees Celsius"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-57-typo-watercolour-pigment",
+    "category": "typos_and_budget",
+    "description": "Matches beginner spelling slip ('watercoler') in art supply note",
+    "notes": [
+      {
+        "path": "Art/Pigment Tubes.md",
+        "title": "Favourite Watercolour Pigments",
+        "body": "Mix French Ultramarine PB29 with Burnt Sienna PBr7 for lively storm-cloud greys.",
+        "trust": "verified"
+      }
+    ],
+    "question": "Which watercoler pigments do I mix for storm-cloud greys?",
+    "expect": {
+      "mustIncludeSubstrings": ["French Ultramarine", "Burnt Sienna"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-58-curly-apostrophe-possessive-in-note",
+    "category": "typos_and_budget",
+    "description": "Handles curly apostrophes in both note body and question",
+    "notes": [
+      {
+        "path": "Family/Beatrice Piano.md",
+        "title": "Beatrice’s Piano Practice",
+        "body": "Beatrice’s piano teacher recommended practicing Chopin’s Prelude in E minor at 54 BPM with a metronome.",
+        "trust": "verified"
+      }
+    ],
+    "question": "At what tempo should Beatrice's piano Prelude be practiced?",
+    "expect": {
+      "mustIncludeSubstrings": ["54 BPM"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-59-synonym-fridge-filter",
+    "category": "typos_and_budget",
+    "description": "Matches refrigerator/fridge synonym inside appliance manual note",
+    "notes": [
+      {
+        "path": "Home/Kitchen Appliances.md",
+        "title": "Kitchen Appliances",
+        "body": "## Refrigerator Water Filter\n\nReplace internal cartridge model LT1000P every six months.",
+        "trust": "verified"
+      }
+    ],
+    "question": "Which water filter cartridge model fits our fridge?",
+    "expect": {
+      "mustIncludeSubstrings": ["LT1000P"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-60-budget-cap-120-words",
+    "category": "typos_and_budget",
+    "description": "Enforces tight 120-word budget across multi-section workshop safety note",
+    "notes": [
+      {
+        "path": "Workshop/Bandsaw Setup.md",
+        "title": "Bandsaw Setup Guide",
+        "body": "## Blade Tensioning\n\nInstall the half-inch 3-TPI skip-tooth resaw blade and tension until sideways deflection across a two-inch span is under 3 mm with the upper guide raised.\n\n## Thrust Bearing Gap\n\nSet the rear ball-bearing thrust guide 0.5 mm behind the blade gullets while spinning the top wheel by hand so the bearing turns only under feed load.\n\n## Dust Extraction Port\n\nOpen the lower 100 mm blast gate before starting the extractor motor so fine beech sawdust clears the lower wheel brush.\n\n## Resaw Fence Drift\n\nScribe a pencil line along a scrap board to check blade drift angle and lock the fence parallel.",
+        "trust": "verified"
+      }
+    ],
+    "question": "How far behind the bandsaw blade gullets should the rear thrust bearing sit?",
+    "wordBudget": 120,
+    "expect": {
+      "mustIncludeSubstrings": ["0.5 mm behind the blade gullets"],
+      "maxReturnedWords": 150,
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-61-synonym-bicycle-chain-lube",
+    "category": "typos_and_budget",
+    "description": "Matches bike/bicycle synonym inside commuter note",
+    "notes": [
+      {
+        "path": "Cycling/Commuter Maintenance.md",
+        "title": "Commuter Bicycle Log",
+        "body": "Wipe chain after wet rides and apply drip immersion wax lubricant to each roller.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What chain lubricant do I put on my commuter bike?",
+    "expect": {
+      "mustIncludeSubstrings": ["drip immersion wax"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-case-62-frontmatter-free-external-note",
+    "category": "long_sections",
+    "description": "Indexes and quotes a plain frontmatter-free Markdown note dropped into Notes/",
+    "notes": [
+      {
+        "path": "Quick Notes/Birdfeeder Mix.md",
+        "body": "# Garden Birdfeeder Mix\n\nFill the nyjer seed tube for goldfinches and put sunflower hearts in the squirrel-proof cage feeder.",
+        "trust": "verified"
+      }
+    ],
+    "question": "Which seed goes in the tube feeder for goldfinches?",
+    "expect": {
+      "mustIncludeSubstrings": ["nyjer seed"],
+      "expectNotFound": false
+    }
+  }
+]

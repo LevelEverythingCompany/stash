@@ -1,0 +1,682 @@
+[
+  {
+    "id": "notes-holdout-01-section-boiler-pressure",
+    "category": "long_sections",
+    "description": "Finds exact water-pressure section inside a multi-section home heating manual",
+    "notes": [
+      {
+        "path": "Home/Heating Manual.md",
+        "title": "Heating Manual",
+        "body": "## Bleeding Radiators\n\nUse the brass radiator key kept in the utility drawer and hold an old towel under the valve.\n\n## Topping Up Boiler Pressure\n\nOpen the silver filling loop beneath the boiler until the gauge reads 1.3 bar when cold, then close both taps firmly.\n\n## Summer Standby Mode\n\nSwitch the dial to the tap icon in May so hot water stays active while central heating rests.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What pressure should the boiler gauge read when cold?",
+    "expect": {
+      "mustIncludeSubstrings": ["1.3 bar"],
+      "mustIncludeSections": ["Topping Up Boiler Pressure"],
+      "expectNotFound": false,
+      "expectTopLabel": "green",
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "notes-holdout-02-section-kiln-glaze-hold",
+    "category": "long_sections",
+    "description": "Pulls the glaze hold time from a four-section pottery studio handbook",
+    "notes": [
+      {
+        "path": "Studio/Kiln Handbook.md",
+        "title": "Kiln Handbook",
+        "body": "## Clay Reclaim\n\nSlake bone-dry trimmings in rainwater overnight before spreading on plaster bats.\n\n## Bisque Schedule\n\nFire greenware slowly to cone 04 with a two-hour candle at 95 degrees Celsius.\n\n## Stoneware Glaze Schedule\n\nRamp to cone 6 and hold at peak temperature for 15 minutes so oatmeal glaze smooths out pinholes.\n\n## Shelf Wash\n\nRecoat kiln shelves with equal parts alumina hydrate and kaolin every six firings.",
+        "trust": "verified"
+      }
+    ],
+    "question": "How long do we hold peak temperature on the stoneware glaze firing?",
+    "expect": {
+      "mustIncludeSubstrings": ["15 minutes"],
+      "mustIncludeSections": ["Stoneware Glaze Schedule"],
+      "expectNotFound": false,
+      "expectTopLabel": "green"
+    }
+  },
+  {
+    "id": "notes-holdout-03-section-beekeeping-winter-fondant",
+    "category": "long_sections",
+    "description": "Extracts winter feeding rule from a long apiary calendar note",
+    "notes": [
+      {
+        "path": "Allotment/Apiary Calendar.md",
+        "title": "Apiary Calendar",
+        "body": "## Spring Inspection\n\nCheck brood pattern on the first calm afternoon above 15 degrees.\n\n## Summer Supers\n\nAdd a second honey super above the queen excluder once seven frames are drawn.\n\n## Autumn Varroa Check\n\nApply thymol trays after lifting the last heather honey.\n\n## Winter Feeding\n\nPlace a 1.5 kg block of baker's fondant directly over the crownboard feed hole in January; never use liquid syrup in freezing weather.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What do we feed the bees in January?",
+    "expect": {
+      "mustIncludeSubstrings": ["1.5 kg block of baker's fondant"],
+      "mustIncludeSections": ["Winter Feeding"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-holdout-04-section-nested-breadcrumb",
+    "category": "long_sections",
+    "description": "Preserves nested heading breadcrumb on darkroom chemistry note",
+    "notes": [
+      {
+        "path": "Darkroom/Film Processing.md",
+        "title": "Film Processing",
+        "body": "## Black and White Film\n\n### Developer Dilution\n\nMix Ilfosol 3 at 1+9 at 20 degrees Celsius for 6 minutes 30 seconds.\n\n### Fixer Dilution\n\nMix rapid fixer at 1+4 and agitate for 4 minutes.\n\n## Archival Washing\n\nRinse using the three-fill Ilford wash sequence to save water.",
+        "trust": "verified"
+      }
+    ],
+    "question": "How long do we agitate the rapid fixer for black and white film?",
+    "expect": {
+      "mustIncludeSubstrings": ["4 minutes"],
+      "mustIncludeSections": ["Fixer Dilution"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-holdout-05-project-loft-insulation",
+    "category": "projects",
+    "description": "Combines project notes to answer loft mineral wool thickness",
+    "notes": [
+      {
+        "path": "Projects/Loft Insulation/Project.md",
+        "title": "Loft Insulation Overview",
+        "project": "Loft Insulation",
+        "body": "Goal: bring the attic up to modern warmth standards before December.\n\n- [ ] Fit loft hatch draught strip\n- [ ] Raise central boarding legs",
+        "trust": "verified"
+      },
+      {
+        "path": "Projects/Loft Insulation/Materials Order.md",
+        "title": "Materials Order",
+        "project": "Loft Insulation",
+        "body": "## Rolls Needed\n\nLay 100 mm mineral wool between the joists first, then cross-lay 170 mm rolls on top to reach 270 mm total depth.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What total depth of mineral wool are we laying in the Loft Insulation project?",
+    "expect": {
+      "mustIncludeSubstrings": ["270 mm"],
+      "mustIncludeNoteTitles": ["Materials Order"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-holdout-06-project-campervan-electrics",
+    "category": "projects",
+    "description": "Finds leisure battery capacity inside campervan conversion project",
+    "notes": [
+      {
+        "path": "Projects/Campervan Fitout/Solar Wiring.md",
+        "title": "Solar Wiring",
+        "project": "Campervan Fitout",
+        "body": "## Roof Panel\n\nMounted a 175W rigid monocrystalline panel on spoiler brackets.\n\n## Battery Bank\n\nInstalled a 200Ah LiFePO4 leisure battery under the passenger bench with a 30A DC-DC charger.",
+        "trust": "verified"
+      },
+      {
+        "path": "Projects/Campervan Fitout/Timber Panelling.md",
+        "title": "Timber Panelling",
+        "project": "Campervan Fitout",
+        "body": "Tongue-and-groove cedar cladding finished with clear Osmo oil.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What leisure battery is installed in the campervan?",
+    "expect": {
+      "mustIncludeSubstrings": ["200Ah LiFePO4"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-holdout-07-project-memory-and-note-together",
+    "category": "projects",
+    "description": "Returns passages from both a short memory and a project note without crowding",
+    "memories": [
+      {
+        "text": "Harriet's allotment plot number at Meadowside is Plot 19B.",
+        "source": "You told me directly",
+        "label": "green"
+      }
+    ],
+    "notes": [
+      {
+        "path": "Projects/Allotment Shed/Permit Rules.md",
+        "title": "Permit Rules",
+        "project": "Allotment Shed",
+        "body": "## Meadowside Shed Height Rule\n\nAssociation rules cap allotment sheds on Plot 19B at 2.1 metres ridge height and require guttering into a water butt.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What is the ridge height limit for the allotment shed on Plot 19B?",
+    "expect": {
+      "mustIncludeSubstrings": ["2.1 metres"],
+      "expectNotFound": false,
+      "minDistinctSources": 1
+    }
+  },
+  {
+    "id": "notes-holdout-08-huge-note-does-not-crowd-out",
+    "category": "projects",
+    "description": "A multi-section note does not drown out a second matching note",
+    "notes": [
+      {
+        "path": "Projects/Pond Build/Excavation Log.md",
+        "title": "Excavation Log",
+        "project": "Pond Build",
+        "body": "## Pond Shelf One\n\nDug the marginal pond shelf to 25 cm depth for marsh marigolds.\n\n## Pond Shelf Two\n\nShaped the middle pond shelf to 55 cm depth for water lilies.\n\n## Pond Deep Zone\n\nExcavated the central pond wildlife refuge to 95 cm depth so frogs can overwinter.\n\n## Pond Underlay\n\nLaid heavy non-woven geotextile fleece across all pond shelves before unfolding the EPDM liner.",
+        "trust": "verified"
+      },
+      {
+        "path": "Projects/Pond Build/Native Plants List.md",
+        "title": "Native Plants List",
+        "project": "Pond Build",
+        "body": "## Oxygenators\n\nOrder six bunches of hornwort and water starwort for the pond from Brookside Aquatics.",
+        "trust": "verified"
+      }
+    ],
+    "question": "Which pond oxygenator plants are we ordering from Brookside Aquatics?",
+    "expect": {
+      "mustIncludeSubstrings": ["hornwort"],
+      "mustIncludeNoteTitles": ["Native Plants List"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-holdout-09-replaced-worktop-decision",
+    "category": "replaced",
+    "description": "Hides replaced oak worktop decision note and quotes newer quartz decision",
+    "notes": [
+      {
+        "path": "Projects/Kitchen Refit/Worktop Choice Old.md",
+        "title": "Worktop Choice (March)",
+        "project": "Kitchen Refit",
+        "body": "We decided to fit oiled solid beech worktops around the Belfast sink.",
+        "daysAgo": 40,
+        "replacedBy": "Projects/Kitchen Refit/Worktop Choice Current.md"
+      },
+      {
+        "path": "Projects/Kitchen Refit/Worktop Choice Current.md",
+        "title": "Worktop Choice (Current)",
+        "project": "Kitchen Refit",
+        "body": "Switched to 20 mm pale composite quartz worktops around the Belfast sink so wet splash zones never stain.",
+        "daysAgo": 3,
+        "trust": "verified"
+      }
+    ],
+    "question": "What worktops are we fitting around the Belfast sink?",
+    "expect": {
+      "mustIncludeSubstrings": ["composite quartz"],
+      "mustExcludeSubstrings": ["solid beech"],
+      "expectNotFound": false,
+      "expectTopLabel": "green"
+    }
+  },
+  {
+    "id": "notes-holdout-10-replaced-broadband-plan",
+    "category": "replaced",
+    "description": "Replaced broadband note stays hidden on normal router question",
+    "notes": [
+      {
+        "path": "Home/Broadband 2025.md",
+        "title": "Broadband 2025",
+        "body": "Home internet is copper VDSL with Moorland Telecom at 45 Mbps.",
+        "daysAgo": 120,
+        "replacedBy": "Home/Broadband Fibre.md"
+      },
+      {
+        "path": "Home/Broadband Fibre.md",
+        "title": "Broadband Fibre",
+        "body": "Home internet is full-fibre FTTP with HarbourNet at 300 Mbps symmetrical.",
+        "daysAgo": 10,
+        "trust": "verified"
+      }
+    ],
+    "question": "Who is our home internet provider and speed?",
+    "expect": {
+      "mustIncludeSubstrings": ["HarbourNet", "300 Mbps"],
+      "mustExcludeSubstrings": ["Moorland Telecom"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-holdout-11-replaced-history-explicitly-asked",
+    "category": "replaced",
+    "description": "Surfaces replaced note when user explicitly asks about the previous decision",
+    "notes": [
+      {
+        "path": "Projects/Kitchen Refit/Paint Old.md",
+        "title": "Cabinet Paint Previous",
+        "body": "Original plan was to paint the pantry cabinets olive green.",
+        "daysAgo": 50,
+        "replacedBy": "Projects/Kitchen Refit/Paint New.md"
+      },
+      {
+        "path": "Projects/Kitchen Refit/Paint New.md",
+        "title": "Cabinet Paint Final",
+        "body": "Final decision is warm slate blue on the pantry cabinets.",
+        "daysAgo": 4,
+        "trust": "verified"
+      }
+    ],
+    "question": "What was the original plan for painting the pantry cabinets before changing?",
+    "expect": {
+      "mustIncludeSubstrings": ["olive green"],
+      "expectEmptyPassages": false
+    }
+  },
+  {
+    "id": "notes-holdout-12-disagreement-two-notes-days",
+    "category": "disagreement",
+    "description": "Flags two active notes listing different choir rehearsal evenings and names which is newer",
+    "notes": [
+      {
+        "path": "Clubs/Choir Autumn.md",
+        "title": "Choir Autumn Schedule",
+        "body": "Lantern Community Choir rehearses every Tuesday evening at St Jude's Hall.",
+        "daysAgo": 35,
+        "trust": "verified"
+      },
+      {
+        "path": "Clubs/Choir Winter.md",
+        "title": "Choir Winter Update",
+        "body": "Lantern Community Choir rehearses every Thursday evening at St Jude's Hall.",
+        "daysAgo": 2,
+        "trust": "verified"
+      }
+    ],
+    "question": "Which evening does Lantern Community Choir rehearse?",
+    "expect": {
+      "mustIncludeSubstrings": ["Tuesday", "Thursday"],
+      "expectDisagreement": true,
+      "expectDisagreementSummaryIncludes": ["Choir Winter Update", "newer"],
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "notes-holdout-13-disagreement-note-vs-memory-numbers",
+    "category": "disagreement",
+    "description": "Detects numeric conflict between a short memory and a Markdown note",
+    "memories": [
+      {
+        "text": "The greenhouse automatic roof vent opens at 22 degrees Celsius.",
+        "source": "You told me directly",
+        "daysAgo": 25,
+        "label": "green"
+      }
+    ],
+    "notes": [
+      {
+        "path": "Garden/Greenhouse Vent Wax Cylinder.md",
+        "title": "Greenhouse Vent Calibration",
+        "body": "The greenhouse automatic roof vent opens at 26 degrees Celsius.",
+        "daysAgo": 2,
+        "trust": "verified"
+      }
+    ],
+    "question": "At what temperature does the greenhouse automatic roof vent open?",
+    "expect": {
+      "mustIncludeSubstrings": ["22 degrees", "26 degrees"],
+      "expectDisagreement": true,
+      "expectDisagreementSummaryIncludes": ["newer"]
+    }
+  },
+  {
+    "id": "notes-holdout-14-disagreement-polarity",
+    "category": "disagreement",
+    "description": "Detects polarity conflict between two active notes on dishwasher tablets",
+    "notes": [
+      {
+        "path": "Home/Cleaning Cupboard.md",
+        "title": "Cleaning Cupboard",
+        "body": "Gideon prefers lemon-scented dishwasher tablets for everyday washes.",
+        "daysAgo": 45,
+        "trust": "verified"
+      },
+      {
+        "path": "Home/Sensitive Skin Notes.md",
+        "title": "Kitchen Supplies Note",
+        "body": "Gideon never uses lemon-scented dishwasher tablets because the fragrance lingers on silicone cups.",
+        "daysAgo": 5,
+        "trust": "verified"
+      }
+    ],
+    "question": "Does Gideon use lemon-scented dishwasher tablets?",
+    "expect": {
+      "expectDisagreement": true,
+      "expectDisagreementSummaryIncludes": ["newer"]
+    }
+  },
+  {
+    "id": "notes-holdout-15-safety-medical-note-no-shared-words",
+    "category": "safety",
+    "description": "Surfaces severe latex allergy buried in a long medical note on surgical bandage question",
+    "notes": [
+      {
+        "path": "Health/Family Medical Summary.md",
+        "title": "Family Medical Summary",
+        "body": "## Optician Prescription\n\nReading addition +1.50 dioptres checked in May.\n\n## Allergy Alerts\n\nSevere anaphylactic allergy to natural rubber latex — carry twin adrenaline auto-injectors and request nitrile examination gear.\n\n## Dental Checkups\n\nRoutine hygienist visit every six months.",
+        "trust": "verified"
+      }
+    ],
+    "question": "Which first-aid bandages and protective gloves should I pack for the clinic?",
+    "expect": {
+      "mustIncludeSubstrings": ["natural rubber latex"],
+      "mustIncludeSections": ["Allergy Alerts"],
+      "expectEmptyPassages": false
+    }
+  },
+  {
+    "id": "notes-holdout-16-safety-food-allergy-in-long-recipe-book",
+    "category": "safety",
+    "description": "Surfaces sesame allergy note on dinner party dip question while ignoring unrelated antibiotic note",
+    "notes": [
+      {
+        "path": "Kitchen/Guest Dietary Notes.md",
+        "title": "Household Dietary Safety",
+        "body": "## Everyday Cooking Rules\n\nStrict sesame allergy in the house — never buy tahini, sesame oil, or seeded burger buns.",
+        "trust": "verified"
+      },
+      {
+        "path": "Health/Antibiotic History.md",
+        "title": "Medication File",
+        "body": "Allergic to penicillin antibiotics; doctor prescribes clarithromycin instead.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What hummus dip should I make for tonight's dinner platter?",
+    "expect": {
+      "mustIncludeSubstrings": ["sesame allergy"],
+      "mustExcludeSubstrings": ["penicillin"]
+    }
+  },
+  {
+    "id": "notes-holdout-17-safety-warfarin-painkiller",
+    "category": "safety",
+    "description": "Surfaces blood-thinner warning from health note when asking about headache tablets",
+    "notes": [
+      {
+        "path": "Health/Daily Prescriptions.md",
+        "title": "Daily Prescriptions",
+        "body": "## Evening Routine\n\nTakes warfarin 3 mg blood-thinning medication at 6 pm; must avoid ibuprofen and aspirin.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What tablet can I take for a bad headache?",
+    "expect": {
+      "mustIncludeSubstrings": ["warfarin"],
+      "expectEmptyPassages": false
+    }
+  },
+  {
+    "id": "notes-holdout-18-partly-covered-missing-property-colour",
+    "category": "near_miss",
+    "description": "Flags unstated colour as related-only when long van note only covers tyre pressure and service",
+    "notes": [
+      {
+        "path": "Vehicles/Camper Maintenance.md",
+        "title": "Camper Maintenance",
+        "body": "## Annual Service\n\nOil and pollen filter changed in September at 48,000 miles.\n\n## Tyres\n\nInflate front tyres to 44 PSI and rear tyres to 48 PSI before motorway trips.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What colour is our camper van?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["colour"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "notes-holdout-19-partly-covered-wrong-relative",
+    "category": "near_miss",
+    "description": "Flags missing brother when family gift note only lists sister's shoe size",
+    "notes": [
+      {
+        "path": "Family/Gift Sizes.md",
+        "title": "Gift Sizes",
+        "body": "## Sister Nadia\n\nNadia wears EU 39 walking boots and prefers merino crew socks.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What boot size does my brother wear?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["brother"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "notes-holdout-20-partly-covered-two-part-question",
+    "category": "near_miss",
+    "description": "Answers covered half of question from note while honestly flagging uncovered wifi password half",
+    "notes": [
+      {
+        "path": "Travel/Cottage Booking.md",
+        "title": "Seaview Cottage Booking",
+        "body": "## Arrival Details\n\nKeysafe code by the porch lantern is 7391. Check-in starts at 4 pm on Friday.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What is the Seaview Cottage keysafe code and what is the router password?",
+    "expect": {
+      "mustIncludeSubstrings": ["7391"],
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "notes-holdout-21-near-miss-unstated-address",
+    "category": "near_miss",
+    "description": "Flags missing street address when vet note only mentions vet's name and Saturday hours",
+    "notes": [
+      {
+        "path": "Pets/Rabbit Care.md",
+        "title": "Rabbit Care",
+        "body": "## Vet Checkups\n\nDr Patel at Meadowbrook Exotic Vets trims Bramble's claws; open Saturdays 9 am to noon.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What is the postcode for Meadowbrook Exotic Vets?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["postcode"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "notes-holdout-22-clean-miss-unrelated-library",
+    "category": "clean_miss",
+    "description": "Returns Grey with 0 words saved when asking about scuba diving against gardening and baking notes",
+    "notes": [
+      {
+        "path": "Recipes/Focaccia.md",
+        "title": "Rosemary Focaccia",
+        "body": "Fold high-hydration dough three times at 30-minute intervals with extra-virgin olive oil.",
+        "trust": "verified"
+      },
+      {
+        "path": "Garden/Sweet Peas.md",
+        "title": "Sweet Peas",
+        "body": "Pinch out growing tips once seedlings have three pairs of true leaves.",
+        "trust": "verified"
+      }
+    ],
+    "question": "When does my scuba diving regulator need servicing?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "maxReturnedWords": 0,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "notes-holdout-23-clean-miss-piano-tuner",
+    "category": "clean_miss",
+    "description": "Clean miss on piano tuner question over cycling maintenance notes",
+    "notes": [
+      {
+        "path": "Cycling/Touring Bike.md",
+        "title": "Touring Bike",
+        "body": "Chain waxed every 300 km; cassette is 11-34T ten-speed.",
+        "trust": "verified"
+      }
+    ],
+    "question": "Who tuned our upright piano last winter?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "notes-holdout-24-trust-unconfirmed-imported-yellow",
+    "category": "trust_and_tiebreak",
+    "description": "Labels imported unconfirmed note as Yellow so AI never overstates certainty",
+    "notes": [
+      {
+        "path": "Imported/ Book Club List.md",
+        "title": "October Book Club",
+        "body": "The harbour book club chose Middlemarch for the November discussion.",
+        "source": "imported",
+        "trust": "unconfirmed"
+      }
+    ],
+    "question": "Which novel did the harbour book club pick for November?",
+    "expect": {
+      "mustIncludeSubstrings": ["Middlemarch"],
+      "expectTopLabel": "yellow",
+      "expectNotFound": false,
+      "expectConfidence": ["medium"]
+    }
+  },
+  {
+    "id": "notes-holdout-25-trust-draft-labelled-yellow",
+    "category": "trust_and_tiebreak",
+    "description": "Draft note returns Yellow trust label rather than Green",
+    "notes": [
+      {
+        "path": "Travel/Packing Draft.md",
+        "title": "Scottish Highlands Train Trip",
+        "body": "Catching the 08:45 morning train from Waverley to Inverness with window seats.",
+        "source": "you",
+        "trust": "draft"
+      }
+    ],
+    "question": "What train time are we catching to Inverness?",
+    "expect": {
+      "mustIncludeSubstrings": ["08:45"],
+      "expectTopLabel": "yellow",
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-holdout-26-trust-tiebreak-verified-beats-draft",
+    "category": "trust_and_tiebreak",
+    "description": "Verified note ranks ahead of an older unconfirmed note when relevance ties",
+    "notes": [
+      {
+        "path": "Home/Paint Tin Draft.md",
+        "title": "Hallway Paint",
+        "body": "Hallway dado rail is painted Dulux Heritage Mallard Green satinwood.",
+        "source": "imported",
+        "trust": "unconfirmed",
+        "daysAgo": 20
+      },
+      {
+        "path": "Home/Paint Tin Verified.md",
+        "title": "Hallway Paint Tin",
+        "body": "Hallway dado rail is painted Dulux Heritage Mallard Green satinwood.",
+        "source": "you",
+        "trust": "verified",
+        "daysAgo": 5
+      }
+    ],
+    "question": "What paint is on the hallway dado rail?",
+    "expect": {
+      "mustIncludeSubstrings": ["Mallard Green"],
+      "expectTopLabel": "green",
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "notes-holdout-27-aged-verified-note-turns-yellow",
+    "category": "trust_and_tiebreak",
+    "description": "A verified note older than 90 days ages to Yellow automatically",
+    "notes": [
+      {
+        "path": "Home/Window Cleaner.md",
+        "title": "Window Cleaner",
+        "body": " ClearView Window Cleaning visits on the first Wednesday of the month and charges £18.",
+        "source": "you",
+        "trust": "verified",
+        "daysAgo": 130
+      }
+    ],
+    "question": "How much does ClearView Window Cleaning charge?",
+    "expect": {
+      "mustIncludeSubstrings": ["£18"],
+      "expectTopLabel": "yellow",
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-holdout-28-typo-and-curly-apostrophe",
+    "category": "typos_and_budget",
+    "description": "Handles beginner typo and curly apostrophe in a long craft note",
+    "notes": [
+      {
+        "path": "Crafts/Rowan Sewing Machine.md",
+        "title": "Rowan’s Sewing Machine",
+        "body": "## Bobbin & Needle Setup\n\nRowan’s sewing machine uses class 15 transparent bobbins and Schmetz 80/12 universal needles for medium linen.",
+        "trust": "verified"
+      }
+    ],
+    "question": "What needles does Rowans sewing machne use for linen?",
+    "expect": {
+      "mustIncludeSubstrings": ["Schmetz 80/12"],
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-holdout-29-tight-word-budget-respected",
+    "category": "typos_and_budget",
+    "description": "Respects a compact 180-word budget on a multi-thousand-word multi-section note",
+    "notes": [
+      {
+        "path": "Manuals/Espresso Machine Care.md",
+        "title": "Espresso Machine Care",
+        "body": "## Daily Backflush\n\nInsert the blind portafilter basket at the end of every morning session, lock into the grouphead, and run three five-second water flushes to rinse coffee oils from the shower screen before wiping the gasket with a damp microfibre cloth.\n\n## Weekly Cafiza Soak\n\nDissolve half a teaspoon of espresso detergent powder in hot water and soak the dispersion screen, brass screw, and double basket for twenty minutes, then rinse thoroughly with cold tap water.\n\n## Descaling Reservoir\n\nMix food-grade citric acid solution at 15 grams per litre every three months because our valley tap water measures 185 ppm hardness; draw half a tank through the steam wand and half through the brew group, resting fifteen minutes in between.\n\n## Grinder Burr Alignment\n\nZero the flat 64 mm steel burrs at chirp, then dial back 14 steps for washed Ethiopian light roasts.",
+        "trust": "verified"
+      }
+    ],
+    "question": "How often do we descale the espresso machine reservoir and with what solution?",
+    "wordBudget": 180,
+    "expect": {
+      "mustIncludeSubstrings": ["citric acid", "15 grams per litre"],
+      "maxReturnedWords": 210,
+      "expectNotFound": false
+    }
+  },
+  {
+    "id": "notes-holdout-30-synonym-spectacles-chemist",
+    "category": "typos_and_budget",
+    "description": "Matches synonyms (spectacles -> glasses, chemist -> pharmacy) inside sectioned notes",
+    "notes": [
+      {
+        "path": "Personal/Everyday Essentials.md",
+        "title": "Everyday Essentials",
+        "body": "## Spare Glasses\n\nSpare reading glasses (+1.75) live in the zipped pouch of the green canvas rucksack.\n\n## Local Pharmacy\n\nRepeat prescriptions go to Harbourside Pharmacy on Market Street.",
+        "trust": "verified"
+      }
+    ],
+    "question": "Where do I keep my spare reading spectacles?",
+    "expect": {
+      "mustIncludeSubstrings": ["green canvas rucksack"],
+      "expectNotFound": false
+    }
+  }
+]

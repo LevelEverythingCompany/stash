@@ -1,0 +1,927 @@
+{
+  "description": "Round 6 team development cases (fictional). Tuning against these is allowed; the holdout is not.",
+  "cases": [
+    {
+      "id": "tc-why-01",
+      "category": "why_did_we",
+      "description": "Decision heading in a project note",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Projects/Kitchen/Hob.md",
+          "content": "---\ntitle: Hob\nproject: Kitchen\nupdated: 2026-04-02T10:00:00Z\n---\n# Hob\n\n## Decision\nWe picked a gas hob because the induction one needed new wiring.\n"
+        }
+      ],
+      "call": {
+        "tool": "why_did_we",
+        "question": "Why did we pick a gas hob?"
+      },
+      "expectContains": [
+        "induction one needed new wiring"
+      ]
+    },
+    {
+      "id": "tc-why-02",
+      "category": "why_did_we",
+      "description": "Decided heading",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Money/Subscriptions.md",
+          "content": "---\ntitle: Subscriptions\nupdated: 2026-06-01T10:00:00Z\n---\n# Subscriptions\n\n## Decided\nWe cancelled the gym membership because we walk to work now.\n"
+        }
+      ],
+      "call": {
+        "tool": "why_did_we",
+        "question": "Why did we cancel the gym membership?"
+      },
+      "expectContains": [
+        "walk to work now"
+      ]
+    },
+    {
+      "id": "tc-why-03",
+      "category": "why_did_we",
+      "description": "Lower-case heading 'why we chose'",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Moving/Van.md",
+          "content": "---\ntitle: Van hire\nupdated: 2026-02-11T10:00:00Z\n---\n# Van hire\n\n## Why we chose it\nThe blue van had a tail lift, which the piano needed.\n"
+        }
+      ],
+      "call": {
+        "tool": "why_did_we",
+        "question": "Why did we choose the blue van for the move?"
+      },
+      "expectContains": [
+        "tail lift"
+      ]
+    },
+    {
+      "id": "tc-why-04",
+      "category": "why_did_we",
+      "description": "Decision under a subheading",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Projects/Bathroom/Plan.md",
+          "content": "---\ntitle: Bathroom Plan\nproject: Bathroom\nupdated: 2026-05-05T10:00:00Z\n---\n# Bathroom Plan\n\n## Fittings\nTaps and shower.\n\n### Decision on the fan\nWe skipped the extractor fan because the window opens fully.\n"
+        }
+      ],
+      "call": {
+        "tool": "why_did_we",
+        "question": "Why did we skip the extractor fan?"
+      },
+      "expectContains": [
+        "window opens fully"
+      ]
+    },
+    {
+      "id": "tc-why-05",
+      "category": "why_did_we",
+      "description": "Three decisions over time, oldest first",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Family/School Run Jan.md",
+          "content": "---\ntitle: School run (January)\nupdated: 2026-01-10T08:00:00Z\n---\n# School run (January)\n\n## Decision\nThe school run car share is with the Okafors on Mondays.\n"
+        },
+        {
+          "path": "Family/School Run May.md",
+          "content": "---\ntitle: School run (May)\nupdated: 2026-05-10T08:00:00Z\n---\n# School run (May)\n\n## Decision\nWe changed the school run car share to Tuesdays because of swimming.\n"
+        },
+        {
+          "path": "Family/School Run Oct.md",
+          "content": "---\ntitle: School run (October)\nupdated: 2026-10-10T08:00:00Z\n---\n# School run (October)\n\n## Decision\nWe changed the school run car share again to Thursdays when the Okafors moved.\n"
+        }
+      ],
+      "call": {
+        "tool": "why_did_we",
+        "question": "Why did we change the school run car share?"
+      },
+      "expectOrder": [
+        "Okafors on Mondays",
+        "Tuesdays because of swimming",
+        "Thursdays when the Okafors moved"
+      ]
+    },
+    {
+      "id": "tc-why-06",
+      "category": "why_did_we",
+      "description": "Handoff with 'because'",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [],
+      "call": {
+        "tool": "why_did_we",
+        "question": "Why did we leave the hedge until March?"
+      },
+      "handoffs": [
+        {
+          "from": "Helper-C",
+          "to": "everyone",
+          "topic": "Hedge",
+          "summary": "We agreed to leave the hedge until March because birds are nesting.",
+          "next_step": "Trim in March.",
+          "created": "2026-10-02T09:00:00Z"
+        }
+      ],
+      "expectContains": [
+        "birds are nesting"
+      ]
+    },
+    {
+      "id": "tc-why-07",
+      "category": "why_did_we",
+      "description": "Handoff without a decision is not a decision",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [],
+      "call": {
+        "tool": "why_did_we",
+        "question": "Why did we repaint the shed?"
+      },
+      "handoffs": [
+        {
+          "from": "Helper-C",
+          "to": "everyone",
+          "topic": "Shed",
+          "summary": "Looked at shed paint colours.",
+          "next_step": "Ask about colours.",
+          "created": "2026-10-02T09:00:00Z"
+        }
+      ],
+      "expectContains": [
+        "couldn't find a recorded decision"
+      ]
+    },
+    {
+      "id": "tc-why-08",
+      "category": "why_did_we",
+      "description": "Notes with the right words but no decision section",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Home/Kitchen Things.md",
+          "content": "---\ntitle: Kitchen things\nupdated: 2026-03-01T10:00:00Z\n---\n# Kitchen things\n\n## Kettles\nThe green kettle cost 30 pounds at Hollow Stores.\n"
+        }
+      ],
+      "call": {
+        "tool": "why_did_we",
+        "question": "Why did we buy the green kettle?"
+      },
+      "expectContains": [
+        "couldn't find a recorded decision"
+      ],
+      "expectNotContains": [
+        "30 pounds"
+      ]
+    },
+    {
+      "id": "tc-why-09",
+      "category": "why_did_we",
+      "description": "Decision on a different subject",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Home/Boiler.md",
+          "content": "---\ntitle: Boiler\nupdated: 2026-03-01T10:00:00Z\n---\n# Boiler\n\n## Decision\nWe kept the old boiler because it passed its service.\n"
+        }
+      ],
+      "call": {
+        "tool": "why_did_we",
+        "question": "Why did we swap broadband provider?"
+      },
+      "expectContains": [
+        "couldn't find a recorded decision"
+      ],
+      "expectNotContains": [
+        "old boiler"
+      ]
+    },
+    {
+      "id": "tc-why-10",
+      "category": "why_did_we",
+      "description": "Replaced decision is flagged",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Garden/Greenhouse A.md",
+          "content": "---\ntitle: Greenhouse site\nupdated: 2026-02-01T10:00:00Z\nreplaced_by: Garden/Greenhouse B.md\n---\n# Greenhouse site\n\n## Decision\nThe greenhouse goes on the corner plot because it gets morning sun.\n"
+        },
+        {
+          "path": "Garden/Greenhouse B.md",
+          "content": "---\ntitle: Greenhouse site v2\nupdated: 2026-04-01T10:00:00Z\n---\n# Greenhouse site v2\n\n## Decision\nThe greenhouse moved off the corner plot to the patio because the corner floods.\n"
+        }
+      ],
+      "call": {
+        "tool": "why_did_we",
+        "question": "Why did we choose the corner plot for the greenhouse?"
+      },
+      "expectContains": [
+        "replaced",
+        "corner floods"
+      ]
+    },
+    {
+      "id": "tc-why-11",
+      "category": "why_did_we",
+      "description": "Reason heading",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Money/Jars.md",
+          "content": "---\ntitle: Jars\nupdated: 2026-07-07T10:00:00Z\n---\n# Jars\n\n## Reason\nThe blue jar is for saving towards the caravan holiday.\n"
+        }
+      ],
+      "call": {
+        "tool": "why_did_we",
+        "question": "Why are we saving in the blue jar?"
+      },
+      "expectContains": [
+        "caravan holiday"
+      ]
+    },
+    {
+      "id": "tc-why-12",
+      "category": "why_did_we",
+      "description": "Decision in a note mixed with notes on other things",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Projects/Hall/Floor.md",
+          "content": "---\ntitle: Hall floor\nproject: Hall\nupdated: 2026-08-08T10:00:00Z\n---\n# Hall floor\n\n## Measurements\nThe hall is 4 metres long.\n\n## Decision\nWe chose oak flooring because it matches the stairs.\n"
+        },
+        {
+          "path": "Projects/Hall/Lights.md",
+          "content": "---\ntitle: Hall lights\nproject: Hall\nupdated: 2026-08-09T10:00:00Z\n---\n# Hall lights\n\n## Decision\nWe chose warm white bulbs for the hall lights.\n"
+        }
+      ],
+      "call": {
+        "tool": "why_did_we",
+        "question": "Why did we choose oak flooring?"
+      },
+      "expectContains": [
+        "matches the stairs"
+      ],
+      "expectNotContains": [
+        "warm white bulbs"
+      ]
+    },
+    {
+      "id": "tc-why-13",
+      "category": "why_did_we",
+      "description": "Plural/verb forms still match",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Home/Deliveries.md",
+          "content": "---\ntitle: Deliveries\nupdated: 2026-09-09T10:00:00Z\n---\n# Deliveries\n\n## Decision\nWe stopped milk deliveries because the bottles kept getting taken.\n"
+        }
+      ],
+      "call": {
+        "tool": "why_did_we",
+        "question": "Why did we stop the milk delivery?"
+      },
+      "expectContains": [
+        "bottles kept getting taken"
+      ]
+    },
+    {
+      "id": "tc-why-14",
+      "category": "why_did_we",
+      "description": "Question with only filler words",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Home/Misc.md",
+          "content": "---\ntitle: Misc\nupdated: 2026-09-09T10:00:00Z\n---\n# Misc\n\n## Decision\nWe painted the gate green.\n"
+        }
+      ],
+      "call": {
+        "tool": "why_did_we",
+        "question": "Why did we do it?"
+      },
+      "expectContains": [
+        "couldn't find a recorded decision"
+      ]
+    },
+    {
+      "id": "tc-why-15",
+      "category": "why_did_we",
+      "description": "Handoff and note both shown oldest first",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Garden/Veg.md",
+          "content": "---\ntitle: Veg patch\nupdated: 2026-09-01T10:00:00Z\n---\n# Veg patch\n\n## Decision\nWe moved the vegetable patch to the south bed for more sun.\n"
+        }
+      ],
+      "call": {
+        "tool": "why_did_we",
+        "question": "Why did we move the vegetable patch?"
+      },
+      "handoffs": [
+        {
+          "from": "Helper-A",
+          "to": "everyone",
+          "topic": "Vegetable patch",
+          "summary": "Decided the vegetable patch should move because the north bed is shaded.",
+          "next_step": "Dig the south bed.",
+          "created": "2026-08-15T09:00:00Z"
+        }
+      ],
+      "expectOrder": [
+        "north bed is shaded",
+        "south bed for more sun"
+      ]
+    },
+    {
+      "id": "tc-why-16",
+      "category": "why_did_we",
+      "description": "Choice heading",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Money/Insurance.md",
+          "content": "---\ntitle: Insurance\nupdated: 2026-11-11T10:00:00Z\n---\n# Insurance\n\n## Choice\nWe went for the cheaper home insurance because the excess was the same.\n"
+        }
+      ],
+      "call": {
+        "tool": "why_did_we",
+        "question": "Why did we go for the cheaper insurance?"
+      },
+      "expectContains": [
+        "excess was the same"
+      ]
+    },
+    {
+      "id": "tc-watch-01",
+      "category": "watch_out",
+      "description": "Active do-not shown with its reason",
+      "now": "2026-12-16T12:00:00Z",
+      "call": {
+        "tool": "watch_out",
+        "project": "Loft"
+      },
+      "do_nots": [
+        {
+          "project": "Loft",
+          "rule": "Never stand on the joists between boards.",
+          "reason": "The plasterboard below cracks.",
+          "status": "active"
+        }
+      ],
+      "expectContains": [
+        "Never stand on the joists",
+        "plasterboard"
+      ]
+    },
+    {
+      "id": "tc-watch-02",
+      "category": "watch_out",
+      "description": "Rejected rule not shown",
+      "now": "2026-12-16T12:00:00Z",
+      "call": {
+        "tool": "watch_out",
+        "project": "Loft"
+      },
+      "do_nots": [
+        {
+          "project": "Loft",
+          "rule": "Never store paint in the loft.",
+          "reason": "guess",
+          "status": "rejected"
+        }
+      ],
+      "expectContains": [
+        "Nothing to watch out for"
+      ],
+      "expectNotContains": [
+        "Never store paint"
+      ]
+    },
+    {
+      "id": "tc-watch-03",
+      "category": "watch_out",
+      "description": "Project name case doesn't matter",
+      "now": "2026-12-16T12:00:00Z",
+      "call": {
+        "tool": "watch_out",
+        "project": "garden fence"
+      },
+      "do_nots": [
+        {
+          "project": "Garden Fence",
+          "rule": "Never nail into the posts.",
+          "reason": "They split.",
+          "status": "active"
+        }
+      ],
+      "expectContains": [
+        "Never nail into the posts"
+      ]
+    },
+    {
+      "id": "tc-watch-04",
+      "category": "watch_out",
+      "description": "Proposed rule counted but not listed",
+      "now": "2026-12-16T12:00:00Z",
+      "call": {
+        "tool": "watch_out",
+        "project": "Loft"
+      },
+      "do_nots": [
+        {
+          "project": "Loft",
+          "rule": "Never open the hatch in rain.",
+          "reason": "",
+          "status": "proposed"
+        }
+      ],
+      "expectContains": [
+        "waiting for the user's approval"
+      ],
+      "expectNotContains": [
+        "Never open the hatch"
+      ]
+    },
+    {
+      "id": "tc-watch-05",
+      "category": "watch_out",
+      "description": "Mistake matched by project name in the topic",
+      "now": "2026-12-16T12:00:00Z",
+      "call": {
+        "tool": "watch_out",
+        "project": "Boiler"
+      },
+      "mistakes": [
+        {
+          "topic": "Boiler pressure",
+          "helper": "Helper-A",
+          "what_happened": "Topped up the pressure too far and the valve dripped.",
+          "what_to_do_instead": "Stop at 1.5 bar."
+        }
+      ],
+      "expectContains": [
+        "topped up the pressure too far"
+      ]
+    },
+    {
+      "id": "tc-watch-06",
+      "category": "watch_out",
+      "description": "Mistake about another project not shown",
+      "now": "2026-12-16T12:00:00Z",
+      "call": {
+        "tool": "watch_out",
+        "project": "Boiler"
+      },
+      "mistakes": [
+        {
+          "topic": "Lawnmower",
+          "helper": "Helper-A",
+          "what_happened": "Ran the lawnmower without oil.",
+          "what_to_do_instead": "Check the oil first."
+        }
+      ],
+      "expectContains": [
+        "Nothing to watch out for"
+      ],
+      "expectNotContains": [
+        "lawnmower"
+      ]
+    },
+    {
+      "id": "tc-watch-07",
+      "category": "watch_out",
+      "description": "Proven claim is not a warning",
+      "now": "2026-12-16T12:00:00Z",
+      "call": {
+        "tool": "watch_out",
+        "project": "Greenhouse"
+      },
+      "claims": [
+        {
+          "text": "The greenhouse heater has a frost setting.",
+          "project": "Greenhouse",
+          "status": "proven",
+          "evidence": "Manual page 4."
+        }
+      ],
+      "expectContains": [
+        "Nothing to watch out for"
+      ],
+      "expectNotContains": [
+        "heater"
+      ]
+    },
+    {
+      "id": "tc-watch-08",
+      "category": "watch_out",
+      "description": "Unproven claim is not a warning",
+      "now": "2026-12-16T12:00:00Z",
+      "call": {
+        "tool": "watch_out",
+        "project": "Greenhouse"
+      },
+      "claims": [
+        {
+          "text": "The greenhouse door locks.",
+          "project": "Greenhouse",
+          "status": "needs_proof"
+        }
+      ],
+      "expectContains": [
+        "Nothing to watch out for"
+      ]
+    },
+    {
+      "id": "tc-watch-09",
+      "category": "watch_out",
+      "description": "Disproved claim shows its evidence",
+      "now": "2026-12-16T12:00:00Z",
+      "call": {
+        "tool": "watch_out",
+        "project": "Car"
+      },
+      "claims": [
+        {
+          "text": "The spare tyre is full size.",
+          "project": "Car",
+          "status": "disproved",
+          "evidence": "It's a space-saver."
+        }
+      ],
+      "expectContains": [
+        "The spare tyre is full size",
+        "space-saver"
+      ]
+    },
+    {
+      "id": "tc-watch-10",
+      "category": "watch_out",
+      "description": "Everything at once",
+      "now": "2026-12-16T12:00:00Z",
+      "call": {
+        "tool": "watch_out",
+        "project": "Pond"
+      },
+      "do_nots": [
+        {
+          "project": "Pond",
+          "rule": "Never use tap water to top up.",
+          "reason": "Chlorine.",
+          "status": "active"
+        }
+      ],
+      "mistakes": [
+        {
+          "topic": "Pond",
+          "helper": "Helper-B",
+          "what_happened": "Ran the pump dry.",
+          "what_to_do_instead": "Check the level."
+        }
+      ],
+      "claims": [
+        {
+          "text": "The pond can freeze solid safely.",
+          "project": "Pond",
+          "status": "disproved",
+          "evidence": "The fish need it to stay open."
+        }
+      ],
+      "expectContains": [
+        "Never use tap water",
+        "pump dry",
+        "fish need it"
+      ]
+    },
+    {
+      "id": "tc-watch-11",
+      "category": "watch_out",
+      "description": "Two-word project needs both words in a mistake",
+      "now": "2026-12-16T12:00:00Z",
+      "call": {
+        "tool": "watch_out",
+        "project": "Front Garden"
+      },
+      "mistakes": [
+        {
+          "topic": "Back garden",
+          "helper": "Helper-B",
+          "what_happened": "Mowed the back garden while wet.",
+          "what_to_do_instead": "Wait for it to dry."
+        }
+      ],
+      "expectContains": [
+        "Nothing to watch out for"
+      ],
+      "expectNotContains": [
+        "back garden"
+      ]
+    },
+    {
+      "id": "tc-watch-12",
+      "category": "watch_out",
+      "description": "Another project's disproved claim is not shown",
+      "now": "2026-12-16T12:00:00Z",
+      "call": {
+        "tool": "watch_out",
+        "project": "Car"
+      },
+      "claims": [
+        {
+          "text": "The bike tyres are tubeless.",
+          "project": "Bike",
+          "status": "disproved",
+          "evidence": "They have tubes."
+        }
+      ],
+      "expectContains": [
+        "Nothing to watch out for"
+      ],
+      "expectNotContains": [
+        "bike"
+      ]
+    },
+    {
+      "id": "tc-check-01",
+      "category": "check_facts",
+      "description": "Passed due date (Month D, YYYY)",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Car/MOT.md",
+          "content": "---\ntitle: MOT\nupdated: 2025-12-01T10:00:00Z\n---\n# MOT\n\n## MOT\nThe MOT is due March 14, 2026.\n"
+        }
+      ],
+      "call": {
+        "tool": "check_facts"
+      },
+      "expectContains": [
+        "March 14, 2026",
+        "passed"
+      ]
+    },
+    {
+      "id": "tc-check-02",
+      "category": "check_facts",
+      "description": "Future expiry not flagged",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Docs/Licence.md",
+          "content": "---\ntitle: Licence\nupdated: 2026-11-01T10:00:00Z\n---\n# Licence\n\n## Licence\nThe driving licence expires on 8 August 2031.\n"
+        }
+      ],
+      "call": {
+        "tool": "check_facts"
+      },
+      "expectContains": [
+        "No stale facts"
+      ]
+    },
+    {
+      "id": "tc-check-03",
+      "category": "check_facts",
+      "description": "ISO date with a renewal cue",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Home/Insurance.md",
+          "content": "---\ntitle: Insurance\nupdated: 2025-10-01T10:00:00Z\n---\n# Insurance\n\n## Renewal\nRenew the home insurance by 2026-02-01.\n"
+        }
+      ],
+      "call": {
+        "tool": "check_facts"
+      },
+      "expectContains": [
+        "2026-02-01"
+      ]
+    },
+    {
+      "id": "tc-check-04",
+      "category": "check_facts",
+      "description": "Past date without a forward cue is history",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Family/Trips.md",
+          "content": "---\ntitle: Trips\nupdated: 2026-07-01T10:00:00Z\n---\n# Trips\n\n## Wales\nWe went to Tenby on 12 June 2026.\n"
+        }
+      ],
+      "call": {
+        "tool": "check_facts"
+      },
+      "expectContains": [
+        "No stale facts"
+      ]
+    },
+    {
+      "id": "tc-check-05",
+      "category": "check_facts",
+      "description": "'tomorrow' in an old note",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Home/Window.md",
+          "content": "---\ntitle: Window\nupdated: 2026-09-01T10:00:00Z\n---\n# Window\n\n## Glass\nThe glazier comes tomorrow.\n"
+        }
+      ],
+      "call": {
+        "tool": "check_facts"
+      },
+      "expectContains": [
+        "tomorrow"
+      ]
+    },
+    {
+      "id": "tc-check-06",
+      "category": "check_facts",
+      "description": "'tonight' in a two-day-old note is fine",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Home/Bins.md",
+          "content": "---\ntitle: Bins\nupdated: 2026-12-14T10:00:00Z\n---\n# Bins\n\n## Bins\nPut the recycling out tonight.\n"
+        }
+      ],
+      "call": {
+        "tool": "check_facts"
+      },
+      "expectContains": [
+        "No stale facts"
+      ]
+    },
+    {
+      "id": "tc-check-07",
+      "category": "check_facts",
+      "description": "'this weekend' in an old note",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Garden/Jobs.md",
+          "content": "---\ntitle: Garden jobs\nupdated: 2026-10-01T10:00:00Z\n---\n# Garden jobs\n\n## Jobs\nPlant the bulbs this weekend.\n"
+        }
+      ],
+      "call": {
+        "tool": "check_facts"
+      },
+      "expectContains": [
+        "this weekend"
+      ]
+    },
+    {
+      "id": "tc-check-08",
+      "category": "check_facts",
+      "description": "A word that only contains a phrase is not flagged",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Home/Lights.md",
+          "content": "---\ntitle: Lights\nupdated: 2026-01-01T10:00:00Z\n---\n# Lights\n\n## Lamps\nThe tonightly timer is broken.\n"
+        }
+      ],
+      "call": {
+        "tool": "check_facts"
+      },
+      "expectContains": [
+        "No stale facts"
+      ]
+    },
+    {
+      "id": "tc-check-09",
+      "category": "check_facts",
+      "description": "Link to a forgotten note is not flagged when the note still exists under that title",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Projects/Attic/Plan.md",
+          "content": "---\ntitle: Attic Plan\nproject: Attic\nupdated: 2026-05-01T10:00:00Z\n---\n# Attic Plan\n\n## Plan\nSee [[Attic Budget]].\n"
+        },
+        {
+          "path": "Projects/Attic/Budget.md",
+          "content": "---\ntitle: Attic Budget\nproject: Attic\nupdated: 2026-05-01T10:00:00Z\n---\n# Attic Budget\n\n## Budget\n2,000 pounds.\n"
+        }
+      ],
+      "call": {
+        "tool": "check_facts",
+        "project": "Attic"
+      },
+      "expectContains": [
+        "No stale facts"
+      ]
+    },
+    {
+      "id": "tc-check-10",
+      "category": "check_facts",
+      "description": "Markdown link to a replaced note",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Projects/Porch/Quote A.md",
+          "content": "---\ntitle: Quote A\nproject: Porch\nupdated: 2026-02-01T10:00:00Z\nreplaced_by: Projects/Porch/Quote B.md\n---\n# Quote A\n\n## Quote\n900 pounds.\n"
+        },
+        {
+          "path": "Projects/Porch/Quote B.md",
+          "content": "---\ntitle: Quote B\nproject: Porch\nupdated: 2026-03-01T10:00:00Z\n---\n# Quote B\n\n## Quote\n850 pounds.\n"
+        },
+        {
+          "path": "Projects/Porch/Notes.md",
+          "content": "---\ntitle: Porch notes\nproject: Porch\nupdated: 2026-03-02T10:00:00Z\n---\n# Porch notes\n\n## Notes\nWe used [the first quote](Quote%20A.md).\n"
+        }
+      ],
+      "call": {
+        "tool": "check_facts",
+        "project": "Porch"
+      },
+      "expectContains": [
+        "Quote A",
+        "replaced"
+      ]
+    },
+    {
+      "id": "tc-check-11",
+      "category": "check_facts",
+      "description": "Network paths are never checked",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Home/Shares.md",
+          "content": "---\ntitle: Shares\nupdated: 2026-01-01T10:00:00Z\n---\n# Shares\n\n## NAS\nPhotos live on \\\\nas-box\\photos\\2026.\n"
+        }
+      ],
+      "call": {
+        "tool": "check_facts"
+      },
+      "expectContains": [
+        "No stale facts"
+      ]
+    },
+    {
+      "id": "tc-check-12",
+      "category": "check_facts",
+      "description": "Project filter skips other projects",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Projects/Car/Service.md",
+          "content": "---\ntitle: Service\nproject: Car\nupdated: 2025-01-01T10:00:00Z\n---\n# Service\n\n## Due\nThe service is due 1 May 2026.\n"
+        },
+        {
+          "path": "Projects/Bike/Service.md",
+          "content": "---\ntitle: Bike service\nproject: Bike\nupdated: 2026-11-01T10:00:00Z\n---\n# Bike service\n\n## Due\nThe bike service is due 1 January 2027.\n"
+        }
+      ],
+      "call": {
+        "tool": "check_facts",
+        "project": "Bike"
+      },
+      "expectContains": [
+        "No stale facts"
+      ]
+    },
+    {
+      "id": "tc-check-13",
+      "category": "check_facts",
+      "description": "Replaced notes are not checked",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        {
+          "path": "Docs/Old Passport.md",
+          "content": "---\ntitle: Old passport\nupdated: 2024-01-01T10:00:00Z\nreplaced_by: Docs/Passport.md\n---\n# Old passport\n\n## Expiry\nThe passport expires on 2 February 2025.\n"
+        },
+        {
+          "path": "Docs/Passport.md",
+          "content": "---\ntitle: Passport\nupdated: 2026-01-01T10:00:00Z\n---\n# Passport\n\n## Expiry\nThe passport expires on 2 February 2035.\n"
+        }
+      ],
+      "call": {
+        "tool": "check_facts"
+      },
+      "expectContains": [
+        "No stale facts"
+      ]
+    },
+    {
+      "id": "tc-check-14",
+      "category": "check_facts",
+      "description": "A claim waiting over 30 days",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [],
+      "call": {
+        "tool": "check_facts"
+      },
+      "expectContains": [
+        "has needed proof for over 30 days"
+      ],
+      "claims": [
+        {
+          "text": "The smoke alarm battery was changed.",
+          "project": null,
+          "status": "needs_proof",
+          "created": "2026-11-01T10:00:00Z"
+        }
+      ]
+    }
+  ]
+}

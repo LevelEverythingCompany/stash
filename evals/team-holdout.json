@@ -1,0 +1,232 @@
+{
+  "description": "Round 6 team holdout: 20 fictional cases for why_did_we, watch_out and check_facts. Written and committed before those features were built. Never edit after its commit.",
+  "cases": [
+    {
+      "id": "th-why-01-decision-heading",
+      "category": "why_did_we",
+      "description": "A note section headed Decision explains a choice",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        { "path": "Projects/Garden Fence/Plan.md", "content": "---\ntitle: Fence Plan\nproject: Garden Fence\nupdated: 2026-05-02T10:00:00Z\n---\n# Fence Plan\n\n## Posts\nEight posts, set in postcrete.\n\n## Decision\nWe chose cedar boards because they resist rot without chemical treatment.\n" }
+      ],
+      "call": { "tool": "why_did_we", "question": "Why did we choose cedar for the fence?" },
+      "expectContains": ["cedar boards because they resist rot"]
+    },
+    {
+      "id": "th-why-02-changed-decision-in-order",
+      "category": "why_did_we",
+      "description": "A later decision replaced an earlier one; both shown oldest first",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        { "path": "Home/Energy 2026 March.md", "content": "---\ntitle: Energy supplier (March)\nupdated: 2026-03-04T09:00:00Z\n---\n# Energy supplier\n\n## Decision\nWe picked Brightline Energy as our electricity supplier for the fixed tariff.\n" },
+        { "path": "Home/Energy 2026 September.md", "content": "---\ntitle: Energy supplier (September)\nupdated: 2026-09-20T09:00:00Z\n---\n# Energy supplier\n\n## Decision\nWe switched electricity supplier to Coastal Power because Brightline raised its prices.\n" }
+      ],
+      "call": { "tool": "why_did_we", "question": "Why did we switch electricity supplier?" },
+      "expectContains": ["Coastal Power because Brightline raised"],
+      "expectOrder": ["picked Brightline Energy", "switched electricity supplier to Coastal Power"]
+    },
+    {
+      "id": "th-why-03-why-heading",
+      "category": "why_did_we",
+      "description": "A section headed Why counts as a decision",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        { "path": "Clubs/Book Club.md", "content": "---\ntitle: Book Club\nupdated: 2026-10-01T18:00:00Z\n---\n# Book Club\n\n## Members\nSix regulars.\n\n## Why\nWe moved the book club to Thursdays because the library closes early on Fridays.\n" }
+      ],
+      "call": { "tool": "why_did_we", "question": "Why did the book club move to Thursdays?" },
+      "expectContains": ["library closes early on Fridays"]
+    },
+    {
+      "id": "th-why-04-handoff-decision",
+      "category": "why_did_we",
+      "description": "A decision recorded only in a handoff is found",
+      "now": "2026-12-16T12:00:00Z",
+      "handoffs": [
+        { "from": "Helper-A", "to": "everyone", "topic": "Patio", "summary": "Decided to postpone the patio until spring because the ground is waterlogged.", "next_step": "Order slabs in February.", "created": "2026-11-03T15:00:00Z" }
+      ],
+      "call": { "tool": "why_did_we", "question": "Why did we postpone the patio?" },
+      "expectContains": ["ground is waterlogged"]
+    },
+    {
+      "id": "th-why-05-replaced-note-flagged",
+      "category": "why_did_we",
+      "description": "A decision in a replaced note is marked replaced and the newer one is shown",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        { "path": "Projects/Shed/Wood Choice.md", "content": "---\ntitle: Wood Choice\nproject: Shed\nupdated: 2026-04-10T10:00:00Z\nreplaced_by: Projects/Shed/Wood Choice v2.md\n---\n# Wood Choice\n\n## Decision\nWe will build the shed cladding from pine because it is cheapest.\n" },
+        { "path": "Projects/Shed/Wood Choice v2.md", "content": "---\ntitle: Wood Choice v2\nproject: Shed\nupdated: 2026-06-15T10:00:00Z\n---\n# Wood Choice v2\n\n## Decision\nWe will build the shed cladding from larch because pine rotted on the neighbour's shed.\n" }
+      ],
+      "call": { "tool": "why_did_we", "question": "Why did we pick larch for the shed cladding?" },
+      "expectContains": ["larch because pine rotted", "replaced"]
+    },
+    {
+      "id": "th-why-06-no-decision-recorded",
+      "category": "why_did_we",
+      "description": "Notes mention tiles but no decision was recorded",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        { "path": "Projects/Bathroom/Tiles.md", "content": "---\ntitle: Tiles\nproject: Bathroom\nupdated: 2026-07-01T10:00:00Z\n---\n# Tiles\n\n## Quotes\nTileWorld quoted 38 pounds per square metre for the blue tiles.\n" }
+      ],
+      "call": { "tool": "why_did_we", "question": "Why did we choose blue tiles for the bathroom?" },
+      "expectContains": ["couldn't find a recorded decision"],
+      "expectNotContains": ["38 pounds"]
+    },
+    {
+      "id": "th-why-07-unrelated-decision-ignored",
+      "category": "why_did_we",
+      "description": "A decision about something else is not passed off as the answer",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        { "path": "Home/Car.md", "content": "---\ntitle: Car\nupdated: 2026-02-01T10:00:00Z\n---\n# Car\n\n## Decision\nWe sold the estate car because we rarely drive long distances now.\n" }
+      ],
+      "call": { "tool": "why_did_we", "question": "Why did we fill in the garden pond?" },
+      "expectContains": ["couldn't find a recorded decision"],
+      "expectNotContains": ["estate car"]
+    },
+    {
+      "id": "th-why-08-reasons-heading",
+      "category": "why_did_we",
+      "description": "A section headed Reasons counts",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        { "path": "Projects/Allotment/Plot.md", "content": "---\ntitle: Plot\nproject: Allotment\nupdated: 2026-03-20T10:00:00Z\n---\n# Plot\n\n## Reasons for raised beds\nWe built raised beds because the clay soil floods every winter.\n" }
+      ],
+      "call": { "tool": "why_did_we", "question": "Why did we build raised beds on the allotment?" },
+      "expectContains": ["clay soil floods every winter"]
+    },
+    {
+      "id": "th-watch-01-active-do-not",
+      "category": "watch_out",
+      "description": "An approved do-not is listed",
+      "now": "2026-12-16T12:00:00Z",
+      "do_nots": [
+        { "project": "Garden Fence", "rule": "Never paint the fence when frost is forecast.", "reason": "The stain peeled last winter.", "status": "active" }
+      ],
+      "call": { "tool": "watch_out", "project": "Garden Fence" },
+      "expectContains": ["Never paint the fence when frost is forecast"]
+    },
+    {
+      "id": "th-watch-02-proposed-not-yet-a-rule",
+      "category": "watch_out",
+      "description": "A do-not an AI proposed but the user has not approved is not listed as a rule",
+      "now": "2026-12-16T12:00:00Z",
+      "do_nots": [
+        { "project": "Garden Fence", "rule": "Never use a pressure washer on the fence.", "reason": "Helper guess.", "status": "proposed" }
+      ],
+      "call": { "tool": "watch_out", "project": "Garden Fence" },
+      "expectNotContains": ["Never use a pressure washer on the fence"]
+    },
+    {
+      "id": "th-watch-03-mistake-listed",
+      "category": "watch_out",
+      "description": "A logged mistake about the project is listed",
+      "now": "2026-12-16T12:00:00Z",
+      "mistakes": [
+        { "topic": "Pond pump", "helper": "Helper-B", "what_happened": "Ran the pond pump dry and burnt out the motor.", "what_to_do_instead": "Check the water level before switching it on." }
+      ],
+      "call": { "tool": "watch_out", "project": "Pond" },
+      "expectContains": ["burnt out the motor"]
+    },
+    {
+      "id": "th-watch-04-disproved-claim",
+      "category": "watch_out",
+      "description": "A claim the user confirmed as disproved is listed",
+      "now": "2026-12-16T12:00:00Z",
+      "claims": [
+        { "text": "The greenhouse vents open automatically.", "project": "Greenhouse", "status": "disproved", "evidence": "They stayed shut at 31 degrees in July." }
+      ],
+      "call": { "tool": "watch_out", "project": "Greenhouse" },
+      "expectContains": ["greenhouse vents open automatically", "disproved"]
+    },
+    {
+      "id": "th-watch-05-other-project-excluded",
+      "category": "watch_out",
+      "description": "Another project's rule is not shown",
+      "now": "2026-12-16T12:00:00Z",
+      "do_nots": [
+        { "project": "Kitchen", "rule": "Never run the dishwasher and oven together.", "reason": "It trips the fuse.", "status": "active" },
+        { "project": "Garden Fence", "rule": "Never stain the fence in direct sun.", "reason": "It dries patchy.", "status": "active" }
+      ],
+      "call": { "tool": "watch_out", "project": "Garden Fence" },
+      "expectContains": ["Never stain the fence in direct sun"],
+      "expectNotContains": ["dishwasher"]
+    },
+    {
+      "id": "th-watch-06-nothing-to-watch",
+      "category": "watch_out",
+      "description": "A project with nothing recorded says so plainly",
+      "now": "2026-12-16T12:00:00Z",
+      "call": { "tool": "watch_out", "project": "Loft" },
+      "expectContains": ["Nothing to watch out for"]
+    },
+    {
+      "id": "th-check-01-passed-expiry",
+      "category": "check_facts",
+      "description": "A forward-looking date that has passed is flagged",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        { "path": "Documents/Passports.md", "content": "---\ntitle: Passports\nupdated: 2025-11-01T10:00:00Z\n---\n# Passports\n\n## Graham\nGraham's passport expires on 3 March 2026.\n" }
+      ],
+      "call": { "tool": "check_facts" },
+      "expectContains": ["3 March 2026", "passed"]
+    },
+    {
+      "id": "th-check-02-past-event-not-flagged",
+      "category": "check_facts",
+      "description": "A past date describing something that already happened is not flagged",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        { "path": "Garden/Orchard.md", "content": "---\ntitle: Orchard\nupdated: 2026-03-05T10:00:00Z\n---\n# Orchard\n\n## Planting\nWe planted the apple tree on 3 March 2026.\n" }
+      ],
+      "call": { "tool": "check_facts" },
+      "expectNotContains": ["3 March 2026"]
+    },
+    {
+      "id": "th-check-03-next-week-in-old-note",
+      "category": "check_facts",
+      "description": "'next week' in a note not updated for months is flagged",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        { "path": "Home/Plumbing.md", "content": "---\ntitle: Plumbing\nupdated: 2026-08-01T10:00:00Z\n---\n# Plumbing\n\n## Leak\nThe plumber is coming next week to fix the leak under the sink.\n" }
+      ],
+      "call": { "tool": "check_facts" },
+      "expectContains": ["next week"]
+    },
+    {
+      "id": "th-check-04-next-week-in-fresh-note",
+      "category": "check_facts",
+      "description": "'next week' in a note updated two days ago is fine",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        { "path": "Home/Plumbing.md", "content": "---\ntitle: Plumbing\nupdated: 2026-12-14T10:00:00Z\n---\n# Plumbing\n\n## Leak\nThe plumber is coming next week to fix the leak under the sink.\n" }
+      ],
+      "call": { "tool": "check_facts" },
+      "expectNotContains": ["next week"]
+    },
+    {
+      "id": "th-check-05-missing-local-path",
+      "category": "check_facts",
+      "description": "A local path that doesn't exist is flagged; one that exists is not",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        { "path": "Projects/Loft/Files.md", "content": "---\ntitle: Files\nproject: Loft\nupdated: 2026-06-01T10:00:00Z\n---\n# Files\n\n## Where things are\nThe loft plans are in C:\\StashHoldoutMissingFolder\\loft-plans.pdf and Windows lives in C:\\Windows.\n" }
+      ],
+      "call": { "tool": "check_facts", "project": "Loft" },
+      "expectContains": ["C:\\StashHoldoutMissingFolder\\loft-plans.pdf"],
+      "expectNotContains": ["C:\\Windows."]
+    },
+    {
+      "id": "th-check-06-link-to-replaced-note",
+      "category": "check_facts",
+      "description": "A link to a note that was replaced is flagged",
+      "now": "2026-12-16T12:00:00Z",
+      "notes": [
+        { "path": "Projects/Kitchen/Old Plan.md", "content": "---\ntitle: Old Plan\nproject: Kitchen\nupdated: 2026-02-01T10:00:00Z\nreplaced_by: Projects/Kitchen/New Plan.md\n---\n# Old Plan\n\nWorktops in laminate.\n" },
+        { "path": "Projects/Kitchen/New Plan.md", "content": "---\ntitle: New Plan\nproject: Kitchen\nupdated: 2026-05-01T10:00:00Z\n---\n# New Plan\n\nWorktops in oak.\n" },
+        { "path": "Projects/Kitchen/Budget.md", "content": "---\ntitle: Budget\nproject: Kitchen\nupdated: 2026-05-02T10:00:00Z\n---\n# Budget\n\nCosts follow [[Old Plan]].\n" }
+      ],
+      "call": { "tool": "check_facts", "project": "Kitchen" },
+      "expectContains": ["Old Plan", "replaced"]
+    }
+  ]
+}

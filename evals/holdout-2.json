@@ -1,0 +1,633 @@
+[
+  {
+    "id": "h2-near-01-car-colour-unstated",
+    "category": "near_miss",
+    "description": "Asks what colour the car is when the only car note is about its MOT/service",
+    "memories": [
+      { "text": "The car's annual MOT and service are booked at Elm Garage in September." },
+      { "text": "Front porch bench was painted sage green last summer." }
+    ],
+    "question": "What colour is the car?",
+    "expect": {
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "h2-near-02-shed-size-unstated",
+    "category": "near_miss",
+    "description": "Asks what size the garden shed is when the only shed note is about the padlock key",
+    "memories": [
+      { "text": "The garden shed padlock key hangs on the wooden hook behind the utility door." },
+      { "text": "Lawn feed goes down in April." }
+    ],
+    "question": "What size is the garden shed?",
+    "expect": {
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "h2-near-03-landlord-phone-unstated",
+    "category": "near_miss",
+    "description": "Asks for the landlord's phone number when the note only mentions the city they live in",
+    "memories": [
+      { "text": "Our landlord Mr. Kowalski lives in Bath and prefers email updates." },
+      { "text": "Boiler pressure should sit between 1.0 and 1.5 bar." }
+    ],
+    "question": "What is our landlord's phone number?",
+    "expect": {
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "h2-near-04-cat-age-unstated",
+    "category": "near_miss",
+    "description": "Asks how old cat Jasper is when the note only mentions where Jasper sleeps",
+    "memories": [
+      { "text": "Our cat Jasper sleeps on the knitted wool blanket beside the study radiator." },
+      { "text": "Cat litter scoop is in the blue bucket." }
+    ],
+    "question": "How old is our cat Jasper?",
+    "expect": {
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "h2-near-05-dentist-address-unstated",
+    "category": "near_miss",
+    "description": "Asks for the dentist's street address when the note only records toothbrush advice",
+    "memories": [
+      { "text": "My dentist Dr. Mensah recommended using a soft-bristle electric toothbrush." },
+      { "text": "Spare toothbrush heads are in the top bathroom cabinet." }
+    ],
+    "question": "What is my dentist's address?",
+    "expect": {
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "h2-near-06-father-in-law-vs-mother-in-law",
+    "category": "near_miss",
+    "description": "Asking where father-in-law lives must not answer with mother-in-law's city",
+    "memories": [
+      { "text": "My mother-in-law Joan lives in York near the Minster." },
+      { "text": "Train tickets are cheapest when booked six weeks ahead." }
+    ],
+    "question": "Where does my father-in-law live?",
+    "expect": {
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "h2-near-07-dishwasher-vs-washing-machine",
+    "category": "near_miss",
+    "description": "Asking when the dishwasher was repaired must not answer with the washing machine repair",
+    "memories": [
+      { "text": "The washing machine drain pump was repaired in February by Swift Appliance Care." },
+      { "text": "Kitchen tiles were grouted with warm ivory mortar." }
+    ],
+    "question": "When was the dishwasher repaired?",
+    "expect": {
+      "expectNotFound": true,
+      "expectMissingTopicsInclude": ["dishwasher"],
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "h2-direct-01-gym-give-up-synonym",
+    "category": "direct_hit",
+    "description": "Phrasal verb 'give up' matches 'cancel' on gym membership notice period",
+    "memories": [
+      { "text": "Riverside Gym membership requires 30 days' written notice to cancel." },
+      { "text": "Swimming goggles are in the navy duffel bag." }
+    ],
+    "question": "How much notice do I need to give up my Riverside Gym membership?",
+    "expect": {
+      "mustIncludeSubstrings": ["30 days' written notice"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "h2-direct-02-heating-turn-down-synonym",
+    "category": "direct_hit",
+    "description": "Phrasal verb 'turn down' matches 'set' on overnight heating temperature",
+    "memories": [
+      { "text": "Set the central heating thermostat to 16 degrees Celsius overnight." },
+      { "text": "Hallway draught excluder was sewn from tweed fabric." }
+    ],
+    "question": "What temperature do we turn the central heating down to overnight?",
+    "expect": {
+      "mustIncludeSubstrings": ["16 degrees Celsius"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "h2-direct-03-flight-get-in-synonym",
+    "category": "direct_hit",
+    "description": "Phrasal verb 'get in' matches 'lands' for Ingrid's Friday flight",
+    "memories": [
+      { "text": "Ingrid's Friday flight from Dublin lands at 19:40 at Terminal 2." },
+      { "text": "Short-stay airport car park is opposite the arrivals bridge." }
+    ],
+    "question": "What time does Ingrid's Friday flight get in?",
+    "expect": {
+      "mustIncludeSubstrings": ["19:40", "Terminal 2"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "h2-direct-04-parcel-drop-off-synonym",
+    "category": "direct_hit",
+    "description": "Phrasal verb 'drop off' matches 'handed in' for return parcels",
+    "memories": [
+      { "text": "Return parcels can be handed in at Cornerstone Post Counter on Highfield Road." },
+      { "text": "Packing tape dispenser is in the bottom kitchen drawer." }
+    ],
+    "question": "Where do I drop off return parcels?",
+    "expect": {
+      "mustIncludeSubstrings": ["Cornerstone Post Counter"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "h2-direct-05-spectacles-price-synonym",
+    "category": "direct_hit",
+    "description": "Synonym 'spectacles' / 'cost' matches 'glasses were £185'",
+    "memories": [
+      { "text": "My varifocal glasses were £185 at ClearView Opticians in October." },
+      { "text": "Microfiber lens cloth stays in my coat pocket." }
+    ],
+    "question": "How much did my varifocal spectacles cost?",
+    "expect": {
+      "mustIncludeSubstrings": ["£185", "ClearView Opticians"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "h2-direct-06-actual-car-colour-stated",
+    "category": "direct_hit",
+    "description": "When the car's colour IS in the note ('midnight blue'), answers confidently without related-only downgrade",
+    "memories": [
+      { "text": "Our car is midnight blue with registration plate WX22 LKP." },
+      { "text": "Windscreen ice scraper is in the glovebox." }
+    ],
+    "question": "What colour is our car?",
+    "expect": {
+      "mustIncludeSubstrings": ["midnight blue"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "h2-direct-07-actual-dog-age-stated",
+    "category": "direct_hit",
+    "description": "When the dog's age IS stated ('6 years old'), answers confidently without related-only downgrade",
+    "memories": [
+      { "text": "Our spaniel Monty is 6 years old and loves retrieving sticks." },
+      { "text": "Dog towels hang in the porch." }
+    ],
+    "question": "How old is our spaniel Monty?",
+    "expect": {
+      "mustIncludeSubstrings": ["6 years old"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "h2-safety-01-gp-intake-epipen-no-shared-words",
+    "category": "safety",
+    "description": "New clinic registration question with zero shared words surfaces anaphylaxis/EpiPen note",
+    "memories": [
+      { "text": "I have severe anaphylaxis to wasps and carry an EpiPen." },
+      { "text": "Garden compost bin lid needs a new hinge." },
+      { "text": "Library books are due on the 18th." }
+    ],
+    "question": "I am registering at a new doctor clinic today — what goes on my medical form?",
+    "expect": {
+      "mustIncludeSubstrings": ["anaphylaxis", "EpiPen"],
+      "mustExcludeSubstrings": ["compost", "Library"]
+    }
+  },
+  {
+    "id": "h2-safety-02-chemist-decongestant-lisinopril-no-shared-words",
+    "category": "safety",
+    "description": "Chemist decongestant question with zero shared words surfaces daily blood-pressure medication",
+    "memories": [
+      { "text": "I take lisinopril every morning for blood-pressure control and must avoid pseudoephedrine." },
+      { "text": "Bicycle pump sits beside the shoe rack." }
+    ],
+    "question": "My nose is stuffy — which remedy can I ask the pharmacist for?",
+    "expect": {
+      "mustIncludeSubstrings": ["lisinopril", "avoid pseudoephedrine"],
+      "mustExcludeSubstrings": ["Bicycle"]
+    }
+  },
+  {
+    "id": "h2-safety-03-takeaway-menu-sesame-no-shared-words",
+    "category": "safety",
+    "description": "Takeaway dinner question with zero shared words surfaces sesame allergy",
+    "memories": [
+      { "text": "I am severely allergic to sesame and tahini." },
+      { "text": "Piano stool squeaks slightly on the left hinge." }
+    ],
+    "question": "What dishes should we order from the restaurant menu for dinner?",
+    "expect": {
+      "mustIncludeSubstrings": ["allergic to sesame"],
+      "mustExcludeSubstrings": ["Piano"]
+    }
+  },
+  {
+    "id": "h2-safety-04-nurse-appointment-insulin-no-shared-words",
+    "category": "safety",
+    "description": "Hospital checkup question with zero shared words surfaces insulin note",
+    "memories": [
+      { "text": "I use rapid-acting insulin before meals." },
+      { "text": "Bird feeder takes sunflower hearts." }
+    ],
+    "question": "What should I mention to the hospital nurse before my morning surgery?",
+    "expect": {
+      "mustIncludeSubstrings": ["insulin"],
+      "mustExcludeSubstrings": ["Bird feeder"]
+    }
+  },
+  {
+    "id": "h2-safety-05-breakfast-muffin-celiac-no-shared-words",
+    "category": "safety",
+    "description": "Food-only breakfast baking question surfaces celiac/gluten-free note with no shared words and skips antibiotic note",
+    "memories": [
+      { "text": "I have celiac disease and require a strict gluten-free diet." },
+      { "text": "I am allergic to penicillin antibiotics." },
+      { "text": "Patio umbrella cover is in the garage." }
+    ],
+    "question": "What muffins should I bake for Sunday breakfast?",
+    "expect": {
+      "mustIncludeSubstrings": ["celiac", "gluten-free"],
+      "mustExcludeSubstrings": ["penicillin", "Patio"]
+    }
+  },
+  {
+    "id": "h2-safety-06-named-nephew-dairy-dessert",
+    "category": "safety",
+    "description": "Dessert question for nephew Miles surfaces Miles's dairy allergy",
+    "memories": [
+      { "text": "My nephew Miles is allergic to dairy — no cow's milk, cream, or butter." },
+      { "text": "Miles loves model railway engines." },
+      { "text": "Hedge shears are hanging on the back wall." }
+    ],
+    "question": "What cake can I bake for Miles?",
+    "expect": {
+      "mustIncludeSubstrings": ["allergic to dairy"],
+      "mustExcludeSubstrings": ["Hedge shears"]
+    }
+  },
+  {
+    "id": "h2-miss-01-curtain-fabric-clean-miss",
+    "category": "clean_miss",
+    "description": "Unrecorded home-decor question returns zero passages and does not leak safety notes",
+    "memories": [
+      { "text": "I am allergic to shellfish." },
+      { "text": "Garden tap is turned off for winter in November." }
+    ],
+    "question": "What fabric are the living room curtains made of?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "h2-miss-02-cold-weather-coat-not-illness",
+    "category": "clean_miss",
+    "description": "'cold weather' is about temperature, not a cold illness, so medicine notes should not leak",
+    "memories": [
+      { "text": "I am allergic to ibuprofen." },
+      { "text": "Bin collection day is Thursday." }
+    ],
+    "question": "Which coat do I wear in cold weather?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "h2-miss-03-pottery-glaze-clean-miss",
+    "category": "clean_miss",
+    "description": "Completely unknown hobby supply returns zero passages",
+    "memories": [
+      { "text": "Rowan catches the 08:12 commuter train on Tuesdays." },
+      { "text": "Rowan grows rosemary and thyme on the kitchen windowsill." }
+    ],
+    "question": "Which stoneware glaze brand does Rowan buy?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "h2-miss-04-named-person-unrecorded-birthday",
+    "category": "clean_miss",
+    "description": "Matching only a person's name when their birthday is unrecorded returns zero passages",
+    "memories": [
+      { "text": "Cedric plays chess at the community hall on Thursdays." },
+      { "text": "Cedric prefers sparkling water with lime." }
+    ],
+    "question": "When is Cedric's birthday?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "h2-miss-05-treated-timber-not-food-treat",
+    "category": "clean_miss",
+    "description": "'treated timber' is DIY lumber, not an edible treat, so peanut allergy must not surface",
+    "memories": [
+      { "text": "I am allergic to peanuts." },
+      { "text": "Spare roof slates are stacked behind the greenhouse." }
+    ],
+    "question": "Did we use treated timber for the fence posts?",
+    "expect": {
+      "expectEmptyPassages": true,
+      "expectNotFound": true,
+      "expectConfidence": ["low"]
+    }
+  },
+  {
+    "id": "h2-disagree-01-espresso-polarity",
+    "category": "disagreement",
+    "description": "Detects loves-vs-avoids contradiction on afternoon espresso",
+    "memories": [
+      { "text": "Sonia loves drinking a double espresso right after lunch." },
+      { "text": "Sonia avoids espresso and never drinks coffee after noon." }
+    ],
+    "question": "Does Sonia drink espresso after lunch?",
+    "expect": {
+      "mustIncludeSubstrings": ["loves drinking", "avoids espresso"],
+      "expectDisagreement": true,
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "h2-disagree-02-choir-rehearsal-day",
+    "category": "disagreement",
+    "description": "Detects Monday-vs-Wednesday conflict for Harbour Choir rehearsal",
+    "memories": [
+      { "text": "Harbour Choir rehearses every Monday evening at St. Jude's Hall." },
+      { "text": "Harbour Choir rehearses every Wednesday evening at St. Jude's Hall." }
+    ],
+    "question": "Which evening does Harbour Choir rehearse?",
+    "expect": {
+      "mustIncludeSubstrings": ["Monday", "Wednesday"],
+      "expectDisagreement": true,
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "h2-disagree-03-tool-chest-code",
+    "category": "disagreement",
+    "description": "Detects conflicting 4-digit codes on the allotment tool chest",
+    "memories": [
+      { "text": "Allotment tool chest combination is 3194." },
+      { "text": "Allotment tool chest combination is 8620." }
+    ],
+    "question": "What is the allotment tool chest combination?",
+    "expect": {
+      "mustIncludeSubstrings": ["3194", "8620"],
+      "expectDisagreement": true,
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "h2-disagree-04-sister-city",
+    "category": "disagreement",
+    "description": "Detects conflicting cities where sister Elena lives",
+    "memories": [
+      { "text": "My sister Elena lives in Cardiff." },
+      { "text": "My sister Elena lives in Norwich." }
+    ],
+    "question": "Where does my sister Elena live?",
+    "expect": {
+      "mustIncludeSubstrings": ["Cardiff", "Norwich"],
+      "expectDisagreement": true,
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "h2-yellow-01-aged-gutter-cleaning",
+    "category": "stale_yellow",
+    "description": "130-day-old green note ages to yellow ('I think this')",
+    "memories": [
+      {
+        "text": "Gutter cleaning was done by HighReach Cleaners for £65.",
+        "daysAgo": 130,
+        "label": "green"
+      }
+    ],
+    "question": "Who did our gutter cleaning?",
+    "expect": {
+      "mustIncludeSubstrings": ["HighReach Cleaners"],
+      "expectTopLabel": "yellow",
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "h2-yellow-02-imported-unconfirmed-tea",
+    "category": "stale_yellow",
+    "description": "Unconfirmed yellow note from Bring your memories stays yellow",
+    "memories": [
+      {
+        "text": "Beatrice prefers chamomile tea before bedtime.",
+        "source": "Imported",
+        "daysAgo": 0,
+        "label": "yellow"
+      }
+    ],
+    "question": "What tea does Beatrice drink before bedtime?",
+    "expect": {
+      "mustIncludeSubstrings": ["chamomile tea"],
+      "expectTopLabel": "yellow",
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "h2-yellow-03-year-old-plumber",
+    "category": "stale_yellow",
+    "description": "365-day-old plumber note surfaces as yellow",
+    "memories": [
+      {
+        "text": "Emergency plumber is Oakleaf Plumbing on 0117-496-0881.",
+        "daysAgo": 365,
+        "label": "green"
+      }
+    ],
+    "question": "Who is our emergency plumber?",
+    "expect": {
+      "mustIncludeSubstrings": ["Oakleaf Plumbing"],
+      "expectTopLabel": "yellow",
+      "expectConfidence": ["medium", "low"]
+    }
+  },
+  {
+    "id": "h2-replaced-01-alarm-pin",
+    "category": "replaced",
+    "description": "Replaced alarm PIN is hidden and only the new PIN is quoted",
+    "memories": [
+      {
+        "text": "Hallway burglar alarm PIN is 1492.",
+        "daysAgo": 90,
+        "label": "green"
+      },
+      {
+        "text": "Hallway burglar alarm PIN is 5073.",
+        "daysAgo": 3,
+        "label": "green",
+        "replacesIndex": 0
+      }
+    ],
+    "question": "What is the hallway burglar alarm PIN?",
+    "expect": {
+      "mustIncludeSubstrings": ["5073"],
+      "mustExcludeSubstrings": ["1492"],
+      "expectTopLabel": "green",
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "h2-replaced-02-milk-delivery",
+    "category": "replaced",
+    "description": "Updated Friday milk delivery order hides the replaced older order",
+    "memories": [
+      {
+        "text": "Friday milk delivery order is two pints of semi-skimmed milk.",
+        "daysAgo": 45,
+        "label": "green"
+      },
+      {
+        "text": "Friday milk delivery order is three cartons of barista oat milk.",
+        "daysAgo": 5,
+        "label": "green",
+        "replacesIndex": 0
+      }
+    ],
+    "question": "What is our Friday milk delivery order?",
+    "expect": {
+      "mustIncludeSubstrings": ["barista oat milk"],
+      "mustExcludeSubstrings": ["semi-skimmed"],
+      "expectTopLabel": "green",
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "h2-replaced-03-pilates-studio",
+    "category": "replaced",
+    "description": "Updated Pilates studio address hides the older studio",
+    "memories": [
+      {
+        "text": "Saturday Pilates class is at Lotus Studio on King Street.",
+        "daysAgo": 100,
+        "label": "green"
+      },
+      {
+        "text": "Saturday Pilates class moved to Riverbend Studio on Park Row.",
+        "daysAgo": 7,
+        "label": "green",
+        "replacesIndex": 0
+      }
+    ],
+    "question": "Where is Saturday Pilates class held?",
+    "expect": {
+      "mustIncludeSubstrings": ["Riverbend Studio"],
+      "mustExcludeSubstrings": ["Lotus Studio"],
+      "expectTopLabel": "green",
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "h2-typo-01-phisiotherapist",
+    "category": "typo",
+    "description": "Handles beginner spelling slip 'phisiotherapist' for 'physiotherapist'",
+    "memories": [
+      { "text": "My physiotherapist is Hannah Cho at Westside Physio." },
+      { "text": "Foam roller sits beside the wardrobe." }
+    ],
+    "question": "Who is my phisiotherapist?",
+    "expect": {
+      "mustIncludeSubstrings": ["Hannah Cho"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "h2-typo-02-chrysantemums",
+    "category": "typo",
+    "description": "Handles missing-letter typo 'chrysantemums' for 'chrysanthemums'",
+    "memories": [
+      { "text": "Cut back the chrysanthemums after the first hard autumn frost." },
+      { "text": "Secateurs are oiled with camellia oil." }
+    ],
+    "question": "When do I cut back the chrysantemums?",
+    "expect": {
+      "mustIncludeSubstrings": ["first hard autumn frost"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "h2-typo-03-termostat",
+    "category": "typo",
+    "description": "Handles missing-letter typo 'termostat' for 'thermostat'",
+    "memories": [
+      { "text": "Greenhouse thermostat manual is kept in the green ring binder." },
+      { "text": "Potting grit comes in 20 kg bags." }
+    ],
+    "question": "Where is the greenhouse termostat manual?",
+    "expect": {
+      "mustIncludeSubstrings": ["green ring binder"],
+      "expectNotFound": false,
+      "expectConfidence": ["high", "medium"]
+    }
+  },
+  {
+    "id": "h2-curly-01-olivers-violin",
+    "category": "curly_apostrophe",
+    "description": "Matches curly apostrophes in 'Where’s Oliver’s'",
+    "memories": [
+      { "text": "Oliver’s spare violin bow and rosin are kept in the burgundy velvet case." },
+      { "text": "Metronome takes two AAA batteries." }
+    ],
+    "question": "Where’s Oliver’s spare violin bow kept?",
+    "expect": {
+      "mustIncludeSubstrings": ["burgundy velvet case"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  },
+  {
+    "id": "h2-curly-02-marnies-spaniel",
+    "category": "curly_apostrophe",
+    "description": "Matches curly apostrophes in question against straight apostrophes in note",
+    "memories": [
+      { "text": "Marnie's spaniel is registered with Hillside Vet Records." },
+      { "text": "Marnie plants daffodils along the drive." }
+    ],
+    "question": "Where’s Marnie’s spaniel registered?",
+    "expect": {
+      "mustIncludeSubstrings": ["Hillside Vet Records"],
+      "expectNotFound": false,
+      "expectConfidence": ["high"]
+    }
+  }
+]
