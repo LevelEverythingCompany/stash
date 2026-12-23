@@ -13,12 +13,6 @@ jobs:
     name: Build, Test & Stage Windows Release (Unsigned)
     runs-on: windows-latest
 
-    env:
-      STASH_DATA_DIR: ${{ runner.temp }}\stash-ci-sandbox\data
-      STASH_CLAUDE_CONFIG: ${{ runner.temp }}\stash-ci-sandbox\claude_desktop_config.json
-      STASH_LMSTUDIO_CONFIG: ${{ runner.temp }}\stash-ci-sandbox\lmstudio_mcp.json
-      STASH_CURSOR_CONFIG: ${{ runner.temp }}\stash-ci-sandbox\cursor_mcp.json
-
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -62,4 +56,10 @@ jobs:
       # -----------------------------------------------------------------------
 
       - name: Run full verification suite and build local release staging folder
+        # `runner` is only available to steps, so this can't be set for the whole job.
+        env:
+          STASH_DATA_DIR: ${{ runner.temp }}\stash-ci-sandbox\data
+          STASH_CLAUDE_CONFIG: ${{ runner.temp }}\stash-ci-sandbox\claude_desktop_config.json
+          STASH_LMSTUDIO_CONFIG: ${{ runner.temp }}\stash-ci-sandbox\lmstudio_mcp.json
+          STASH_CURSOR_CONFIG: ${{ runner.temp }}\stash-ci-sandbox\cursor_mcp.json
         run: node scripts/release.mjs --unsigned
